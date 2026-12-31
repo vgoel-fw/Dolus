@@ -142,19 +142,40 @@ def known_cases():
     recs += [json.loads(p.read_text()) for p in (STATE / 'docs').glob('*.json')]
     for d in recs:
         try:
-            out.append((_norm(d['name']), date.fromisoformat(d['date'][:10])))
+            out.append((_norm(d['name']), date.fromisoformat(d['date'][:10]), (d.get('citation') or '').strip()))
         except ValueError:
             pass
     return out
 
 
-def same_case(cases, name, day):
+def same_case(cases, name, day, citation=''):
     from datetime import date
     try:
         dt = date.fromisoformat(day[:10])
     except ValueError:
         return False
-    return any(n == _norm(name) and abs((dt - d).days) <= 1 for n, d in cases)
+    cite = (citation or '').strip()
+    # same name within a day, or the same reporter citation on the same date
+    return any((n == _norm(name) and abs((dt - d).days) <= 1) or (cite and c == cite and d == dt) for n, d, c in cases)
+
+
+def shingles(text, n=8):
+    w = re.findall(r'[a-z]+', text.lower())
+    return {hash(' '.join(w[i:i + n])) for i in range(max(0, len(w) - n))}
+
+
+def near_duplicate(sh, held):
+    """same opinion under another cluster or name: most 8-word shingles shared with a held opinion"""
+    return any(len(sh & o) / max(1, min(len(sh), len(o))) >= 0.6 for o in held)
+
+
+def held_shingles():
+    recs = []
+    corpus = ROOT / 'data/flp_opinions.json'
+    if corpus.exists():
+        recs += json.loads(corpus.read_text())
+    recs += [json.loads(p.read_text()) for p in (STATE / 'docs').glob('*.json')]
+    return [shingles(d['text']) for d in recs]
 
 
 def known_shas():
@@ -208,25 +229,29 @@ def _run(target):
     docs_dir = STATE / 'docs'; docs_dir.mkdir(parents=True, exist_ok=True)
     # known covers merged opinions and done covers harvested ones, they overlap after a merge
     have_total = len(state['known'] | set(state['done']))
-    shas = known_shas(); cases = known_cases()
+    shas = known_shas(); cases = known_cases(); held = held_shingles()
     print(f"corpus {len(state['known'])} + harvested {len(state['done'])}; target {target}", flush=True)
     while have_total < target:
         search_more(state, want=3)
         if not state['queue']:
             print('no more candidates'); break
         cand = state['queue'].pop(0)
-        if same_case(cases, cand['name'], cand['date']):
+        if same_case(cases, cand['name'], cand['date'], cand['citation']):
             state['rejected'].append(cand['cluster_id']); print('same case already held', cand['name'], flush=True); save_state(state); continue
         try:
             d, src, text = fetch_one(cand)
         except Exception as exc:
             print('skip', cand['name'], exc, flush=True); state['rejected'].append(cand['cluster_id']); save_state(state); continue
-        if len(text) < 8000 or len(re.findall(r'scienter', text, re.I)) < 3 or not re.search(r'10\(b\)|10b-5|Securities Exchange Act|78j\(b\)|PSLRA|Reform Act', text):
+        if len(text) < 8000 or len(re.findall(r'scienter', text, re.I)) < 3 or len(re.findall(r'10\(b\)|10b-5|Securities Exchange Act|78j\(b\)|PSLRA|Reform Act|securities fraud', text)) < 4:
             state['rejected'].append(cand['cluster_id']); print('reject', cand['name'], len(text), flush=True); save_state(state); continue
         sha = hashlib.sha256(text.encode()).hexdigest()
         if sha in shas:  # same opinion filed under a second cluster
             state['rejected'].append(cand['cluster_id']); print('duplicate text', cand['name'], flush=True); save_state(state); continue
-        shas.add(sha); cases.append((_norm(cand['name']), __import__('datetime').date.fromisoformat(cand['date'][:10])))
+        sh = shingles(text)
+        if near_duplicate(sh, held):
+            state['rejected'].append(cand['cluster_id']); print('near duplicate', cand['name'], flush=True); save_state(state); continue
+        held.append(sh)
+        shas.add(sha); cases.append((_norm(cand['name']), __import__('datetime').date.fromisoformat(cand['date'][:10]), (cand['citation'] or '').strip()))
         rec = {'id': 'cl-' + cand['cluster_id'], 'name': cand['name'], 'circuit': cand['circuit'],
                'source_url': 'https://www.courtlistener.com' + d['absolute_url'], 'citation': cand['citation'] or cand['docket'],
                'date': cand['date'][:10], 'posture': 'unknown', 'text': text, 'provider': 'Free Law Project / CourtListener',

@@ -2,9 +2,9 @@
   "captured_on": "2026-09-26",
   "stored_on": "2026-09-27",
   "provider": "Free Law Project / CourtListener",
-  "document_count": 94,
-  "characters": 4532300,
-  "scope": "94 Second and Ninth Circuit appellate opinions from CourtListener (earliest five captured 2026-09, the rest via API v4 harvest); not a representative corpus. Source text may contain OCR or line-wrap artifacts.",
+  "document_count": 100,
+  "characters": 4621802,
+  "scope": "100 Second and Ninth Circuit appellate opinions from CourtListener (earliest five captured 2026-09, the rest via API v4 harvest); not a representative corpus. Source text may contain OCR or line-wrap artifacts.",
   "outcome_statistics": "These source documents do not add cases to outcome statistics.",
   "documents": [
     {
@@ -184,17 +184,6 @@
       "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
     },
     {
-      "id": "cl-10964999",
-      "name": "Construction Laborers Pension Trust of Greater St. Louis v. Funko Inc",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/10964999/construction-laborers-pension-trust-of-greater-st-louis-v-funko-inc/",
-      "citation": "24-4909",
-      "date": "2026-09-02",
-      "sha256": "0389413050d1d377a46e67f0fb5dc4b6a0c2692907124217cf17cc4fd97f14c6",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
       "id": "cl-1351820",
       "name": "Glazer Capital Management, LP v. Magistri",
       "circuit": "9",
@@ -235,17 +224,6 @@
       "citation": "774 F.3d 598",
       "date": "2014-12-16",
       "sha256": "8e86b81889ec49e9a6d2b8760820d3d113e2f6f91d766340861381417f5adf4b",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
-      "id": "cl-3053999",
-      "name": "Glazer Capital v. Magistri",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/3053999/glazer-capital-v-magistri/",
-      "citation": "06-16899",
-      "date": "2008-11-25",
-      "sha256": "98a505f67c027e703f35c2a90d665347fed48d6997c0019358043e319c7e9bbd",
       "retrieved_on": "2026-11-26",
       "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
     },
@@ -481,17 +459,6 @@
       "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
     },
     {
-      "id": "cl-9448759",
-      "name": "Amalgamated Bank v. Facebook, Inc.",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/9448759/amalgamated-bank-v-facebook-inc/",
-      "citation": "22-15077",
-      "date": "2023-12-04",
-      "sha256": "d6112be0719c7f6864f639d3f687113a3b26508d1363dfb6ef10d21b4753a28c",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
       "id": "cl-9455112",
       "name": "In Re Philip Morris Int'l Inc. SEC. Litig.",
       "circuit": "2",
@@ -543,17 +510,6 @@
       "citation": "22-2438",
       "date": "2025-10-06",
       "sha256": "c56796f688e4843aba84e684b6433fca8e93686bb8f576b37add41758a740901",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
-      "id": "cl-1242689",
-      "name": "Zucco Partners, LLC v. Digimarc Corp.",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/1242689/zucco-partners-llc-v-digimarc-corp/",
-      "citation": "552 F.3d 981",
-      "date": "2009-01-12",
-      "sha256": "31e5b1e8f821b6eb1b536d7f7fec0c4e6a0329fd4ae72441d14599f6ec6e6e47",
       "retrieved_on": "2026-11-26",
       "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
     },
@@ -646,28 +602,6 @@
       "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
     },
     {
-      "id": "cl-2820089",
-      "name": "Employees' Retirement System v. Green Mountain Coffee Roasters, et",
-      "circuit": "2",
-      "source_url": "https://www.courtlistener.com/opinion/2820089/employees-retirement-system-v-green-mountain-coffe/",
-      "citation": "14-199-cv",
-      "date": "2015-07-24",
-      "sha256": "7601bdaefdbd064937ac064176c11d79486044c74ec1070837e08ba311fdf181",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
-      "id": "cl-3030145",
-      "name": "Sparling v. Daou Systems, Inc.",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/3030145/sparling-v-daou-systems-inc/",
-      "citation": "397 F.3d 704",
-      "date": "2005-02-01",
-      "sha256": "1298ed79647167681db5eec0b6d85699eb81d1017cfbb04eb7d2b73bcf213237",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
       "id": "cl-3031196",
       "name": "Livid Holdings Ltd. v. Salomon Smith Barney, Inc.",
       "circuit": "9",
@@ -675,50 +609,6 @@
       "citation": "403 F.3d 1050",
       "date": "2005-04-05",
       "sha256": "f9456bfc21dd39471db723df16fea09c072196699f210c419aa5242235707e80",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
-      "id": "cl-3032331",
-      "name": "Sparling v. Daou",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/3032331/sparling-v-daou/",
-      "citation": "02-56989",
-      "date": "2005-06-20",
-      "sha256": "35a99b48b9f536833facdc44f0f7acd7cba5f4f607528de1da6b09bb54937955",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
-      "id": "cl-3032897",
-      "name": "Livid Holdings Ldt v. Salomon Smith Barney",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/3032897/livid-holdings-ldt-v-salomon-smith-barney/",
-      "citation": "03-35374",
-      "date": "2005-08-02",
-      "sha256": "a9aa037d953824791cbb21d684f5b60b165f7e2749500abd47ac83ecca20e2bf",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
-      "id": "cl-3052957",
-      "name": "South Ferry Lp v. Killinger",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/3052957/south-ferry-lp-v-killinger/",
-      "citation": "06-35511",
-      "date": "2008-09-08",
-      "sha256": "a17d5dee75cd7d7bbefa1476764c0209b5292d9a9edb82b9192f984b917d5191",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
-      "id": "cl-3054295",
-      "name": "Zucco Partners, LLC v. Digimarc",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/3054295/zucco-partners-llc-v-digimarc/",
-      "citation": "06-35758",
-      "date": "2009-01-12",
-      "sha256": "3cf2d85d7ecbd349f4c17c7397072cf55e947f600822ccdac1e191ac91a9ffa3",
       "retrieved_on": "2026-11-26",
       "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
     },
@@ -888,61 +778,6 @@
       "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
     },
     {
-      "id": "cl-789202",
-      "name": "In re Daou Systems, Inc. Securities Litigation",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/789202/in-re-daou-systems-inc-securities-litigation/",
-      "citation": "397 F.3d 704",
-      "date": "2005-02-02",
-      "sha256": "37e66cfff39657c6ab2bbfe3cf2d76801c77d7d494a7cb701d287b37735050c4",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
-      "id": "cl-791218",
-      "name": "Livid Holdings Ltd v. Salomon Smith Barney, Inc.",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/791218/livid-holdings-ltd-v-salomon-smith-barney-inc/",
-      "citation": "416 F.3d 940",
-      "date": "2005-08-02",
-      "sha256": "8abef72ea072cb053d6f3b2cb24f5256ce70f40c233630f14674840ee2399edb",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
-      "id": "cl-8438474",
-      "name": "Nursing Home Pension Fund, Local 144 v. Oracle Corp.",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/8438474/nursing-home-pension-fund-local-144-v-oracle-corp/",
-      "citation": "380 F.3d 1226",
-      "date": "2004-09-01",
-      "sha256": "26f7d3838ee41b310fd0d0f2e188b407df4659b4f5fa0eebb94060eea96bd5f2",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
-      "id": "cl-8438896",
-      "name": "Sparling v. Daou",
-      "circuit": "9",
-      "source_url": "https://www.courtlistener.com/opinion/8438896/sparling-v-daou/",
-      "citation": "411 F.3d 1006",
-      "date": "2005-02-02",
-      "sha256": "a53f9dba060e77ed7d8adb55e192be79c37f21f8810bacc07131a2f8f93dda81",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
-      "id": "cl-8442075",
-      "name": "Stratte-McClure v. Stanley",
-      "circuit": "2",
-      "source_url": "https://www.courtlistener.com/opinion/8442075/stratte-mcclure-v-stanley/",
-      "citation": "776 F.3d 94",
-      "date": "2015-01-12",
-      "sha256": "8d4be4947b4db00d7f32fcb62ea4420bd7df01d89e6cd672388a461c1a3b6dce",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
       "id": "cl-8442647",
       "name": "Indiana Public Retirement System v. SAIC, Inc.",
       "circuit": "2",
@@ -1020,17 +855,6 @@
       "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
     },
     {
-      "id": "cl-9421991",
-      "name": "New England Carpenters Guaranteed Annuity and Pension Funds v. AmTrust",
-      "circuit": "2",
-      "source_url": "https://www.courtlistener.com/opinion/9421991/new-england-carpenters-guaranteed-annuity-and-pension-funds-v-amtrust/",
-      "citation": "80 F.4th 158",
-      "date": "2023-08-23",
-      "sha256": "d977bcdb341e9efdc80feee12fd5730d1bdb4ad624565535c5bcef19a0b48c59",
-      "retrieved_on": "2026-11-26",
-      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
-    },
-    {
       "id": "cl-8437283",
       "name": "84 Employer-Teamster Joint Council Pension Trust Fund v. America West Holding Corp.",
       "circuit": "9",
@@ -1039,6 +863,248 @@
       "date": "2003-02-13",
       "sha256": "40c19aa58c9e29c8ebd3dae03c36ff8d7140d50ccccb1b8f7ee3e01856abc149",
       "retrieved_on": "2026-11-26",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-2820087",
+      "name": "Loreley Financing (Jersey) No. 3 Ltd. v. Wells Fargo Securities, LLC",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/2820087/loreley-financing-jersey-no-3-ltd-v-wells-fargo-securities-llc/",
+      "citation": "797 F.3d 160",
+      "date": "2015-07-24",
+      "sha256": "654ce21ae1d7cfb803eb93c7457389163fb6ca3359b0cde4bb959fa44d55c0c7",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-372623",
+      "name": "Commodity Futures Trading Commission v. Jack W. Savage",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/372623/commodity-futures-trading-commission-v-jack-w-savage/",
+      "citation": "611 F.2d 270",
+      "date": "1980-01-23",
+      "sha256": "8599e1a959828096baf062caed9f107fbbc3c434095bdf951c98c881238a7f30",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-392661",
+      "name": "Fed. Sec. L. Rep. P 98,005 State Teachers Retirement Board v. Fluor Corporation and Manufacturers Hanover Trust Company, Defendants",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/392661/fed-sec-l-rep-p-98005-state-teachers-retirement-board-v-fluor/",
+      "citation": "654 F.2d 843",
+      "date": "1981-06-22",
+      "sha256": "39f755259ab48b7bd2061163b74234ca05c3eaf63561db1ca99e1699cc41fe30",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-445102",
+      "name": "Robert S. Robertson v. Dean Witter Reynolds, Inc.",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/445102/robert-s-robertson-v-dean-witter-reynolds-inc/",
+      "citation": "749 F.2d 530",
+      "date": "1984-12-10",
+      "sha256": "a9ffca7dc90659a7761b2ddf40fab269affe09ebecff3b6a003b54cc7ee1a681",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-497054",
+      "name": "Dcd Programs, Ltd. v. Michael W. Leighton, Hill, Farrer & Burrill",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/497054/dcd-programs-ltd-v-michael-w-leighton-hill-farrer-burrill/",
+      "citation": "833 F.2d 183",
+      "date": "1987-11-27",
+      "sha256": "e27eadc9d860e594e36a9b2bb821e4ccd72df10c630df5fa1dc9ac2083d2e56a",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-530025",
+      "name": "In Re Apple Computer Securities Litigation",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/530025/in-re-apple-computer-securities-litigation/",
+      "citation": "886 F.2d 1109",
+      "date": "1989-09-25",
+      "sha256": "1fed0fb3f68eea0dbea4526578ff51e06e54b23dc4b2fe59da5f8195cceaa0a3",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-564320",
+      "name": "Kramer v. Time Warner Inc",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/564320/kramer-v-time-warner-inc/",
+      "citation": "937 F.2d 767",
+      "date": "1991-06-27",
+      "sha256": "2748f646a78cab1cc7a683dfdff4052e86c47c8de6f4055549d31f21b5092b88",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-591453",
+      "name": "David Hanon v. Dataproducts Corporation Jack C. Davis",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/591453/david-hanon-v-dataproducts-corporation-jack-c-davis/",
+      "citation": "976 F.2d 497",
+      "date": "1992-09-28",
+      "sha256": "7c406a5b9bfe529819e28c0b7bfd0ab17ce2c8034b61f5e8ff1ddb995f0823d6",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-657170",
+      "name": "In Re Time Warner Inc. Securities Litigation",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/657170/in-re-time-warner-inc-securities-litigation/",
+      "citation": "9 F.3d 259",
+      "date": "1993-11-30",
+      "sha256": "0cbb663c4ebcfed7a64117a65041585aef42a1750d9cd534f987b011af6e466c",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-671465",
+      "name": "Sarah B. Shields, Individually and as Representative of All Others Similarly Situated v. Citytrust Bancorp, Inc., George F. Taylor and Irwin Engelman",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/671465/sarah-b-shields-individually-and-as-representative-of-all-others/",
+      "citation": "25 F.3d 1124",
+      "date": "1994-06-02",
+      "sha256": "874ead9a90c5a8721f91c8dc9863e1f67416ff132f66e6003dd4beae7e9cfdeb",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-685125",
+      "name": "In Re Glenfed, Inc. Securities Litigation",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/685125/in-re-glenfed-inc-securities-litigation/",
+      "citation": "42 F.3d 1541",
+      "date": "1994-12-09",
+      "sha256": "3b46112d19781a22c2fa51c196d51a4e94474a050d9a69228ee5f61689cb93ed",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-7031508",
+      "name": "Acito v. IMCERA Group, Inc.",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/7031508/acito-v-imcera-group-inc/",
+      "citation": "47 F.3d 47",
+      "date": "1995-02-01",
+      "sha256": "b5ca64813fc3755d0cfa23faf54ac58c0a5635731bb2417c446b10b6bb0d42e7",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-7035065",
+      "name": "San Leandro Emergency Medical Group Profit Sharing Plan v. Philip Morris Companies, Inc.",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/7035065/san-leandro-emergency-medical-group-profit-sharing-plan-v-philip-morris/",
+      "citation": "75 F.3d 801",
+      "date": "1996-01-25",
+      "sha256": "bd09b6d213ef1f6dfee6b818034d5c96385f76fb7a4426acc1d27ca56dea5b2a",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-7040845",
+      "name": "Provenz v. Miller",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/7040845/provenz-v-miller/",
+      "citation": "102 F.3d 1478",
+      "date": "1996-09-11",
+      "sha256": "46e66f1759361785e5e88f3ad7cffbbf1ed1b9d555f2e1a3ccfc7e1b8ed76917",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-7060249",
+      "name": "Cooper v. Pickett",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/7060249/cooper-v-pickett/",
+      "citation": "137 F.3d 616",
+      "date": "1997-08-08",
+      "sha256": "1b37b27f1acda778d41a269b0252587fd21051632627e1eb5ab32f74b2cbeced",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-7080860",
+      "name": "Rothman v. Gregor",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/7080860/rothman-v-gregor/",
+      "citation": "220 F.3d 81",
+      "date": "2000-07-11",
+      "sha256": "89f98ebc6c0c643242c9c34cce2574663e48de4e02e52e0f4031341fcb40daa9",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-722401",
+      "name": "Fed. Sec. L. Rep. P 99,272, 96 Cal. Daily Op. Serv. 5268, 96 Daily Journal D.A.R. 8535 in Re Stac Electronics Securities Litigation. Timothy J. Anderson Neil Singer Arthur Singer, on Behalf of Themselves and All Others Similarly Situated v. Gary W. Clow Douglas Whiting Robert Johnson Alex Brown & Sons Incorporated Lawrence Finch",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/722401/fed-sec-l-rep-p-99272-96-cal-daily-op-serv-5268-96-daily-journal/",
+      "citation": "89 F.3d 1399",
+      "date": "1996-07-17",
+      "sha256": "506df75d95fe6c8db983e9e07eb36f37a8a0e47c742148faf02c8bc681a7b267",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-751844",
+      "name": "Securities and Exchange Commission v. Robert J. McNulty George G. Handgis, Franklin D. Roberts, John M. Shanklin and W.N. Thompson, John M. Shanklin",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/751844/securities-and-exchange-commission-v-robert-j-mcnulty-george-g-handgis/",
+      "citation": "137 F.3d 732",
+      "date": "1998-03-03",
+      "sha256": "a9cfb0da235fe88f54605dbc3e66105d14d80f27ff7429c6db2842ca5a961b48",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-784768",
+      "name": "Rombach v. Chang",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/784768/rombach-v-chang/",
+      "citation": "355 F.3d 164",
+      "date": "2004-01-20",
+      "sha256": "5a619fcff926dafaad695e28f6e0b126a3c51c5fc8e246a959add62d810f9a2e",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-8441742",
+      "name": "City of Pontiac Policemen's & Firemen's Retirement System v. UBS AG",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/8441742/city-of-pontiac-policemens-firemens-retirement-system-v-ubs-ag/",
+      "citation": "752 F.3d 173",
+      "date": "2014-05-06",
+      "sha256": "fde72e80ca619b352f666228ce2cf68f5fde3c5d191c3cd50aff5681a67d8ad0",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-8937585",
+      "name": "Goldman v. Belden",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/8937585/goldman-v-belden/",
+      "citation": "754 F.2d 1059",
+      "date": "1985-02-12",
+      "sha256": "48c3928970d94e9fc2dc85d988d8884fd0c4018e8eec99ffa20f3e1acf2e5a3e",
+      "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-8982148",
+      "name": "Cosmas v. Hassett",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/8982148/cosmas-v-hassett/",
+      "citation": "886 F.2d 8",
+      "date": "1989-09-12",
+      "sha256": "0389ba693624e45d0f50be92fcf1a8604d31fd02ed1ca3579a39befb5ef97593",
+      "retrieved_on": "2026-12-31",
       "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
     }
   ]

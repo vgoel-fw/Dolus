@@ -34,7 +34,7 @@ python3 scripts/signals.py some_facts.txt --statute 10b
 
 ## Data and present limits
 
-The corpus contains **6 public opinion excerpt records** and **94 full CourtListener opinions**. There are no fictional cases. Review requires checking the original opinion, posture, defendant coverage, ruling, quotation context, and treatment on top.
+The corpus contains **6 public opinion excerpt records** and **100 full CourtListener opinions**. There are no fictional cases. Review requires checking the original opinion, posture, defendant coverage, ruling, quotation context, and treatment on top.
 
 Reviewed comparisons are empty until a lawyer approves records; the default view shows real cases pending review, which never count toward rates. Appellate opinions are separate from trial-court motion rulings, and cases with settlement/dismissal metadata don't substitutes for a distinct scienter ruling from the backend.
 
@@ -71,9 +71,9 @@ See [data acquisition](docs/DATA.md), [doctrinal notes](docs/DOCTRINE.md), and [
 
 All fictional cases, examples and the demo mode are gone. Every record is a real opinion, and the validator rejects `synthetic: true`.
 
-The database holds **94 distinct published opinions** (33 Second Circuit, 61 Ninth Circuit, 1999 to 2026) with 6,930 searchable passages. Nine were picked by hand (Zucco v. Digimarc, In re Daou Systems, Novak v. Kasaks, Nguyen v. Endologix, Prodanova v. H.C. Wainwright, South Ferry v. Killinger, In re Silicon Graphics, Metzler v. Corinthian Colleges, Kalnit v. Eichler). The other 85 came from `scripts/harvest.py`, which searches CourtListener for published Second and Ninth Circuit opinions on scienter and keeps only ones that discuss it.
+The database holds **100 distinct published opinions** (43 Second Circuit, 57 Ninth Circuit, 1980 to 2026) with 7,638 searchable passages. Nine were picked by hand (Zucco v. Digimarc, In re Daou Systems, Novak v. Kasaks, Nguyen v. Endologix, Prodanova v. H.C. Wainwright, South Ferry v. Killinger, In re Silicon Graphics, Metzler v. Corinthian Colleges, Kalnit v. Eichler). The rest came from `scripts/harvest.py`, which searches CourtListener for published Second and Ninth Circuit opinions on scienter, most-cited first, and keeps only ones that discuss scienter and cite the securities fraud statute or rule at least four times.
 
-Each opinion stores its source URL, retrieval date and a sha256 of the text, and the app refuses to load an opinion whose text no longer matches. The harvester skips an opinion if the same text or the same case (same name, filed within a day) is already held. Original and amended versions of a case are kept as separate opinions. The passage index is cached in `var/`, so the first start after the corpus changes takes up to a minute and later starts are instant.
+Each opinion stores its source URL, retrieval date and a sha256 of the text, and the app refuses to load an opinion whose text no longer matches. The harvester skips an opinion if its text is identical to one already held, if the same case or reporter citation is already held, or if it shares more than 60% of its text with a held opinion (CourtListener often holds the same opinion twice, and amended versions of a case are near copies). Harvested opinions also store a `cite_count`. The passage index is cached in `var/`, so the first start after the corpus changes takes up to a minute and later starts are instant.
 
 CourtListener's API allows 5 requests a minute and 125 a day. The harvester waits about 13 seconds between requests and saves progress after each one, so you can stop and restart it:
 
@@ -85,7 +85,7 @@ python3 scripts/harvest.py run --target 100
 python3 scripts/harvest.py merge
 ```
 
-The target of 100 was not reached in the first session: the daily cap was hit at 94, and the last six can be added once it resets. Outside this environment, set `COURTLISTENER_TOKEN` first.
+The harvest is being run up to the daily cap over three days toward a ceiling of 300; the corpus will be larger than 100 once those runs are merged. Outside this environment, set `COURTLISTENER_TOKEN` first.
 
 ## Neuro-symbolic intent signals
 
