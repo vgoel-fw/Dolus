@@ -27,11 +27,14 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / 'var' / 'harvest'
 BASE = 'https://www.courtlistener.com/api/rest/v4/'
 DELAY = 13.0  # seconds between requests, about 4.6 per minute
+# (query, order). most-cited first, so what gets added is the case law other courts actually rely on
 QUERIES = [
-    'scienter AND ("strong inference" OR "10b-5" OR "PSLRA")',
-    '"deliberate recklessness" AND scienter',
-    'scienter AND ("insider sales" OR "confidential witness" OR "restatement")',
-    '"willful blindness" OR "conscious avoidance" AND securities',
+    ('scienter AND ("strong inference" OR "10b-5" OR "PSLRA")', 'citeCount desc'),
+    ('"deliberate recklessness" AND scienter', 'citeCount desc'),
+    ('scienter AND ("insider sales" OR "confidential witness" OR "restatement")', 'citeCount desc'),
+    ('"willful blindness" OR "conscious avoidance" AND securities', 'citeCount desc'),
+    ('scienter AND ("core operations" OR "10b5-1" OR "motive and opportunity")', 'citeCount desc'),
+    ('scienter AND securities AND ("Tellabs" OR "Silicon Graphics" OR "Novak")', 'citeCount desc'),
 ]
 FIELDS = 'id,absolute_url,plain_text,html_with_citations,html_lawbox,html,type'
 
@@ -44,6 +47,10 @@ def safe(url):
 
 
 _last = [0.0]
+
+
+class DailyLimit(Exception):
+    """courtlistener says the quota is spent for hours; stop and resume later"""
 
 
 def get(url):
@@ -63,7 +70,10 @@ def get(url):
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 m = re.search(r'(\d+) seconds', e.read().decode('utf-8', 'ignore'))
-                time.sleep(int(m.group(1)) + 3 if m else 30)
+                secs = int(m.group(1)) if m else 30
+                if secs > 600:
+                    raise DailyLimit(f'throttled for {secs // 3600}h{secs % 3600 // 60}m; resume then')
+                time.sleep(secs + 3)
                 continue
             if e.code in (500, 502, 503, 504):
                 time.sleep(20); continue
@@ -160,7 +170,7 @@ def search_more(state, want):
     """advance the search cursor until enough candidates are queued"""
     while len(state['queue']) < want and state['query_i'] < len(QUERIES):
         url = state.get('next') or BASE + 'search/?' + urlencode({
-            'q': QUERIES[state['query_i']], 'type': 'o', 'court': 'ca2 ca9', 'stat_Published': 'on', 'order_by': 'score desc'})
+            'q': QUERIES[state['query_i']][0], 'type': 'o', 'court': 'ca2 ca9', 'stat_Published': 'on', 'order_by': QUERIES[state['query_i']][1]})
         page = get(url)
         have = {c['cluster_id'] for c in state['queue']} | set(state['done']) | set(state['rejected']) | state['known']
         for r in page.get('results', []):
@@ -170,7 +180,7 @@ def search_more(state, want):
             have.add(cid)
             state['queue'].append({'cluster_id': cid, 'opinion_id': r['opinions'][0]['id'], 'name': r.get('caseName', ''),
                                    'circuit': '2' if r['court_id'] == 'ca2' else '9', 'date': r.get('dateFiled', ''),
-                                   'citation': (r.get('citation') or [''])[0], 'docket': r.get('docketNumber', '')})
+                                   'citation': (r.get('citation') or [''])[0], 'docket': r.get('docketNumber', ''), 'cite_count': r.get('citeCount', 0)})
         state['next'] = page.get('next')
         if not state['next']:
             state['query_i'] += 1
@@ -186,6 +196,13 @@ def fetch_one(cand):
 
 
 def run(target):
+    try:
+        _run(target)
+    except DailyLimit as exc:
+        print('stopped:', exc, '- progress is saved; run again then', flush=True)
+
+
+def _run(target):
     state = load('state.json', {'queue': [], 'done': [], 'rejected': [], 'next': None, 'query_i': 0})
     state['known'] = known_cluster_ids()
     docs_dir = STATE / 'docs'; docs_dir.mkdir(parents=True, exist_ok=True)
@@ -204,7 +221,7 @@ def run(target):
             d, src, text = fetch_one(cand)
         except Exception as exc:
             print('skip', cand['name'], exc, flush=True); state['rejected'].append(cand['cluster_id']); save_state(state); continue
-        if len(text) < 8000 or len(re.findall(r'scienter', text, re.I)) < 3:
+        if len(text) < 8000 or len(re.findall(r'scienter', text, re.I)) < 3 or not re.search(r'10\(b\)|10b-5|Securities Exchange Act|78j\(b\)|PSLRA|Reform Act', text):
             state['rejected'].append(cand['cluster_id']); print('reject', cand['name'], len(text), flush=True); save_state(state); continue
         sha = hashlib.sha256(text.encode()).hexdigest()
         if sha in shas:  # same opinion filed under a second cluster
@@ -217,7 +234,7 @@ def run(target):
                'coverage': 'full_opinion_text_as_served_by_api', 'review_status': 'needs_review',
                'sha256': hashlib.sha256(text.encode()).hexdigest(), 'data_kind': 'public_judicial_opinion',
                'capture_sha256': hashlib.sha256(src.encode()).hexdigest(),
-               'annotation_notice': 'Source text captured from CourtListener API; structural tags are draft heuristics, not attorney review or subsequent-treatment verification.'}
+               'cite_count': cand.get('cite_count', 0), 'annotation_notice': 'Source text captured from CourtListener API; structural tags are draft heuristics, not attorney review or subsequent-treatment verification.'}
         (docs_dir / (rec['id'] + '.json')).write_text(json.dumps(rec))
         state['done'].append(cand['cluster_id']); have_total += 1
         save_state(state)
