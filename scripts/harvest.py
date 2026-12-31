@@ -240,6 +240,8 @@ def _run(target):
             state['rejected'].append(cand['cluster_id']); print('same case already held', cand['name'], flush=True); save_state(state); continue
         try:
             d, src, text = fetch_one(cand)
+        except DailyLimit:
+            state['queue'].insert(0, cand); save_state(state); raise  # keep it for the next window
         except Exception as exc:
             print('skip', cand['name'], exc, flush=True); state['rejected'].append(cand['cluster_id']); save_state(state); continue
         if len(text) < 8000 or len(re.findall(r'scienter', text, re.I)) < 3 or len(re.findall(r'10\(b\)|10b-5|Securities Exchange Act|78j\(b\)|PSLRA|Reform Act|securities fraud', text)) < 4:
