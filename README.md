@@ -34,7 +34,7 @@ python3 scripts/signals.py some_facts.txt --statute 10b
 
 ## Data and present limits
 
-The corpus contains **6 public opinion excerpt records** and **122 full CourtListener opinions**. There are no fictional cases. Review requires checking the original opinion, posture, defendant coverage, ruling, quotation context, and treatment on top.
+The corpus contains **6 public opinion excerpt records** and **123 full CourtListener opinions**. There are no fictional cases. Review requires checking the original opinion, posture, defendant coverage, ruling, quotation context, and treatment on top.
 
 Reviewed comparisons are empty until a lawyer approves records; the default view shows real cases pending review, which never count toward rates. Appellate opinions are separate from trial-court motion rulings, and cases with settlement/dismissal metadata don't substitutes for a distinct scienter ruling from the backend.
 
@@ -71,7 +71,7 @@ See [data acquisition](docs/DATA.md), [doctrinal notes](docs/DOCTRINE.md), and [
 
 All fictional cases, examples and the demo mode are gone. Every record is a real opinion, and the validator rejects `synthetic: true`.
 
-The database holds **122 distinct published opinions** (57 Second Circuit, 65 Ninth Circuit, 1973 to 2026) with 9,567 searchable passages. Nine were picked by hand (Zucco v. Digimarc, In re Daou Systems, Novak v. Kasaks, Nguyen v. Endologix, Prodanova v. H.C. Wainwright, South Ferry v. Killinger, In re Silicon Graphics, Metzler v. Corinthian Colleges, Kalnit v. Eichler). The rest came from `scripts/harvest.py`, which searches CourtListener for published Second and Ninth Circuit opinions on scienter, most-cited first, and keeps only ones that discuss scienter and cite the securities fraud statute or rule at least four times.
+The database holds **123 distinct published opinions** (57 Second Circuit, 66 Ninth Circuit, 1973 to 2026) with 9,654 searchable passages. Nine were picked by hand (Zucco v. Digimarc, In re Daou Systems, Novak v. Kasaks, Nguyen v. Endologix, Prodanova v. H.C. Wainwright, South Ferry v. Killinger, In re Silicon Graphics, Metzler v. Corinthian Colleges, Kalnit v. Eichler). The rest came from `scripts/harvest.py`, which searches CourtListener for published Second and Ninth Circuit opinions on scienter, most-cited first, and keeps only ones that discuss scienter and cite the securities fraud statute or rule at least four times.
 
 Each opinion stores its source URL, retrieval date and a sha256 of the text, and the app refuses to load an opinion whose text no longer matches. The harvester skips an opinion if its text is identical to one already held, if the same case or reporter citation is already held, or if it shares more than 60% of its text with a held opinion (CourtListener often holds the same opinion twice, and amended versions of a case are near copies). Harvested opinions also store a `cite_count`. The passage index is cached in `var/`, so the first start after the corpus changes takes up to a minute and later starts are instant.
 
@@ -85,7 +85,7 @@ python3 scripts/harvest.py run --target 100
 python3 scripts/harvest.py merge
 ```
 
-The harvest is being run up to the daily cap over three days toward a ceiling of 300; day 1 is merged (the corpus grew from 94 to 122 distinct opinions that day) and days 2 and 3 are still to come. Outside this environment, set `COURTLISTENER_TOKEN` first.
+The harvest is being run up to the daily cap over three days toward a ceiling of 300; days 1 and 2 are under way (the corpus grew from 94 to 123 distinct opinions so far) and day 3 is still to come. Outside this environment, set `COURTLISTENER_TOKEN` first.
 
 ## Neuro-symbolic intent signals
 

@@ -2,9 +2,9 @@
   "captured_on": "2026-09-26",
   "stored_on": "2026-09-27",
   "provider": "Free Law Project / CourtListener",
-  "document_count": 122,
-  "characters": 5657177,
-  "scope": "122 Second and Ninth Circuit appellate opinions from CourtListener (earliest five captured 2026-09, the rest via API v4 harvest); not a representative corpus. Source text may contain OCR or line-wrap artifacts.",
+  "document_count": 123,
+  "characters": 5703638,
+  "scope": "123 Second and Ninth Circuit appellate opinions from CourtListener (earliest five captured 2026-09, the rest via API v4 harvest); not a representative corpus. Source text may contain OCR or line-wrap artifacts.",
   "outcome_statistics": "These source documents do not add cases to outcome statistics.",
   "documents": [
     {
@@ -1347,6 +1347,17 @@
       "date": "1982-02-19",
       "sha256": "4d440774c1a73477dbf9bc42a81986670494f0013561790d63fac9ce194f991c",
       "retrieved_on": "2026-12-31",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-8929390",
+      "name": "Burgess v. Premier Corp.",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/8929390/burgess-v-premier-corp/",
+      "citation": "727 F.2d 826",
+      "date": "1984-03-05",
+      "sha256": "d22adcf4e62f6144dea36a5b7430b26092908323e1d06ac9401b30b7705afdf4",
+      "retrieved_on": "2027-01-01",
       "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
     }
   ]
