@@ -2,9 +2,9 @@
   "captured_on": "2026-09-26",
   "stored_on": "2026-09-27",
   "provider": "Free Law Project / CourtListener",
-  "document_count": 142,
-  "characters": 6808971,
-  "scope": "142 Second and Ninth Circuit appellate opinions from CourtListener (earliest five captured 2026-09, the rest via API v4 harvest); not a representative corpus. Source text may contain OCR or line-wrap artifacts.",
+  "document_count": 150,
+  "characters": 7037224,
+  "scope": "150 Second and Ninth Circuit appellate opinions from CourtListener (earliest five captured 2026-09, the rest via API v4 harvest); not a representative corpus. Source text may contain OCR or line-wrap artifacts.",
   "outcome_statistics": "These source documents do not add cases to outcome statistics.",
   "documents": [
     {
@@ -1567,6 +1567,94 @@
       "date": "1992-06-19",
       "sha256": "e3939b6f8d78f1f54f0b9e764a02ef23918f39eedff3f953ad76db97f51e2174",
       "retrieved_on": "2027-01-01",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-2686383",
+      "name": "Dalton Petrie v. Electronic Game Card, Inc.",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/2686383/dalton-petrie-v-electronic-game-card-inc/",
+      "citation": "761 F.3d 959",
+      "date": "2014-07-30",
+      "sha256": "dad3e49de68294e6ddf5956302a93458b2dace25c5badcf805e43f597c51766b",
+      "retrieved_on": "2027-01-02",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-328548",
+      "name": "Blue Sky L. Rep. P 71,223, Fed. Sec. L. Rep. P 95,220 Berry Petroleum Company, an Arkansas Corp. (Dissolved) v. Adams & Peck",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/328548/blue-sky-l-rep-p-71223-fed-sec-l-rep-p-95220-berry-petroleum/",
+      "citation": "518 F.2d 402",
+      "date": "1975-06-23",
+      "sha256": "4271e06a4aabb0a7c35d52f2035d5de604fe770a10a9b193be6852a478578307",
+      "retrieved_on": "2027-01-02",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-403705",
+      "name": "Fed. Sec. L. Rep. P 98,722 Securities and Exchange Commission v. The Seaboard Corporation, Etc., Admiralty Fund and Admiralty Fund Growth Series Litigation Trust, Cross-Claimant/appellant v. Hugh Johnson & Company, Inc., Hugh Johnson, Norman Michael Keiser, and Ernst& Ernst, Cross-Defendants/appellees",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/403705/fed-sec-l-rep-p-98722-securities-and-exchange-commission-v-the/",
+      "citation": "677 F.2d 1301",
+      "date": "1982-05-24",
+      "sha256": "ae074748a1fb5290ecdb765d16ba850566ac48c724b600af93a3ae0163895c94",
+      "retrieved_on": "2027-01-02",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-484643",
+      "name": "Daniel J. Devaney, as Trustee Under Chapter 11 of the Bankruptcy Code for Cb & R (Holdings) Ltd. v. A.P. Chester",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/484643/daniel-j-devaney-as-trustee-under-chapter-11-of-the-bankruptcy-code-for/",
+      "citation": "813 F.2d 566",
+      "date": "1987-03-09",
+      "sha256": "efa4df982937f0dd8e6e523e6fc3c46f4072316f769efba5674dcdfb688a22ba",
+      "retrieved_on": "2027-01-02",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-7066016",
+      "name": "Grandon v. Merrill Lynch & Co.",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/7066016/grandon-v-merrill-lynch-co/",
+      "citation": "147 F.3d 184",
+      "date": "1998-06-19",
+      "sha256": "81609fa29b955da5500f340743f31d44e6a5434643b7fc5fbff119e8208b253a",
+      "retrieved_on": "2027-01-02",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-8443918",
+      "name": "Singh v. Cigna Corp.",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/8443918/singh-v-cigna-corp/",
+      "citation": "918 F.3d 57",
+      "date": "2019-03-05",
+      "sha256": "bf4de6914d357a4ba0979641d54d9a80912915680d3f4d57603a09e94dbc99a5",
+      "retrieved_on": "2027-01-02",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-8893305",
+      "name": "Heit v. Weitzen",
+      "circuit": "2",
+      "source_url": "https://www.courtlistener.com/opinion/8893305/heit-v-weitzen/",
+      "citation": "402 F.2d 909",
+      "date": "1968-10-03",
+      "sha256": "f6f30e9011933f9d8234edd45a08aa412da15b91226441bcc0b58d171be31fef",
+      "retrieved_on": "2027-01-02",
+      "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
+    },
+    {
+      "id": "cl-8918070",
+      "name": "Nelson v. Serwold",
+      "circuit": "9",
+      "source_url": "https://www.courtlistener.com/opinion/8918070/nelson-v-serwold/",
+      "citation": "576 F.2d 1332",
+      "date": "1978-04-03",
+      "sha256": "9de339d1abb02172eda586c2826ccc4c9f631ba6e15b3523017bdf9e08778fcd",
+      "retrieved_on": "2027-01-02",
       "capture_method": "courtlistener_api_v4_html_with_citations_to_text"
     }
   ]
