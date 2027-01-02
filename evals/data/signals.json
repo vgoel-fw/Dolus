@@ -1,7 +1,7 @@
 {
  "notice": "real sentences from CourtListener opinions in data/flp_opinions.json (checksummed). labels are one reviewer's read: positive only when the sentence asserts a factual instance about the parties; legal standards, other cases and negated statements are negative. needs a second attorney labeler before anyone leans on the numbers.",
  "label_rule": "positive = alleged or found fact about these parties matching the signal. negative = standard of law, other case, hypothetical, or the court saying it was not pleaded.",
- "split": "dev = Zucco, Daou, Novak. dev_b = 180 sentences from 93 later opinions, labeled blind; first used as a held-out set, then moved to dev when the insider-sale fix was built on it (2027-01-02). test = Nguyen, Prodanova, South Ferry, Silicon Graphics, Metzler, Kalnit (never tuned on). test_c = fresh sentences labeled blind after the fix (never tuned on).",
+ "split": "calibration = rules may be tuned on it (batch a: Zucco, Daou, Novak; batch b: 180 sentences from 93 later opinions, labeled blind). holdout = 6 opinions, never tuned on. blind_holdout = 35 other opinions, never tuned on and labeled without seeing the engine output.",
  "items": [
   {
    "id": "cl-4871940:36171:36345",
@@ -15,7 +15,8 @@
    "text": "As we discussed above, the SAC does not plead with\nparticularity facts showing that HCW or its executives\nconcealed information intentionally or with deliberate\nrecklessness.",
    "expected": [],
    "note": "court says concealment not pleaded",
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:37636:37940",
@@ -28,7 +29,8 @@
    "end": 37940,
    "text": "For one thing, the complaint provides specific facts concerning the Company\u2019s significant write-off of inventory directly following the Class Period, which tends to support the plaintiffs\u2019 contention that in*313ventory was seriously overvalued at the time the purportedly misleading statements were made.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:245:567",
@@ -41,7 +43,8 @@
    "end": 567,
    "text": "In two opinions issued in 1998, the district court dismissed both the original complaint and the plaintiffs\u2019 amended complaint pursuant to Fed.R.Civ.P. 12(b)(6) and 15 U.S.C. \u00a7 78u-4(b)(3)(A) for failure to plead with sufficient particularity facts supporting a strong inference that the defendants had acted fraudulently.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:58824:59245",
@@ -57,7 +60,8 @@
     "departure_timing",
     "gatekeeper_exit"
    ],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:1404:1613",
@@ -70,7 +74,8 @@
    "end": 1613,
    "text": "The district court determined that, pursuant to Daou, the\nplaintiffs\u2019 complaint failed to allege scienter with the requisite\nparticularity to survive dismissal under the PSLRA\u2019s height-\nened pleading standard.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:80975:81207",
@@ -83,7 +88,8 @@
    "end": 81207,
    "text": "Since the district\ncourt determined that any attempt to amend would be futile,\n\u201cwe will affirm the district court\u2019s dismissal on this basis if\nit is clear, upon de novo review, that the complaint could not\nbe saved by any amendment.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:43480:43595",
@@ -96,7 +102,8 @@
    "end": 43595,
    "text": "Plaintiffs also cite suspicious corporate acquisitions and insider stock sales to demonstrate defendants' scienter.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:61161:61734",
@@ -109,7 +116,8 @@
    "end": 61734,
    "text": "Absent allegations that the resignation at issue was uncharac-\nteristic when compared to the defendant\u2019s typical hiring and\n\f               ZUCCO PARTNERS v. DIGIMARC CORP.               1501\ntermination patterns or was accompanied by suspicious cir-\ncumstances, the inference that the defendant corporation\nforced certain employees to resign because of its knowledge\nof the employee\u2019s role in the fraudulent representations will\nnever be as cogent or as compelling as the inference that the\nemployees resigned or were terminated for unrelated personal\nor business reasons.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:3751:3973",
@@ -123,7 +131,8 @@
    "text": "The Report also included a\ndisclaimer 2 stating that HCW \u201cwill seek compensation from\nthe companies mentioned in this report for investment\nbanking services within three months following publication\nof the research report.",
    "expected": [],
    "note": "disclaimer text, not a motive allegation",
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-790656:39859:40133",
@@ -136,7 +145,8 @@
    "end": 40133,
    "text": "In re McKesson, 126 F.Supp.2d at 1273; see also Nursing Home, 380 F.3d at 1234 (\"It is reasonable to infer that the Oracle executives' detail-oriented management style led them to become aware of the allegedly improper revenue recognition of such significant magnitude[.]\").",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:8777:9174",
@@ -149,7 +159,8 @@
    "end": 9174,
    "text": "Digimarc filed a\nFederal Rule of Civil Procedure 12(b)(6) motion to dismiss\nthe First Amended Complaint, claiming that Zucco had failed\nto satisfy the loss causation and scienter requirements of sec-\ntion 10(b) of the Securities Exchange Act of 1934, as man-\ndated by the Private Securities Litigation Reform Act, 15\n\f              ZUCCO PARTNERS v. DIGIMARC CORP.             1477\nU.S.C. \u00a7 78u-4.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:6827:7199",
@@ -162,7 +173,8 @@
    "end": 7199,
    "text": "Shortly after plaintiff filed her first\namended complaint citing allegations from CW1, CW1\nsubmitted a declaration in the district court disavowing the\nplaintiff\u2019s allegations, denying having \u201cma[de] many of the\nstatements attributed to me,\u201d and stating that \u201cmost of the\nfactual assertions attributed to me . . . are contrary to my\nunderstandings of fact and my opinions.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:568:759",
@@ -175,7 +187,8 @@
    "end": 759,
    "text": "See Novak v. Kasaks, 997 F.Supp. 425 (S.D.N.Y.1998) (\u201cNovak I \u201d) (dismissing original complaint); Novak v. Kasaks, 26 F.Supp.2d 658 (S.D.N.Y.1998) (\u201cNovak II\u201d) (dismissing amended complaint).",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:2731:2840",
@@ -188,7 +201,8 @@
    "end": 2840,
    "text": "Plaintiffs now appeal the district court's dismissal of their Third Amended Complaint (\"TAC\") with prejudice.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:68054:68394",
@@ -202,7 +216,8 @@
    "text": "Thus, we reject Zucco\u2019s invitation to undermine\nthe PSLRA\u2019s distinct requirements for pleading falsity and\nscienter, and hold that Zucco\u2019s Sarbanes-Oxley certifications\nare not enough to create a strong inference of scienter and do\nnot make Zucco\u2019s otherwise insufficient allegations more\ncompelling by their presence in the same complaint.",
    "expected": [],
    "note": "court rejects SOX certification theory",
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:64999:65335",
@@ -215,7 +230,8 @@
    "end": 65335,
    "text": "The language in question read:\n    The registrant\u2019s other certifying officer and I have indicated in\n    this quarterly report whether or not there were significant\n    changes in internal controls or in other factors that could signifi-\n    cantly affect internal controls subsequent to the date of our most\n    recent evaluation . . .",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:47038:47151",
@@ -228,7 +244,8 @@
    "end": 47151,
    "text": "Finally, we see no alternative grounds for affirming the district court\u2019s dismissal of the plaintiffs\u2019 complaint.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:45569:45747",
@@ -243,7 +260,8 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:10382:10711",
@@ -256,7 +274,8 @@
    "end": 10711,
    "text": "A securities fraud complaint must now \"specify each statement alleged to have been misleading, the reason or reasons why the statement is misleading, and, if an allegation regarding the statement or omission is made on information and belief, the complaint shall state with particularity all facts on which that belief is formed.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:22712:22919",
@@ -270,7 +289,8 @@
    "text": "For Viklund to have made a false statement with\nintent or deliberate recklessness, he would have needed to\nknow about the Offering when the Report was published and\nhad control over the Report\u2019s publication.",
    "expected": [],
    "note": "hypothetical, not an allegation",
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:70991:71106",
@@ -284,7 +304,8 @@
    "text": "[and] awarded 110,000 options to Good-\nmanson, 35,000 options to Parker, and 20,000 options to\nGarel in March 1998.",
    "expected": [],
    "note": "option grant with no link to fraud",
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:5619:5848",
@@ -297,7 +318,8 @@
    "end": 5848,
    "text": "On September 13, 2004, Digimarc publicly announced that\nit had erroneously accounted for internal software expendi-\ntures and that due to these accounting errors it had likely\noverestimated earnings for the previous six quarters.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:13932:14167",
@@ -310,7 +332,8 @@
    "end": 14167,
    "text": "However, this circuit does strictly adhere to the PSLRA's mandate that the complaint \"state with particularity all facts on which [a] belief is formed,\" and in so doing, requires that a plaintiff reveal \"the sources of her information.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:32434:32552",
@@ -323,7 +346,8 @@
    "end": 32552,
    "text": "We now turn to the complaint in this case to determine whether the plaintiffs have met their burden to plead scienter.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:9511:9635",
@@ -336,7 +360,8 @@
    "end": 9635,
    "text": "\u201cWe review de novo the district court\u2019s dismissal of\nplaintiff\u2019s complaint for failure to state a claim under Rule\n12(b)(6).",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:7465:7733",
@@ -349,7 +374,8 @@
    "end": 7733,
    "text": "In the district court\u2019s view, the amended complaint failed to remedy the defects of the original one, including lack of particularity in pleading, unnamed sources, and lack of specific evidence of the Merrill Lynch defendants\u2019 knowledge of the \u201cBox and Hold\u201d practice.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:10893:11281",
@@ -362,7 +388,8 @@
    "end": 11281,
    "text": "In\nundertaking this review, we will \u201caccept the plaintiffs\u2019 allega-\ntions as true and construe them in the light most favorable to\nplaintiffs,\u201d Gompper v. VISX, Inc., 298 F.3d 893, 895 (9th\nCir. 2002), and will hold a dismissal inappropriate unless the\nplaintiffs\u2019 complaint fails to \u201cstate a claim to relief that is\n\f1478           ZUCCO PARTNERS v. DIGIMARC CORP.\nplausible on its face.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:7753:7901",
@@ -375,7 +402,8 @@
    "end": 7901,
    "text": "In addition, the district court found \u201cthat \u25a0 it would be futile to permit further amendment\u201d of the complaint and thus dismissed it with prejudice.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:14397:14535",
@@ -390,7 +418,8 @@
    "expected": [
     "concrete_personal_motive"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:7419:7585",
@@ -403,7 +432,8 @@
    "end": 7585,
    "text": "According to CW1,\nEuropean doctors in 2015 began sending Endologix a\n\u201cstream of complaints and incident reports\u201d claiming that\nNellix was migrating in their patients.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:25639:25831",
@@ -417,7 +447,8 @@
    "text": "But without\nparticularized allegations showing that he was directly\ninvolved with the Report and ignored its falsity, there is not\nenough factual support for a plausible inference of scienter.",
    "expected": [],
    "note": "negated: no allegation he ignored",
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:9525:9617",
@@ -430,7 +461,8 @@
    "end": 9617,
    "text": "The district court dismissed the complaint without preju-\ndice, giving Zucco leave to amend.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:19579:19771",
@@ -443,7 +475,8 @@
    "end": 19771,
    "text": "The district court dismissed the second amended\ncomplaint under Federal Rule of Civil Procedure 12(b)(6)\nbecause Nguyen had not satisfied the PSLRA\u2019s heightened\npleading standard for scienter.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:9704:9860",
@@ -456,7 +489,8 @@
    "end": 9860,
    "text": "Our review includes the face of the\ncomplaint, all materials incorporated into the complaint by\nreference, and evidence properly subject to judicial notice.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:37779:38085",
@@ -469,7 +503,8 @@
    "end": 38085,
    "text": "See Cabletron, 311 F.3d at 30 (validating the con-\nfidential source statements in a securities fraud complaint\nonly when they \u201care not conclusory allegations of fraud, but\nspecific descriptions of the precise means through which it\noccurred, provided by persons said to have personal knowl-\nedge of them\u201d).",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:57468:57688",
@@ -482,7 +517,8 @@
    "end": 57688,
    "text": "For example, man-\nagement would have to be aware that a software development\nproject had reached the \u201cpost-implementation\u201d stage or that\ncomputer engineers were working on software that did not\nqualify for \u201cinternal use.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:3676:3983",
@@ -497,7 +533,8 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:30510:30657",
@@ -510,7 +547,8 @@
    "end": 30657,
    "text": "This was so in Cozzarelli even though the defendants\nthere, unlike those here, sold some of their stock in the\ncompany while the study was ongoing.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:63210:63704",
@@ -523,7 +561,8 @@
    "end": 63704,
    "text": "A\nsigning officer must certify that he has reviewed the report,\nthat based on his knowledge the report \u201cdoes not contain any\nuntrue statement of a material fact or omit to state a material\n\f1502             ZUCCO PARTNERS v. DIGIMARC CORP.\nfact necessary in order to make the statements made . . . not\nmisleading,\u201d and that the report and any information included\nwithin the report \u201cfairly present in all material respects the\nfinancial condition and results of operations of the issuer\n. . . .",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:55263:55397",
@@ -536,7 +575,8 @@
    "end": 55397,
    "text": "Nothing in the complaint suggests that Ranjit\nhad access to the underlying information from which the\naccounting numbers were derived.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:46013:46169",
@@ -549,7 +589,8 @@
    "end": 46169,
    "text": "Another chart in the complaint explains the percentage of defendants' sales during the class period compared to their total sales through December 31, 2000.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:33424:33846",
@@ -562,7 +603,8 @@
    "end": 33846,
    "text": "[6] Where as here, however, such additional evidence is\nabsent, confidential witness statements may only be relied\nupon where the confidential witnesses are described \u201cwith\nsufficient particularity to support the probability that a person\n   2\n     Some circuits have questioned whether Tellabs requires a stricter stan-\ndard for evaluating the sufficiency of securities fraud complaints relying\non confidential witnesses.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:9805:9914",
@@ -577,7 +619,8 @@
    "expected": [
     "red_flags_disregarded"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:8595:8651",
@@ -591,7 +634,8 @@
    "text": "HCW thus ended before any of the events here took place.",
    "expected": [],
    "note": "timing word, no trading plan",
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:18001:18228",
@@ -604,7 +648,8 @@
    "end": 18228,
    "text": "Especially considering the substantial increase in share price\nand trading volume following the FDA approval\nannouncement, it strains plausibility that HCW believed it\nneeded to publish the Report to ensure a sold-out Offering.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:69586:69710",
@@ -617,7 +662,8 @@
    "end": 69710,
    "text": "In America\nWest, we noted that because \u201cnone of the [defendant\u2019s] execu-\ntive officers received options awards in 1997 . . .",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:12401:12793",
@@ -630,7 +676,8 @@
    "end": 12793,
    "text": "\u201c[A] complaint making'such allegations must \u2018(1) specify the statements that the plaintiff contends were fraudulent, (2) identify the speaker, (3) state where and when the statements were made, and (4)explain why the statements were fraudulent.\u2019 \u201d Shields v. Citytrust Bancorp, Inc., 25 F.3d 1124, 1128 (2d Cir.1994) (quoting Mills v. Polar Molecular Corp., 12 F.3d 1170, 1175 (2d Cir.1993)).",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:36264:36707",
@@ -643,7 +690,8 @@
    "end": 36707,
    "text": "The \"revenue\" listed in the report and provided to analysts and the market was, according to CW9, automatically set at 20% of a contract's total value if a Daou salesperson had even met with the prospective client to discuss a deal, 50% if Daou had submitted a deal proposal, 70% if Daou had submitted a formal bid on the deal, 90% if Daou \"appeared to have won\" but the deal was not formally closed and 100% when the sale was formerly closed.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:36127:36258",
@@ -656,7 +704,8 @@
    "end": 36258,
    "text": "The complaint describes the method by which Daou would determine and report its potential sales revenue to analysts and the market:",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:43596:43773",
@@ -670,7 +719,8 @@
    "text": "They assert that these events demonstrate that defendants \"had motive to inflate Daou's stock price and perpetuate the fraudulent scheme and course of business complained of....",
    "expected": [],
    "note": "generic motive (inflate stock price)",
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:60479:60669",
@@ -683,7 +733,8 @@
    "end": 60669,
    "text": "For other resignations occurring during the relevant time\nperiod, a plaintiff must allege sufficient information to differ-\nentiate between a suspicious change in personnel and a benign\none.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:7216:7276",
@@ -696,7 +747,8 @@
    "end": 7276,
    "text": "On April 9, 1998, the plaintiffs filed an amended complaint.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:9883:9989",
@@ -709,7 +761,8 @@
    "end": 9989,
    "text": "This motion was granted on August 4, 2006, when\nthe district court dismissed the complaint with prejudice.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:21588:21788",
@@ -722,7 +775,8 @@
    "end": 21788,
    "text": "We\naddress each of these allegations in turn, and then, as Tellabs\ninstructs, consider the allegations collectively to determine\nwhether the complaint as a whole raises a strong inference of\nscienter.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:9236:9435",
@@ -735,7 +789,8 @@
    "end": 9435,
    "text": "In its order dismissing the complaint, the\ndistrict court held that Zucco\u2019s First Amended Complaint had\nsatisfied the loss causation pleading requirements, but had\nfailed to properly allege scienter.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:17605:17882",
@@ -750,7 +805,8 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:12428:12604",
@@ -763,7 +819,8 @@
    "end": 12604,
    "text": "Thus, to adequately plead scienter,\na complaint must \u201cstate with particularity facts giving rise to\na strong inference that the defendant acted with the required\nstate of mind.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-790656:30812:30976",
@@ -776,7 +833,8 @@
    "end": 30976,
    "text": "Further, the complaint, although largely repetitive in its assertions, indicates that these practices allegedly occurred systematically throughout the class period.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:21742:21997",
@@ -790,7 +848,8 @@
    "text": "Under certain circumstances, we have found allegations of recklessness to be sufficient where plaintiffs alleged facts demonstrating that defendants failed to review or check information- that they had a duty to monitor, or ignored obvious signs of fraud.",
    "expected": [],
    "note": "legal standard",
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:77424:77717",
@@ -803,7 +862,8 @@
    "end": 77717,
    "text": "Although none of the SAC\u2019s allegations of scienter is indi-\nvidually cogent or compelling enough to survive under the\nPSLRA, we must also \u201cconsider the complaint in its entirety\u201d\nto determine whether \u201call of the facts alleged, taken collec-\ntively, give rise to a strong inference of scienter.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:65336:65548",
@@ -816,7 +876,8 @@
    "end": 65548,
    "text": "As the district court correctly pointed out, however, this language was\nomitted from subsequent certifications by governmental mandate (through\namendments to the SEC rules which became effective August 14, 2003).",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:40003:40402",
@@ -829,7 +890,8 @@
    "end": 40402,
    "text": "Some district courts in this circuit have on occasion stated that Rule 9(b) requires plaintiffs in securities fraud \u25a0 case\u2019s to allege the \u201csources that support the alleged specific facts,\u201d e.g., Blanchard v. Katz, 705 F.Supp. 1011, 1012 (S.D.N.Y.1989); Crystal v. Foy, 562 F.Supp. 422, 425 (S.D.N.Y.1983), but in no case have they dismissed a complaint for failure to identify confidential sources.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:45812:46046",
@@ -844,7 +906,8 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:42607:42824",
@@ -857,7 +920,8 @@
    "end": 42824,
    "text": "Accordingly,' a complaint can meet the new pleading requirement imposed by paragraph (b)(1) by providing documentary evidence and/or a sufficient general description of the personal sources of the plaintiffs\u2019 beliefs.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:62935:63184",
@@ -871,7 +935,8 @@
    "text": "Specifically, pursuant to\nsection 302(a) of the Sarbanes-Oxley Act, a company\u2019s \u201cprin-\ncipal executive officer or officers and the principal financial\nofficer or officers\u201d must certify the accuracy and reliability of\nits quarterly financial reports.",
    "expected": [],
    "note": "statute description",
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:70653:70990",
@@ -885,7 +950,8 @@
    "text": "The complaint\nat issue in America West established this fact by comparison\nof the individual defendants\u2019 prior year\u2019s compensation with\nthe year in question, noting that while \u201cnone of the executive\nofficers received option awards in 1997 for the previous\nyear,\u201d in the year in question \u201cAmerica West awarded Franke\n350,000 options . . .",
    "expected": [],
    "note": "describes another case",
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:73858:74124",
@@ -898,7 +964,8 @@
    "end": 74124,
    "text": "For individual\ndefendants\u2019 stock sales to raise an inference of scienter, plain-\ntiffs must provide a \u201cmeaningful trading history\u201d for purposes\n\f              ZUCCO PARTNERS v. DIGIMARC CORP.             1507\nof comparison to the stock sales within the class period.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:6225:6454",
@@ -911,7 +978,8 @@
    "end": 6454,
    "text": "The\ncomplaint alleges that while the FDA approval process was\nongoing, Endologix, its Chief Executive Officer John\nMcDermott, and its Chief Financial Officer Vaseem\n\f                   NGUYEN V ENDOLOGIX                         7",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:42826:43057",
@@ -924,7 +992,8 @@
    "end": 43057,
    "text": "Thus, we find no requirement in existing law that, in the ordinary course, complaints in securities fraud cases must name confidential sources, and we see no reason to impose such a requirement under the circumstances of this case.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:23592:23917",
@@ -937,7 +1006,8 @@
    "end": 23917,
    "text": "See S. Ferry LP, No. 2 v.\nKillinger, 542 F.3d 776, 784 (9th Cir. 2008) (\u201cWhere a\ncomplaint relies on allegations that management had an\nimportant role in the company but does not contain\nadditional detailed allegations about the defendants\u2019 actual\nexposure to information, it will usually fall short of the\nPSLRA standard.\u201d).",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-790656:4927:5220",
@@ -950,7 +1020,8 @@
    "end": 5220,
    "text": "Plaintiffs also allege that to their detriment they purchased their Daou shares during the class period at artificially inflated prices and that, had they been aware of Daou's true financial results and condition, they would not have purchased their shares, or at least not at the prices paid.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:14707:14892",
@@ -963,7 +1034,8 @@
    "end": 14892,
    "text": "At the pleading stage, a com-\nplaint stating claims under section 10(b) and Rule 10b-5 must\nsatisfy the dual pleading requirements of Federal Rule of\nCivil Procedure 9(b) and the PSLRA.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:16302:16418",
@@ -976,7 +1048,8 @@
    "end": 16418,
    "text": "However, this statement of the standard conceals the complexity and uncertainty that often surround its application.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:15557:15647",
@@ -991,7 +1064,8 @@
    "expected": [
     "concrete_personal_motive"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:35307:35464",
@@ -1004,7 +1078,8 @@
    "end": 35464,
    "text": "The complaint relies most heavily on\na 2016 University of Liverpool study that showed device\n\f                   NGUYEN V ENDOLOGIX                        23",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:54184:54354",
@@ -1017,7 +1092,8 @@
    "end": 54354,
    "text": "(quoting Daou,\n411 F.3d at 1022-23), a specific admission from a top execu-\ntive that \u201c \u2018[w]e know exactly how much we have sold in the\nlast hour around the world,\u2019 \u201d id.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:36662:36895",
@@ -1030,7 +1106,8 @@
    "end": 36895,
    "text": "But once again, the complaint provides no details\non the circumstances of this patient or why this case report\nshould have alerted Endologix to a broader problem with\nNellix that would have complicated the prospects for FDA\napproval.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:53950:54183",
@@ -1043,7 +1120,8 @@
    "end": 54183,
    "text": "To satisfy this standard, plaintiffs might include in their com-\nplaint \u201cspecific admissions from top executives that they are\ninvolved in every detail of the company and that they moni-\ntored portions of the company\u2019s database,\u201d id.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:10715:10863",
@@ -1058,7 +1136,8 @@
    "expected": [
     "statements_despite_warnings"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-790656:28456:28625",
@@ -1071,7 +1150,8 @@
    "end": 28625,
    "text": "By the following quarter, after the Candler Health Systems project revenues had been reported, Daou still did not have a contract and had incurred no actual labor costs.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:55585:55854",
@@ -1085,7 +1165,8 @@
    "text": "Where the defendants \u201cmust have known\u201d about\nthe falsity of the information they were providing to the pub-\nlic because the falsity of the information was obvious from\nthe operations of the company, the defendants\u2019 awareness of\nthe information\u2019s falsity can be assumed.",
    "expected": [],
    "note": "legal standard",
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:16642:17003",
@@ -1098,7 +1179,8 @@
    "end": 17003,
    "text": "[3] The Supreme Court recently defined \u201cstrong inference\u201d\nin Tellabs, concluding that a securities fraud complaint will\nsurvive a motion to dismiss under Federal Rule of Civil Pro-\ncedure 12(b)(6) \u201conly if a reasonable person would deem the\ninference of scienter cogent and at least as compelling as any\nopposing inference one could draw from the facts alleged.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:21021:21180",
@@ -1111,7 +1193,8 @@
    "end": 21180,
    "text": "Although such assertions gave the court \"pause,\" the court nonetheless held that Gross's complaint had not satisfied Rule 9(b)'s heightened pleading standards.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:73630:73815",
@@ -1124,7 +1207,8 @@
    "end": 73815,
    "text": "[16] As the district court correctly noted, the SAC \u201cfail[s]\nto provide any information on the trading history of Davis or\nRanjit for purposes of comparison to the stock sales at issue.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:15726:15876",
@@ -1137,7 +1221,8 @@
    "end": 15876,
    "text": "Similarly, plaintiffs describe Confidential Witness # 9 as follows: \"Confidential Witness 9 (`CW9') is a former Daou Regional Vice President of Sales.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:1287:1390",
@@ -1150,7 +1235,8 @@
    "end": 1390,
    "text": "We see no persuasive alternative grounds for upholding the district court\u2019s dismissal of the complaint.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:11892:12058",
@@ -1163,7 +1249,8 @@
    "end": 12058,
    "text": "In addition to pleading scienter, it is well-established that a securities fraud complaint must also plead certain facts with particularity in order to state a claim.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:18103:18372",
@@ -1176,7 +1263,8 @@
    "end": 18372,
    "text": "This requirement was generally met when corporate insiders were alleged to have misrepresented to the public material facts about the corporation\u2019s performance or prospects in order to keep the stock price artificially high while they sold their own shares at a profit.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:68760:69024",
@@ -1191,7 +1279,8 @@
    "expected": [
     "concrete_personal_motive"
    ],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:40893:41048",
@@ -1204,7 +1293,8 @@
    "end": 41048,
    "text": "Regardless, when considered individually and within the complaint as a\nwhole, Mahboob\u2019s statement is too unclear to support a strong inference\nof scienter.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:69025:69362",
@@ -1219,7 +1309,8 @@
    "expected": [
     "concrete_personal_motive"
    ],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:72580:72818",
@@ -1234,7 +1325,8 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:59849:59913",
@@ -1247,7 +1339,8 @@
    "end": 59913,
    "text": "A district court need not rewrite a deficient complaint however.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:67041:67380",
@@ -1261,7 +1354,8 @@
    "text": "Our\nsister circuits to rule on such questions have unanimously\nagreed that allowing Sarbanes-Oxley certifications to create\nan inference of scienter in \u201cevery case where there was an\naccounting error or auditing mistake made by a publicly\ntraded company\u201d would \u201ceviscerat[e] the pleading require-\nments for scienter set forth in the PSLRA.",
    "expected": [],
    "note": "other circuits' reasoning",
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:46170:46387",
@@ -1276,7 +1370,8 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:18890:18998",
@@ -1289,7 +1384,8 @@
    "end": 18998,
    "text": "The\ndistrict court dismissed this complaint for failure to state a\nclaim, but granted Nguyen leave to amend.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-790656:44467:44704",
@@ -1304,7 +1400,8 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:43480:43880",
@@ -1317,7 +1414,8 @@
    "end": 43880,
    "text": "See Daou, 411 F.3d at 1014 (\u201cA securities fraud complaint must now\n\u2018specify each statement alleged to have been misleading, the reason or rea-\nsons why the statement is misleading, and, if an allegation regarding the\nstatement or omission is made on information and belief, the complaint\nshall state with particularity all facts on which that belief is formed.\u2019 \u201d\n(quoting Gompper, 298 F.3d at 895)).",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:10562:10676",
@@ -1330,7 +1428,8 @@
    "end": 10676,
    "text": "In order to state a claim under these provisions, a complaint must allege that the defendants acted with scienter.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:27023:27314",
@@ -1343,7 +1442,8 @@
    "end": 27314,
    "text": "These allegations encounter an immediate first-level\nproblem: why would defendants promise the market that the\nFDA would approve Nellix if defendants knew the FDA\nwould eventually figure out that Nellix could not be\napproved due to \u201cintractable\u201d and \u201cunresolvable\u201d device\nmigration problems?",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-790656:41903:42181",
@@ -1356,7 +1456,8 @@
    "end": 42181,
    "text": "CW1 confirmed that such practices occurred, and the complaint indicates that G. Daou, D. Daou, McNeill, and \"in particular McGee[ ] presented themselves as knowledgeable about all aspects of the Company's finances, including earnings and revenue recognized under POC accounting.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:60623:60926",
@@ -1369,7 +1470,8 @@
    "end": 60926,
    "text": "Notably, the first sentence of the complaint introduces the action as one \"brought on behalf of a class of purchasers of Daou Systems, Inc.... common stock [during the class period], seeking damages resulting from a fraudulent scheme and course of business by defendants, which harmed [such] purchasers.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:27917:28155",
@@ -1382,7 +1484,8 @@
    "end": 28155,
    "text": "The complaint contains no factual allegations that\nthe watch list included the Offering, that a compliance\nofficer checked the list and realized the conflict, and then\nthat same officer approved the Report knowing that a\nconflict existed.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:9618:9694",
@@ -1395,7 +1498,8 @@
    "end": 9694,
    "text": "According to the district\ncourt, the Second Amended Complaint was no better.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-7080631:21271:21707",
@@ -1408,7 +1512,8 @@
    "end": 21707,
    "text": "Similarly, the pleading standard was met where the plaintiffs alleged that the defendants released to the investing public several highly positive predictions about the marketing prospects of a computer system to record hotel guests\u2019 long-distance telephone calls when they knew or should have known several facts about the system and its consumers that revealed \u201cgrave uncertainties and problems concerning future sales of\u2019 the system.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:23918:23997",
@@ -1421,7 +1526,8 @@
    "end": 23997,
    "text": "The complaint thus does not support a\nstrong inference of scienter for Viklund.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-4760008:9983:10131",
@@ -1436,7 +1542,8 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-3064395:76429:76612",
@@ -1449,7 +1556,8 @@
    "end": 76612,
    "text": "To create a strong\ninference of scienter, therefore, the corporate stock sales must\nbe significant enough and uncharacteristic enough to cast\ndoubt on the defendant company\u2019s motives.",
    "expected": [],
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-790656:15877:16091",
@@ -1463,7 +1571,8 @@
    "text": "As Vice President of Sales, CW9 was responsible for reporting weekly or bi-weekly sales information, such as sales status/backlog and forecast/pipeline information, to Daou's Vice Presidents and corporate officers.",
    "expected": [],
    "note": "reporting line only, no contrary statement",
-   "split": "dev"
+   "split": "calibration",
+   "batch": "a"
   },
   {
    "id": "cl-4871940:23435:23591",
@@ -1476,7 +1585,8 @@
    "end": 23591,
    "text": "As the SAC fails to\npresent facts establishing his involvement with the\ncompliance department\u2019s review of the Report, we cannot\ninfer that he knew about it.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1436780:23575:23770",
@@ -1489,7 +1599,8 @@
    "end": 23770,
    "text": "The district court and the parties at the time of the certified order were without the benefit of much of the case law underlying this opinion, including the Supreme Court\u2019s guidance on theory in",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:102253:102363",
@@ -1502,7 +1613,8 @@
    "end": 102363,
    "text": "Under these cir cumstances, Burgess's stock sales do not give rise to a strong inference of fraudulent intent.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-774794:10476:10623",
@@ -1515,7 +1627,8 @@
    "end": 10623,
    "text": "Defendants again moved to dismiss this complaint, contending that the amended complaint failed to cure the defects noted in the original complaint.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:116927:117264",
@@ -1528,7 +1641,8 @@
    "end": 117264,
    "text": "As noted, the complaint described the content of the reports, identified the officers who reviewed them (e.g., the named defendants), and who prepared them, albeit by department or job title (e.g., \"SGI's financial department\" and \"the marketing, engineering and manufacturing managers\" in conjunction with Indigo2's \"Program Director\").",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:94754:95035",
@@ -1543,7 +1657,8 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:17595:17795",
@@ -1556,7 +1671,8 @@
    "end": 17795,
    "text": "Strong growth, unfortunately, sometimes brings challenges, and there were several during the past quarter that we now believe caused our revenue to fall short of our expectations and earlier guidance.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:45464:45658",
@@ -1571,7 +1687,8 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:39939:40147",
@@ -1584,7 +1701,8 @@
    "end": 40147,
    "text": "Although Brody's complaint suggests an inference of deliberate recklessness, it lacks sufficient detail and foundation necessary to meet either the particularity or strong inference requirements of the PSLRA.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:5712:5912",
@@ -1597,7 +1715,8 @@
    "end": 5912,
    "text": "The restatement revealed that revenues were overstated by 10.5% for the quarter ending September 30, 2003, 4.5% for the quarter ending December 21, 2003, and 15% for the quarter ending March 31, 2004.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:26261:26398",
@@ -1610,7 +1729,8 @@
    "end": 26398,
    "text": "Brody's First Amended Complaint asserts10 that SGI is a Delaware Corporation that manufactures desktop graphic workstations and software.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:27766:27876",
@@ -1623,7 +1743,8 @@
    "end": 27876,
    "text": "September 21, 1995: McCracken announced at an industry conference that Indigo2 sales growth \"was accelerating.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-774794:9586:9780",
@@ -1636,7 +1757,8 @@
    "end": 9780,
    "text": "Kalnit filed this complaint as a class action, purporting to represent himself and all others who sold MediaOne securities during the period from March 31, 1999 through April 22, 1999 inclusive.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:116670:116877",
@@ -1649,7 +1771,8 @@
    "end": 116877,
    "text": "The majority faults Brody for \"fail[ing] to state facts relating to the internal reports, including their contents, who prepared them, which officers reviewed them and from whom she obtained the information.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:33379:33549",
@@ -1662,7 +1785,8 @@
    "end": 33549,
    "text": "Finally, while the court assumes that the facts in a complaint are true, it is not required to indulge unwarranted inferences in order to save a complaint from dismissal.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:59326:59619",
@@ -1675,7 +1799,8 @@
    "end": 59619,
    "text": "Based on the extensive record before us, we are nonetheless confident that Metzler was sufficiently well-informed of the deficiencies in the TAC and the prior complaints, and that no harm was suffered as a result of the district court's failure to provide a reasoned explanation for dismissal.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:26897:27008",
@@ -1688,7 +1813,8 @@
    "end": 27008,
    "text": "SGI assured investors that Indigo2 would help sustain a 40% growth rate and exceed $1 billion in sales in FY96.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:51842:52048",
@@ -1701,7 +1827,8 @@
    "end": 52048,
    "text": "In light of the relatively low percentage of holdings sold by the other officers, Kelly's relatively insignificant trading activity alone does not give rise to a strong inference of deliberate recklessness.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:52114:52210",
@@ -1716,7 +1843,8 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:38990:39272",
@@ -1732,7 +1860,8 @@
     "contrary_internal_information",
     "suspicious_trading_timing"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:50810:50880",
@@ -1745,8 +1874,9 @@
    "end": 50880,
    "text": "President McCracken sold just 2.6 percent of his holdings and options.",
    "expected": [],
-   "split": "test",
-   "note": "sale too small to be suspicious"
+   "split": "holdout",
+   "note": "sale too small to be suspicious",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:16781:17001",
@@ -1759,7 +1889,8 @@
    "end": 17001,
    "text": "The second alleged disclosure occurred on August 2, 2004, when Corinthian issued a press release announcing that it had cut its revenue and earnings projections for the fourth quarter of 2004 and all of fiscal year 2005.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:42116:42339",
@@ -1772,7 +1903,8 @@
    "end": 42339,
    "text": "This allegation is further supported by the statements of a confidential witness who alleged that the Defendants, Beal in particular, were regularly made aware of the status of Corinthian's enrollment and placement figures.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:103006:103190",
@@ -1785,7 +1917,8 @@
    "end": 103190,
    "text": "Considering the allegations regarding insider sales and the allegations regarding internal corporate memoranda together, Brody successfully surmounted the Reform Act's pleading hurdle.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:55762:56031",
@@ -1798,7 +1931,8 @@
    "end": 56031,
    "text": "In addition to dismissing the entire complaint, the district court granted summary judgment to individual officers Baskett, Burgess, Ramsay and Sekimoto based upon their declarations stating that they were not involved in any of the misrepresentations alleged by Brody.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:115970:116028",
@@ -1811,8 +1945,9 @@
    "end": 116028,
    "text": "Her complaint is therefore pled on information and belief.",
    "expected": [],
-   "split": "test",
-   "note": "pleading basis, not avoidance"
+   "split": "holdout",
+   "note": "pleading basis, not avoidance",
+   "batch": "a"
   },
   {
    "id": "cl-765192:99612:99848",
@@ -1825,7 +1960,8 @@
    "end": 99848,
    "text": "If vested stock options are considered, four of the individual defendants sold relatively modest portions of the shares they could have sold: McCracken sold 2.6% of his holdings and options; Baskett 7.7%; Ramsay 4.1%; and Sekimoto 6.9%.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:40354:40491",
@@ -1838,8 +1974,9 @@
    "end": 40491,
    "text": "Moreover, both Moore and Beal sold in a manner consistent with their pre-Class Period sales; they regularly sold as their options vested.",
    "expected": [],
-   "split": "test",
-   "note": "sales consistent with prior pattern"
+   "split": "holdout",
+   "note": "sales consistent with prior pattern",
+   "batch": "a"
   },
   {
    "id": "cl-1436780:8534:8603",
@@ -1852,7 +1989,8 @@
    "end": 8603,
    "text": "We must accept as true all well-pleaded allegations in the complaint.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:51004:51143",
@@ -1867,7 +2005,8 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:9536:9660",
@@ -1882,7 +2021,8 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:64576:64655",
@@ -1895,7 +2035,8 @@
    "end": 64655,
    "text": "Sales according to predetermined plans may \"rebut [ ] an inference of scienter.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1436780:25327:25540",
@@ -1908,7 +2049,8 @@
    "end": 25540,
    "text": "We would expect that a proper complaint which purports to rely on the existence of internal reports would contain at least some specifics from those reports as well as such facts as may indicate their reliability.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1436780:17957:18090",
@@ -1921,7 +2063,8 @@
    "end": 18090,
    "text": "A question remains, however, about reliance on the core-operations inference when it is the only basis for scienter in the complaint.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:64536:64694",
@@ -1934,7 +2077,8 @@
    "end": 64694,
    "text": "Moreover, we hold that it is clear that Janas could not have amended his complaint to show that it would have been futile to make a demand upon the directors.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-774794:12435:12623",
@@ -1947,7 +2091,8 @@
    "end": 12623,
    "text": "A complaint asserting securities fraud must also satisfy the heightened pleading requirement of Federal Rule of Civil Procedure 9(b), which requires fraud to be alleged with particularity.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:49118:49419",
@@ -1960,7 +2105,8 @@
    "end": 49419,
    "text": "In this case, we see no reason to distinguish vested stock options from shares because vested stock options can be converted easily to shares and sold immediately.16 Actual stock shares plus exercisable stock options represent the owner's trading potential more accurately than the stock shares alone.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:88582:88728",
@@ -1973,7 +2119,8 @@
    "end": 88728,
    "text": "Thus, Brody has given the defendants adequate notice of the specific instances of alleged fraud grounding her complaint to permit them to respond.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:20501:20570",
@@ -1986,7 +2133,8 @@
    "end": 20570,
    "text": "A Second Consolidated Amended Complaint was filed on October 3, 2005.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:101140:101330",
@@ -1999,7 +2147,8 @@
    "end": 101330,
    "text": "1997) (refusing to dismiss complaint brought under the Reform Act where two officers sold 33% and 50% of their respective stock holdings, and each of the named defendants sold some stock).30",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:72118:72297",
@@ -2012,7 +2161,8 @@
    "end": 72297,
    "text": "22, 1998) (dismissing complaint containing boilerplate language identical to the language in this complaint); Berger v. Ludwick, No C 97-0728-CAL, slip op. at 4-5 (N.D. Cal. Sept.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:45381:45442",
@@ -2025,7 +2175,8 @@
    "end": 45442,
    "text": "Accordingly, we turn to the allegedly suspicious stock sales.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:7488:7631",
@@ -2038,7 +2189,8 @@
    "end": 7631,
    "text": "We do this because we believe that Congress intended to bar those complaints that fail to raise a strong inference of intent or deliberateness.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-774794:22221:22604",
@@ -2051,8 +2203,9 @@
    "end": 22604,
    "text": "Plaintiff also argues that, because the district court stated that the motive allegations were sufficient to show that the defendants had \"defrauded Comcast,\" the allegations sufficiently demonstrate an intent to defraud the shareholders, because \"just as Comcast would want to know the information which Defendants concealed, investors would also want to know the same information\".",
    "expected": [],
-   "split": "test",
-   "note": "argument about motive, no concealment act"
+   "split": "holdout",
+   "note": "argument about motive, no concealment act",
+   "batch": "a"
   },
   {
    "id": "cl-765192:117702:117831",
@@ -2065,7 +2218,8 @@
    "end": 117831,
    "text": "The Reform Act neither explicitly nor implicitly mandates disclosure in the complaint itself of the sources of the facts alleged.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:69579:69826",
@@ -2078,7 +2232,8 @@
    "end": 69826,
    "text": "The Court takes judicial notice of five securities class action complaints filed in United States District Courts that contain the same boilerplate allegations of `negative internal reports' found in paragraph thirty of the complaint in this case.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:100229:100406",
@@ -2093,7 +2248,8 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:64661:64846",
@@ -2106,8 +2262,9 @@
    "end": 64846,
    "text": "In re Worlds of Wonder Sec. Litig., 35 F.3d 1407, 1427-28 (9th Cir. 1994) (sales based on pre-determined trading plan coupled with small sales amounts rebutted allegations of scienter).",
    "expected": [],
-   "split": "test",
-   "note": "describes another case"
+   "split": "holdout",
+   "note": "describes another case",
+   "batch": "a"
   },
   {
    "id": "cl-774794:16732:16914",
@@ -2120,7 +2277,8 @@
    "end": 16914,
    "text": "Insufficient motives, we have held, can include (1) the desire for the corporation to appear profitable and (2) the desire to keep stock prices high to increase officer compensation.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:46344:46558",
@@ -2133,8 +2291,9 @@
    "end": 46558,
    "text": "Among the relevant factors to consider are: (1) the amount and percentage of shares sold by insiders; (2) the timing of the sales; and (3) whether the sales were consistent with the insider's prior trading history.",
    "expected": [],
-   "split": "test",
-   "note": "legal standard"
+   "split": "holdout",
+   "note": "legal standard",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:40162:40353",
@@ -2147,7 +2306,8 @@
    "end": 40353,
    "text": "29, 2007) (dismissing for lack of scienter where several individual defendants sold no stock, and the sales of the sole defendant who sold \"were relatively small given his overall holdings\").",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:108121:108285",
@@ -2160,7 +2320,8 @@
    "end": 108285,
    "text": "Dodd) (\"[I]nstead of trying to take each case that came under the [S]econd [C]ircuit, we are trying to get to the point where we would have well-pleaded complaints.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:28031:28259",
@@ -2173,7 +2334,8 @@
    "end": 28259,
    "text": "Plaintiffs adequately pled loss causation in Daou because their complaint alleged that the market learned of and reacted to this fraud, as opposed to merely reacting to reports of the defendant's poor financial health generally.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:38537:38737",
@@ -2186,8 +2348,9 @@
    "end": 38737,
    "text": "Three factors are relevant to this inquiry: (1) the amount and percentage of the shares sold; (2) the timing of the sales; and (3) whether the sales were consistent with the insider's trading history.",
    "expected": [],
-   "split": "test",
-   "note": "legal standard"
+   "split": "holdout",
+   "note": "legal standard",
+   "batch": "a"
   },
   {
    "id": "cl-765192:51311:51469",
@@ -2202,7 +2365,8 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:46783:47113",
@@ -2215,7 +2379,8 @@
    "end": 47113,
    "text": "Specifically, she contends that the district court (1) improperly considered SEC filings in ruling on the motion to dismiss; (2) improperly treated the officers' stock options as stock shares for purposes of evaluating their stock sales; and (3) erroneously concluded that the officers' stock sales were not unusual or suspicious.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:36616:36999",
@@ -2228,7 +2393,8 @@
    "end": 36999,
    "text": "We review for abuse of discretion the district court's finding that it would not have been futile for Janas to make a demand on SGI's directors, see Greenspun v. Del E. Webb Corp., 634 F.2d 1204, 1208 (9th Cir. 1980), but review de novo the district court's dismissal of Janas' complaint without leave to amend, see Polich v. Burlington N., Inc., 942 F.2d 1467, 1472 (9th Cir. 1991).",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:70689:70845",
@@ -2241,8 +2407,9 @@
    "end": 70845,
    "text": "Virtually all of the shares sold by the officers in this case, were originally vested stock options that were converted to shares and then immediately sold.",
    "expected": [],
-   "split": "test",
-   "note": "neutral fact about option exercise"
+   "split": "holdout",
+   "note": "neutral fact about option exercise",
+   "batch": "a"
   },
   {
    "id": "cl-765192:13223:13477",
@@ -2255,8 +2422,9 @@
    "end": 13477,
    "text": "Our definition of recklessness, as taken from Sundstrand, strongly suggests that we continued to view it as a form of intentional or knowing misconduct.5 We used the words \"known\" and \"must have been aware,\" which suggest consciousness or deliberateness.",
    "expected": [],
-   "split": "test",
-   "note": "definition of recklessness"
+   "split": "holdout",
+   "note": "definition of recklessness",
+   "batch": "a"
   },
   {
    "id": "cl-774794:34374:34494",
@@ -2269,7 +2437,8 @@
    "end": 34494,
    "text": "We, therefore, need not and do not reach defendants' arguments alleging other deficiencies in the plaintiff's complaint.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-774794:24590:24992",
@@ -2282,7 +2451,8 @@
    "end": 24992,
    "text": "In Time Warner, 9 F.3d at 269, we held sufficient plaintiffs' allegations that \"defendants were motivated to misrepresent the status of... alliance negotiations to avoid jeopardizing talks with prospective partners, and to withhold disclosure of consideration of the rights offering to maintain a high stock price prior to announcement of the new rights offering in order to lessen the dilutive effect.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-774794:2741:2875",
@@ -2295,7 +2465,8 @@
    "end": 2875,
    "text": "For the reasons set forth below, we affirm the decision of the district court to dismiss plaintiff's complaint without leave to amend.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:101600:101660",
@@ -2308,7 +2479,8 @@
    "end": 101660,
    "text": "Brody overlooks crucial facts pertaining to Burgess's sales.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-774794:17379:17726",
@@ -2321,8 +2493,9 @@
    "end": 17726,
    "text": "Noting the absence of insider trading allegations, in Shields, we rejected as insufficient plaintiffs' allegations that the defendants concealed and misrepresented the corporation's financial condition to inflate the price of the common stock and to maintain artificially high prices in order to protect their executive positions and compensation.",
    "expected": [],
-   "split": "test",
-   "note": "describes another case"
+   "split": "holdout",
+   "note": "describes another case",
+   "batch": "a"
   },
   {
    "id": "cl-774794:18843:19147",
@@ -2335,8 +2508,9 @@
    "end": 19147,
    "text": "In Chill v. General Electric Co., 101 F.3d 263, 267 (2d Cir. 1996), plaintiffs alleged that \"GE's interest in justifying to its shareholders its over $1 billion investment in [its subsidiary] gave GE a motive to willfully blind itself to facts casting doubt on [the subsidiary's] purported profitability.",
    "expected": [],
-   "split": "test",
-   "note": "describes another case"
+   "split": "holdout",
+   "note": "describes another case",
+   "batch": "a"
   },
   {
    "id": "cl-765192:52054:52113",
@@ -2351,7 +2525,8 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:39752:39874",
@@ -2364,7 +2539,8 @@
    "end": 39874,
    "text": "Digiovanni made no sales during the Class Period; Moore sold only 37% of his total stock holdings during the Class Period.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:103526:103842",
@@ -2379,7 +2555,8 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:14791:15006",
@@ -2392,7 +2569,8 @@
    "end": 15006,
    "text": "Those slides stated that \"failure to adhere to program requirements impacts students [sic] skill development and may lead to student injury, lack of certification, poor patient care, [and] other end-customer impact.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:42983:43063",
@@ -2405,7 +2583,8 @@
    "end": 43063,
    "text": "In this case, Brody's complaint does not include adequate corroborating details.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:35170:35373",
@@ -2418,7 +2597,8 @@
    "end": 35373,
    "text": "In the same order, the district court dismissed Janas' derivative complaint because he failed to make a pre-suit demand on SGI's Board of Directors or otherwise show that a demand would have been futile.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:34394:34498",
@@ -2433,7 +2613,8 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:118869:119169",
@@ -2446,8 +2627,9 @@
    "end": 119169,
    "text": "As a result of the problems with the ASIC chips for use in the Indigo2 IMPACT Workstation, as well as weak sales in North America due to problems with SGI's North American direct sales force, weak OEM sales and weaker than expected sales in Europe, SGI's results for the month and quarter ended Sept.",
    "expected": [],
-   "split": "test",
-   "note": "product sales, not insider sales"
+   "split": "holdout",
+   "note": "product sales, not insider sales",
+   "batch": "a"
   },
   {
    "id": "cl-765192:30577:30719",
@@ -2460,7 +2642,8 @@
    "end": 30719,
    "text": "SGI again failed to ship the Indigo2 in volume and its sales continued to decline because the sales force reorganization had been ineffective.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-774794:3306:3453",
@@ -2473,7 +2656,8 @@
    "end": 3453,
    "text": "He purports to represent a class comprised of those who sold shares of MediaOne stock during the period between March 31, 1999 and April 22, 1999.1",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:47622:47818",
@@ -2486,7 +2670,8 @@
    "end": 47818,
    "text": "She states that her allegations are based in part on a review of SGI's SEC filings, and she clearly gleaned from the SEC Form 3 and 4 filings many of the facts regarding the officers' stock sales.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1199789:14476:14616",
@@ -2499,7 +2684,8 @@
    "end": 14616,
    "text": "More generally, the TAC refers to post-Class Period statements that confirm that Corinthian was aware of wrongdoing during the Class Period.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-1436780:18091:18340",
@@ -2512,7 +2698,8 @@
    "end": 18340,
    "text": "Where a complaint relies on allegations that management had an important role in the company but does not contain additional detailed allegations about the defendants\u2019 actual exposure to information, it will usually fall short of the PSLRA standard.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-774794:34082:34167",
@@ -2525,7 +2712,8 @@
    "end": 34167,
    "text": "Accordingly, plaintiff's complaint fails to assert a securities fraud claim properly.",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:119897:120061",
@@ -2538,7 +2726,8 @@
    "end": 120061,
    "text": "Advanta, 180 F.3d at 540-1(upholding dismissal of complaint where not all defendants sold stock, and those who did sold \"only small percentages of their holdings\").",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-765192:68444:68546",
@@ -2551,7 +2740,8 @@
    "end": 68546,
    "text": "Press, 166 F.3d at 538 (citing In re Time Warner Inc. Sec. Litig., 9 F.3d 259, 270-71 (2d Cir. 1993)).",
    "expected": [],
-   "split": "test"
+   "split": "holdout",
+   "batch": "a"
   },
   {
    "id": "cl-8982148:12033:12133",
@@ -2564,8 +2754,9 @@
    "end": 12133,
    "text": "In sum, we conclude that the amended complaint satisfied the particularity requirement of Rule 9(b).",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-763323:4706:4910",
@@ -2578,8 +2769,9 @@
    "end": 4910,
    "text": "Bingham explained that the company \u201chas experienced rapid growth and expansion\u201d and it was \u201cnow taking steps to slow the pace and to manage [its] growth, including sales and receivables, more effectively.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-8437283:78500:78581",
@@ -2592,8 +2784,9 @@
    "end": 78581,
    "text": "In May 1996, Continental sold 802,860 shares of Class B warrants to America West.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-4772390:15880:16044",
@@ -2606,8 +2799,9 @@
    "end": 16044,
    "text": "We are lowering our\n2017 guidance to reflect the temporary loss of third and fourth quarter 2017\nrevenue primarily related to placing Orianna . . . on a cash basis.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-807992:45724:45920",
@@ -2620,8 +2814,9 @@
    "end": 45920,
    "text": "In its opening brief, Plaintiff has not raised any issues concerning the district court\u2019s dismissal of Plaintiff\u2019s section 12(a)(2) claim and therefore has waived any issues concerning that claim.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-657170:28488:28712",
@@ -2634,8 +2829,9 @@
    "end": 28712,
    "text": "The difficulty with plaintiffs' motive and opportunity approach to scienter lies in the pleading of motive; no one doubts that the defendants had the opportunity, if they wished, to manipulate the price of Time Warner stock.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-685125:44665:45014",
@@ -2648,8 +2844,9 @@
    "end": 45014,
    "text": "See Greenstone v. Cambex Corp., 975 F.2d 22, 25 (1st Cir.1992) (\"The courts have uniformly held inadequate a complaint's general averment of the defendant's 'knowledge' of material falsity, unless the complaint also sets forth specific facts that make it reasonable to believe that defendant knew that a statement was materially false or misleading.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-7104119:3267:3575",
@@ -2662,8 +2859,9 @@
    "end": 3575,
    "text": "In their complaint, plaintiffs allege that between January 15 and March 22, 1999 (the \u201cclass period\u201d) PathoGenesis made at least three false and misleading statements designed to create the impression that PathoGenesis\u2019 impressive fourth quarter results were the result of increasing patient demand for TOBI.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-8442294:27425:27549",
@@ -2676,8 +2874,9 @@
    "end": 27549,
    "text": "The Complaint\u2019s allegations, taken together, are also sufficient to show that *308Green Mountain had the requisite scienter.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-2743624:41537:41624",
@@ -2690,8 +2889,9 @@
    "end": 41624,
    "text": "As a matter of law, CWl\u2019s account to this end does not add to an inference of scienter.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-9422670:38562:38788",
@@ -2704,8 +2904,9 @@
    "end": 38788,
    "text": "Huang again failed to say that during that quarter NVIDIA\nhad received about $349 million in total crypto-related\nrevenues, of which about $199 million came from sales of\nGeForce GPUs that had been reported as Gaming revenues.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-10013047:16520:16624",
@@ -2718,8 +2919,9 @@
    "end": 16624,
    "text": "Procedural Background\nThe complaint in this putative securities class action was\nfiled on April 7, 2020.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-7080860:21403:21647",
@@ -2732,8 +2934,9 @@
    "end": 21647,
    "text": "For a securities fraud claim, \u201cthe complaint shall, with respect to each act or omission alleged to violate this chapter, state with particularity facts giving rise to a strong inference that the defendant acted with the required state of mind.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-8442294:23645:23817",
@@ -2746,8 +2949,9 @@
    "end": 23817,
    "text": "The Complaint is replete with statements from various top executives that Green Mountain was struggling to meet demand and business was booming throughout the Class Period.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-9390653:12198:12476",
@@ -2760,8 +2964,9 @@
    "end": 12476,
    "text": "Reasoning that a plaintiff cannot be\nharmed by misrepresentations that did not induce the\npurchase or sale of stock, the district court stated that\nMaryland Electrical lacked standing to assert claims for\nmisrepresentations that occurred after it sold that last of its\nHP stock.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-2820087:104777:104832",
@@ -2774,8 +2979,9 @@
    "end": 104832,
    "text": "representations that form the basis of the fraud claim.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-10679427:75533:75611",
@@ -2788,8 +2994,9 @@
    "end": 75611,
    "text": "support scienter where the defendants \u201cknew facts or had access to information",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-10679427:32639:32768",
@@ -2802,8 +3009,9 @@
    "end": 32768,
    "text": "DISCUSSION\nI. Applicable Law\nA. Standard of Review\nWe review the district court\u2019s dismissal of a complaint for failure to state a",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-7104119:12108:12326",
@@ -2816,8 +3024,9 @@
    "end": 12326,
    "text": "We first address plaintiffs\u2019 allegation that PathoGenesis \u201ccould regularly track its sales data\u201d to show that the defendants knew or should have known that patient demand for TOBI was flat during the class *1036period.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-10679427:54491:54572",
@@ -2830,8 +3039,9 @@
    "end": 54572,
    "text": "Meyer, 761 F.3d at 250\u2014by repeatedly attributing its financial results during the",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-7060249:6757:6969",
@@ -2844,8 +3054,9 @@
    "end": 6969,
    "text": "The complaint states that Deloitte\u2019s certification of the financial statements was knowingly false, and Deloitte also deliberately or recklessly did not comply with Generally Accepted Auditing Standards (\u201cGAAS\u201d).",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-1039434:23286:23370",
@@ -2858,8 +3069,9 @@
    "end": 23370,
    "text": "We discern no reason that these concerns are less pertinent in the criminal context.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-5307326:22341:22423",
@@ -2872,8 +3084,9 @@
    "end": 22423,
    "text": "11 alleged offense inevitably affected the district court\u2019s view of whether it was",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-1351820:22112:22201",
@@ -2886,8 +3099,9 @@
    "end": 22201,
    "text": "executive knew about the FCPA violations would do nothing to resuscitate Glazer\u2019s claims.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-10784227:83502:83656",
@@ -2900,8 +3114,9 @@
    "end": 83656,
    "text": "Further, throughout this period, both CEO Perlmutter\nand CFO Jung attended regular meetings about the transition\nto the new information technology system.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-7093881:8247:8446",
@@ -2914,8 +3129,9 @@
    "end": 8446,
    "text": "But no facts are alleged in the complaint that would support an inference that the company\u2019s more optimistic predictions were known to be false or misleading at that time by the people who made them.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-8441517:10351:10494",
@@ -2928,8 +3144,9 @@
    "end": 10494,
    "text": "During the period alleged in the indictment[,] I knew that audited financial statements were prepared by auditors and were mailed to investors.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-530025:27329:27429",
@@ -2942,8 +3159,9 @@
    "end": 27429,
    "text": "Insider trading in suspicious amounts or at suspicious times is probative of bad faith and scienter.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-4315690:13101:13240",
@@ -2956,8 +3174,9 @@
    "end": 13240,
    "text": "552 F.3d 981, 989 (9th Cir. 2009), dismissing the complaint only if it fails \u201cto \u2018state a claim to relief that is plausible on its face.\u2019 \u201d",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-9008930:20472:20558",
@@ -2970,8 +3189,9 @@
    "end": 20558,
    "text": "The district court, in granting a directed verdict on these alleged omissions, stated:",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-761243:7238:7336",
@@ -2984,8 +3204,9 @@
    "end": 7336,
    "text": "Dismissal of a complaint pursuant to Federal Rule of Civil Procedure 12(b)(6) is reviewed de novo.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-8484859:2418:2694",
@@ -2998,8 +3219,9 @@
    "end": 2694,
    "text": "The Amended Complaint\u2019s factual allegations are based on (1) allegations from a complaint in a separate Sun Valley case, and (2) allegations from three confidential witnesses (listed as CW1-CW4 in the Amended Complaint, with CW3 and CW4 now identified as a single individual).",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-4850860:46653:46815",
@@ -3012,8 +3234,9 @@
    "end": 46815,
    "text": "Co., 848 F.3d 1161, 1172\n(9th Cir. 2016) (citations omitted); see also Eminence\nCapital, LLC v. Aspeon, Inc., 316 F.3d 1048, 1051\u201353 (9th\nCir. 2003) (per curiam).",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-6453927:10640:10801",
@@ -3026,8 +3249,9 @@
    "end": 10801,
    "text": "Plaintiffs claim that\nthis statement is misleading because Twitter\nsupposedly knew by this time that \u201csoftware errors\u201d\nwould\u2014not just \u201cmay\u201d\u2014harm the bottom line.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-8921553:33588:33727",
@@ -3040,8 +3264,9 @@
    "end": 33727,
    "text": "A defendant is entitled to a reasonable opportunity to answer the complaint and must *558be given adequate information to frame a response.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-10171818:41516:41578",
@@ -3054,8 +3279,9 @@
    "end": 41578,
    "text": "that such bonuses therefore could not be expensed when earned.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-2820087:35018:35128",
@@ -3068,8 +3294,9 @@
    "end": 35128,
    "text": "The complaint plausibly suggests that these alleged misrepresentations were made by both Wachovia and Harding.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-10784227:11946:12159",
@@ -3082,8 +3309,9 @@
    "end": 12159,
    "text": "Around the same time, IT systems and\nlogistics employees in Funko\u2019s United Kingdom office\nwarned that it was \u201cquite clear\u201d the Oracle project was \u201cnot\nin a good place\u201d given the lack of clear management or\nvision.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-2761260:28981:29217",
@@ -3096,8 +3324,9 @@
    "end": 29217,
    "text": "Count VI of the Amended Complaint alleges that certain individual Defendants violated section 20(a) of the Exchange Act because they were controlling persons who had direct and supervisory involvement in day-to-day operations of Apollo.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-4850860:43832:44121",
@@ -3110,8 +3339,9 @@
    "end": 44121,
    "text": "But Plaintiffs cannot properly rely on such\nunpleaded additional statements in defending the adequacy\nof their SAC, because the PSLRA explicitly requires that the\ncomplaint \u201cspecify each statement alleged to have been\nmisleading\u201d and \u201cthe reason or reasons why the statement is\nmisleading.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-757840:63952:64158",
@@ -3124,8 +3354,9 @@
    "end": 64158,
    "text": "Following the company's release of its fourth-quarter sales figures on August 19, PDA stock dropped roughly 38%, from approximately eight dollars ($8) per share to approximately five dollars ($5) per share.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-8903332:166236:166396",
@@ -3138,8 +3369,9 @@
    "end": 166396,
    "text": "Since the issue on this point is very close, I could well be wrong and the SEC may be correct in urging that the district court\u2019s finding was clearly erroneous.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-765484:39146:39367",
@@ -3152,8 +3384,9 @@
    "end": 39367,
    "text": "\u201cOnly if no reasonable juror could determine that the undisclosed [information] would have assumed actual significance in the deliberations of the reasonable [investor] should materiality be determined as a matter of law.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-9422670:54534:54657",
@@ -3166,8 +3399,9 @@
    "end": 54657,
    "text": "The declaration stated that the\ndeclarant had not made a number of specific statements attributed to FE\n5 in the complaint.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-384555:61766:61996",
@@ -3180,8 +3414,9 @@
    "end": 61996,
    "text": "Whether the SEC may seek injunctive relief against tipping which has not been shown to have resulted in tippee trading is an issue not before us, and we do not wish our formulation of the duty involved to be taken to imply a view.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-685125:53324:53477",
@@ -3194,8 +3429,9 @@
    "end": 53477,
    "text": "The inference of scienter test is designed to deal with this in terrorem effect of discovery costs by weeding out groundless cases at the pleading stage.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-530025:22434:22727",
@@ -3208,8 +3444,9 @@
    "end": 22727,
    "text": "In order to avoid Rule 10b-5 liability, any material information which insiders fail to disclose must be transmitted to the public with a degree of intensity and credibility sufficient to effectively counter-balance any misleading impression created by the insiders' one-sided representations.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-8929390:33016:33110",
@@ -3222,8 +3459,9 @@
    "end": 33110,
    "text": "Such sound standards of justice should not be ignored in the interpretation of Washington law.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-5094373:6448:6503",
@@ -3236,8 +3474,9 @@
    "end": 6503,
    "text": "15 on the floors that dealers are pretty excited about.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-8921553:9942:10110",
@@ -3250,8 +3489,9 @@
    "end": 10110,
    "text": "The district court also determined that the complaint did not meet the pleading requirement of Rule 9(b) in that it failed to aver the alleged fraud with particularity.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-8442647:28879:29209",
@@ -3264,8 +3504,9 @@
    "end": 29209,
    "text": "SAIC responds that it is simply implausible that it (or, for that matter, any of the defendants) would deliberately conceal the *97\u201cmisconduct of rogue employees for just over two months, from the filing of the 10-K on March 25 until [SAIC\u2019s] disclosures on June 2, 2011,\u201d because the benefits of a brief concealment would be low.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-7092139:20143:20317",
@@ -3278,8 +3519,9 @@
    "end": 20317,
    "text": "Unterberg held that plaintiffs allegations that Xerox had neglected to disclose the gambling problems of the CEO of Micro-lytics were not sufficient to allege loss causation.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-8982148:6385:6522",
@@ -3292,8 +3534,9 @@
    "end": 6522,
    "text": "The district judge concluded that the amended complaint failed to plead fraud with particularity and failed to adequately plead scienter.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-7093881:15522:15916",
@@ -3306,8 +3549,9 @@
    "end": 15916,
    "text": "Plaintiffs argue that the defendants\u2019 statement about third quarter earnings being less than expected \u201cdue to\u201d the termination of the independent Homecare distribution network and transition was a \u201clater statement by the defendant along the lines of T knew it all along.\u2019 \u201d17 The statement arguably implies that the consolidation of marketing had not worked out as well and as rapidly as hoped.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-4488883:41785:41969",
@@ -3320,8 +3564,9 @@
    "end": 41969,
    "text": "Only the second\nclause of \u00a7 14(e) contemplates a scienter requirement;\nCongress did not use the words signaling a heightened\nstandard of culpability in the first clause of the statute.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-380500:25765:25822",
@@ -3334,8 +3579,9 @@
    "end": 25822,
    "text": "has provided the framework for private offering analysis.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-2360612:3970:4176",
@@ -3348,8 +3594,9 @@
    "end": 4176,
    "text": "It accordingly granted MBIA\u2019s motion and dismissed the complaint on the statute of limitations ground, expressly declining to reach MBIA\u2019s alternative defenses involving Rule 9(b) and the statute of repose.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-445102:26052:26312",
@@ -3362,8 +3609,9 @@
    "end": 26312,
    "text": "To apply section 10(b) to conduct that is merely negligent, the Court decided, would ignore the fact that when Congress intended to accomplish that result it did so expressly, and subjected such actions to procedural restrictions not found under section 10(b).",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-10013047:17498:17762",
@@ -3376,8 +3624,9 @@
    "end": 17762,
    "text": "The district court also held that\nWalleye failed to allege sufficient facts showing defendants\nacted with scienter, noting that the timing of the block sale\nfollowed Intelsat\u2019s earnings announcement for third-quarter\n\f WALLEYE OPPORTUNITIES V. SILVER LAKE GROUP 13",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-7080860:20704:21116",
@@ -3390,8 +3639,9 @@
    "end": 21116,
    "text": "The Appellants base this belief on: (1) poor sales of most of GT\u2019s software titles during the GT Class Period, in comparison with the amount of royalties advanced; (2) GT\u2019s allegations in lawsuits seeking to recover royalty advances from particular software developers for failing to deliver technologically or commercially viable products; and (3) GT\u2019s $73.8 million *90write-off for the fourth quarter of 1997.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-2768873:39834:39909",
@@ -3404,8 +3654,9 @@
    "end": 39909,
    "text": "11 conscious misbehavior or recklessness and therefore must show \u201cconscious",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-10326057:121935:122009",
@@ -3418,8 +3669,9 @@
    "end": 122009,
    "text": "vote in favor of the merger and did not show that they relied on the proxy",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-4413358:19552:19835",
@@ -3432,8 +3684,9 @@
    "end": 19835,
    "text": "Section 10(b) of the Securities Exchange Act of 1934 makes it unlawful \u2018[t]o use or employ, in connection with the purchase or sale of any security ... any manipulative or deceptive device or contrivance in contravention of such rules and regulations as the Commission may prescribe.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-7031817:3870:4022",
@@ -3448,8 +3701,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-4892309:45284:45589",
@@ -3462,8 +3716,9 @@
    "end": 45589,
    "text": "Second, Alphabet contends that the 10-Q omissions were\nnot material because the software bug did not lead to the\nrelease of sensitive information like financial or medical\ninformation or cause harm to any user and because\nAlphabet\u2019s revenue increased from $12 billion to $30 billion\nbetween 2017 and 2018.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-1193151:640:869",
@@ -3476,8 +3731,9 @@
    "end": 869,
    "text": "The SEC alleged that Alan Phan used stock registered only for employee compensation purposes to raise capital from the public for the cash-strapped publicly traded company he led in 1999, thereby violating federal securities law.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-776957:39380:39485",
@@ -3492,8 +3748,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-10691344:36558:36620",
@@ -3506,8 +3763,9 @@
    "end": 36620,
    "text": "render unproblematic any implied reliance on the SEC findings.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-4892309:15130:15360",
@@ -3522,8 +3780,9 @@
    "expected": [
     "concealment"
    ],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-384555:33107:33293",
@@ -3536,8 +3795,9 @@
    "end": 33293,
    "text": "The reason for the \u201cdisclose or abstain\u201d rule is the unfairness in permitting an insider to trade for his own account on the basis of material inside information not available to others.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-377111:9032:9339",
@@ -3550,8 +3810,9 @@
    "end": 9339,
    "text": "According to the complaint and various affidavits and memoranda submitted by plaintiffs in the district court,6 the three transactions outlined above were the result of a conspiracy to defraud IIT between those in control of IOS and Management, together with Lipper and those in control of the King complex.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-685125:36090:36447",
@@ -3564,8 +3825,9 @@
    "end": 36447,
    "text": "Given these allegations of falseness, which are not particular but rather conclusory in the extreme, we sympathize with defendants' observation that the drafters of the complaint often seem to have done little more than copy verbatim language from GlenFed's public filings, and then proclaim at more or less regular intervals that the statements were false.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-564320:13304:13512",
@@ -3578,8 +3840,9 @@
    "end": 13512,
    "text": "The district court dismissed these claims on the ground that the Equity Plan and stock option adjustments were made by Warner, not Time, and occurred some five months after the completion of the tender offer.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-4877428:67196:67449",
@@ -3592,8 +3855,9 @@
    "end": 67449,
    "text": "Here, unlike in Proshares, the complaint plausibly alleges\nthat Credit Suisse gave itself the right to accelerate the notes it issued such\nthat it could use its own trading to depress their price, force redemptions,\nand profit at its investors\u2019 expense.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-617086:18378:18538",
@@ -3606,8 +3870,9 @@
    "end": 18538,
    "text": "\u201cTo survive a motion to dismiss, a complaint must contain sufficient factual matter, accepted as true, to state a claim to relief that is plausible on its face.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-10171818:68632:68692",
@@ -3620,8 +3885,9 @@
    "end": 68692,
    "text": "establish that BDO\u2019s false audit certification was material.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-9008930:20130:20471",
@@ -3634,8 +3900,9 @@
    "end": 20471,
    "text": "The alleged omissions are that the defendants concealed: A) the $4.2 million \u201ccommission\u201d paid to Guy for his role in the private placement; B) the \u201cno-risk\u201d deals given to certain investors; C) Gibson, Dunn 6 Crutcher\u2019s advice to delay the closing of the private placement; and D) the large number of potential investors who were contacted.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-814260:43649:43721",
@@ -3648,8 +3915,9 @@
    "end": 43721,
    "text": "Accordingly, we reverse the district court\u2019s dismissal of the complaint.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-1448459:44151:44221",
@@ -3662,8 +3930,9 @@
    "end": 44221,
    "text": "the performance history, investment strategy, principals\u2019 track record",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-6450199:33632:33705",
@@ -3676,8 +3945,9 @@
    "end": 33705,
    "text": "The Complaint likewise fails to allege \u201cstrong circumstantial evidence of",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-776957:36858:37034",
@@ -3692,8 +3962,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-2683964:27689:27993",
@@ -3706,8 +3977,9 @@
    "end": 27993,
    "text": "552 F.3d at 1000 (\u201c[Allegations that senior management ... closely reviewed the accounting numbers generated ... each quarter (through the use of the Access databases), and that top executives had several meetings in which they discussed quarterly inventory numbers\u201d insufficient to establish scien-ter).",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-9455112:6345:6428",
@@ -3720,8 +3992,9 @@
    "end": 6428,
    "text": "benefit of adult smokers, society, [PMI,] and [its] shareholders,\u201d id. at 1885 \u00b6 3.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-612383:32052:32221",
@@ -3734,8 +4007,9 @@
    "end": 32221,
    "text": "However, it is unnecessary to decide that issue, because the amended complaint \u201coffers \u2018sufficient detail to give defendants ample notice of [the] loss causation theory,",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-9384692:43896:44077",
@@ -3748,8 +4022,9 @@
    "end": 44077,
    "text": "A complaint relying on\nconfidential witness statements must describe the\nconfidential witnesses \u201cwith sufficient particularity to\nestablish their reliability and personal knowledge.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-8903332:142086:142186",
@@ -3762,8 +4037,9 @@
    "end": 142186,
    "text": "CCI also amended its complaint to allege violations of \u00a7 16 of the 1934 Act, 15 U.S.C. \u00a7 78p (1970).",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-4420023:35274:35399",
@@ -3776,8 +4052,9 @@
    "end": 35399,
    "text": "Indeed, professional investors, and most amateur investors as well, know how to devalue the optimism of corporate executives.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-4877428:34940:35165",
@@ -3790,8 +4067,9 @@
    "end": 35165,
    "text": "As we discuss in detail below, Set Capital specifically\nalleges that Credit Suisse executed its hedging trades on February 5\nfor a manipulative purpose\u2014to trigger a liquidity squeeze that would\ndestroy the value of XIV Notes.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-10691344:1874:2041",
@@ -3806,8 +4084,9 @@
    "expected": [
     "concealment"
    ],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-377111:30745:30818",
@@ -3820,8 +4099,9 @@
    "end": 30818,
    "text": "Here all the accounting work was and had to be done in the United States.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-6622120:6987:7377",
@@ -3834,8 +4114,9 @@
    "end": 7377,
    "text": "To\nrecover damages for violations of Section 10(b) and Rule\n10b-5, as Macomb is seeking to do, \u201ca plaintiff must prove\n(1) a material misrepresentation or omission by the\ndefendant; (2) scienter; (3) a connection between the\nmisrepresentation or omission and the purchase or sale of a\nsecurity; (4) reliance upon the misrepresentation or\nomission; (5) economic loss; and (6) loss causation.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-481331:5177:5339",
@@ -3848,8 +4129,9 @@
    "end": 5339,
    "text": "On July 10, 1985, Fluor filed a motion to dismiss the complaint for failure to state a claim upon which relief could be granted pursuant to Fed.R.Civ.P. 12(b)(6).",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-7060249:13699:13860",
@@ -3862,8 +4144,9 @@
    "end": 13860,
    "text": "In reviewing the district court\u2019s dismissal of the complaint we consider only the contents of the complaint, taking as true all the allegations of material fact.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-9390653:977:1141",
@@ -3876,8 +4159,9 @@
    "end": 1141,
    "text": "Lead plaintiff Maryland Electrical Industry Pension\nFund alleged that HP and individual defendants made\nfraudulent statements about HP\u2019s printing supplies\nbusiness.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-612383:48399:48614",
@@ -3890,8 +4174,9 @@
    "end": 48614,
    "text": "Having reversed the district court on several grounds, we review only those claims that the district court dismissed without prejudice and we have affirmed \u2014 the scheme liability claim and the insider trading claim.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-671465:12996:13226",
@@ -3904,8 +4189,9 @@
    "end": 13226,
    "text": "Shields argues that compliance with the requirements of Rule 9(b) is not in issue because the defendants waived their right to invoke that rule by answering Shields\u2019s original complaint without moving for dismissal on that ground.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-700615:1746:1866",
@@ -3920,8 +4206,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-657170:58048:58099",
@@ -3934,8 +4221,9 @@
    "end": 58099,
    "text": "(Time Warner spokesman, quoted in the \"press,\" Apr.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-814260:11584:11680",
@@ -3948,8 +4236,9 @@
    "end": 11680,
    "text": "Under this analysis, a court must first accept all factual allegations in the complaint as true.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-757840:47060:47200",
@@ -3962,8 +4251,9 @@
    "end": 47200,
    "text": "However, the government need not prove that the defendant sold or sold short PDA stock solely because of the material nonpublic information.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-8441517:12628:12787",
@@ -3976,8 +4266,9 @@
    "end": 12787,
    "text": "Second, PwC maintained that the plaintiffs had failed to submit evidence that PwC acted with the *122requisite scienter in issuing its auditor opinion letters.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-4413358:1160:1557",
@@ -3990,8 +4281,9 @@
    "end": 1557,
    "text": "The district court dismissed Plaintiffs\u2019 complaint with prejudice, finding that Defendants\u2019 non-forward-looking statements about the past and current state of QSI\u2019s sales pipeline were non-actionable puffery, and that their forward-looking statements about projected growth and revenue were protected by the safe harbor provision of the Private Securities Litigation Reform Act, 15 U.S.C. \u00a7 78u-5.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-4756425:640:810",
@@ -4004,8 +4296,9 @@
    "end": 810,
    "text": "Appellant Ronald Jackson appeals the denial of his motion to file an\namended securities fraud complaint against the manufacturers of an allegedly\ndefective surgical gown.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-384555:14719:14772",
@@ -4018,8 +4311,9 @@
    "end": 14772,
    "text": "statements which it knew or believed to be erroneous.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-377111:55672:55915",
@@ -4032,8 +4326,9 @@
    "end": 55915,
    "text": "Paragraph 52(C) of the complaint alleged failure of the KRC and KRCC prospectuses to disclose the conspiracy with IOS as a material omission, and arguably alleged that Andersen acquired knowledge of this after the prospectuses had been issued.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-2820087:33952:34127",
@@ -4046,8 +4341,9 @@
    "end": 34127,
    "text": "1955 (\u201c[A] well-pleaded complaint may proceed even if it strikes a savvy judge that actual proof of those facts is improbable, and that a recovery is very remote and unlikely.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-4445278:23184:23237",
@@ -4060,8 +4356,9 @@
    "end": 23237,
    "text": "809, 811 (9th Cir. 2017) (internal citation omitted).",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-617086:6582:6702",
@@ -4074,8 +4371,9 @@
    "end": 6702,
    "text": "Wilson\u2019s complaint sets forth a number of other ways in which Merrill allegedly misled ARS investors during this period:",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "keyword"
+   "split": "calibration",
+   "stratum": "keyword",
+   "batch": "b"
   },
   {
    "id": "cl-4237321:38662:38784",
@@ -4088,8 +4386,9 @@
    "end": 38784,
    "text": "ESG Capital sufficiently pled its federal fraud claim; it therefore also sufficiently pled its parallel state fraud claim.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-4856590:6110:6184",
@@ -4102,8 +4401,9 @@
    "end": 6184,
    "text": "14 Synchrony Financial\u2019s (\u201cSynchrony\u201d) business operations as inactionable",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "random"
+   "split": "calibration",
+   "stratum": "random",
+   "batch": "b"
   },
   {
    "id": "cl-8442294:31200:31354",
@@ -4118,8 +4418,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-8895274:7465:7672",
@@ -4132,8 +4433,9 @@
    "end": 7672,
    "text": "J. E. Murdock, New York regional manager of Sperry Rand\u2019s Univac division, informed LRS by letter that unless it paid $82,897 by Friday, January 29, 1965, Sperry Rand would consider the contract \u201cterminated.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-787485:22307:22576",
@@ -4146,8 +4448,9 @@
    "end": 22576,
    "text": "When the expert asked an Oracle Credit Analyst about the debit memo, the Credit Analyst told her that it was not an invoice for a real sale, that no money was due from Lilly, and that the debit memo had been cleared or satisfied by $15,582.55 that had been \"on reserve.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-10679427:37342:37420",
@@ -4160,8 +4463,9 @@
    "end": 37420,
    "text": "requested\u201d is the \u201cillegitimate kind\u201d of channel stuffing, 551 U.S. at 325; on",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-4475642:28803:29080",
@@ -4176,8 +4480,9 @@
    "expected": [
     "concrete_personal_motive"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-8441742:20239:20628",
@@ -4190,8 +4495,9 @@
    "end": 20628,
    "text": "As the District Court recognized, these specific disclosures by UBS about its accumulation of mortgage-related securities undercut the inference that defendants knew or recklessly disregarded that their accumulation of the RMBS portfolio was inconsistent with their representations about risk management, much less that they intended to conceal or recklessly concealed that accumulation.62",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-10326057:99136:99204",
@@ -4204,8 +4510,9 @@
    "end": 99204,
    "text": "Monk made neither election: he did not sell his shares on the NASDAQ",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-8921553:37459:37721",
@@ -4218,8 +4525,9 @@
    "end": 37721,
    "text": "It is reasonable to require that the plaintiffs specifically plead those events which they assert give rise to a strong inference that the defendants had knowledge of the facts contained in paragraph 18 of the complaint or recklessly disregarded their existence.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-757840:1594:1821",
@@ -4234,8 +4542,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-10679427:37035:37106",
@@ -4248,8 +4557,9 @@
    "end": 37106,
    "text": "Parsing between \u201c[a] certain amount of channel stuffing [that] could be",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-8921553:4817:5015",
@@ -4262,8 +4572,9 @@
    "end": 5015,
    "text": "*549[djuring the class period, Robins and the individual defendants knew or recklessly disregarded the fact that there were serious questions as to the safety and efficiency of the Daikon Shield . .",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-722401:37928:38079",
@@ -4276,8 +4587,9 @@
    "end": 38079,
    "text": "But it provides no specific facts-no names, no meetings, no internal memoranda or documents, no specific conduct or statement-in support of its theory.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-807992:40581:40801",
@@ -4290,8 +4602,9 @@
    "end": 40801,
    "text": "253 F.3d 423, 436 (9th Cir.2001) (holding that, where knowledgeable insiders did not sell stock at a time that would have taken advantage of allegedly fraudulent statements, there was not a strong inference of scienter).",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-773500:31348:31613",
@@ -4304,8 +4617,9 @@
    "end": 31613,
    "text": "Consequently, whether other Scholastic officials sold their stock prior to the February 20, 1997 press release is not only unknown, but, as to Marchuk's possible liability, is also irrelevant, since in that regard motive is considered with respect to Marchuk alone.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-9433636:42646:42900",
@@ -4318,8 +4632,9 @@
    "end": 42900,
    "text": "The dissent endeavors to distinguish In re Alphabet by\nexplaining that before Alphabet made SEC filings\ncontaining material misstatements, it circulated an internal\nmemorandum detailing that there would be immediate\n\f26 AMALGAMATED BANK V. FACEBOOK, INC.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-530025:28586:28758",
@@ -4334,8 +4649,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-7031817:49913:50171",
@@ -4350,8 +4666,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-10691344:16423:16490",
@@ -4364,8 +4681,9 @@
    "end": 16490,
    "text": "FE7 also alleged that Inabensa falsified cost provisions, which are",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-5094373:26746:26839",
@@ -4378,8 +4696,9 @@
    "end": 26839,
    "text": "And, according to the complaint, Textron told investors that reducing inventory of model year",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-149806:4982:5342",
@@ -4392,8 +4711,9 @@
    "end": 5342,
    "text": "The district court dismissed the complaint without prejudice to allow the investors to amend the complaint to \u201callege \u2014 with the particularity contemplated by the [PSLRA] \u2014 that the factors which accounted for Cutera\u2019s deviation from the January earnings projection were not warned against in the cautionary statements that accompanied the January protections.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-685125:56782:57010",
@@ -4406,8 +4726,9 @@
    "end": 57010,
    "text": "The majority even offers a suggestion as to the best type of evidence for plaintiffs to plead: \"inconsistent contemporaneous statements or information (such as internal reports) which were made by or available to the defendants.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-1193151:20472:20674",
@@ -4420,8 +4741,9 @@
    "end": 20674,
    "text": "I advised Alan Phan that [Wu and I] did not have the money to pay off what was owed, and that the only way we could come up with a major portion of what was owed would be to sell the shares we received.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-1193151:47192:47396",
@@ -4434,8 +4756,9 @@
    "end": 47396,
    "text": "Under the original Option Agreement, in contrast, she could have waited until the shares were worth more than $1.25 million, bought them then, and then sold $1.25 million worth, assuring against any risk.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-8441517:4176:4293",
@@ -4448,8 +4771,9 @@
    "end": 4293,
    "text": "The letter warned that Lipper' Convertibles anticipated reducing its portfolio valuation by approximately 40 percent.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-776957:35297:35598",
@@ -4462,8 +4786,9 @@
    "end": 35598,
    "text": "Three of the six other defendants did not sell any stock during the month of November 1997, nor did they sell any during the two months before and after November 1997.13 Finally, Sippl is not alleged to have uttered a word, or have participated in preparing statements, during the entire class period.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-7031898:23732:23853",
@@ -4476,8 +4801,9 @@
    "end": 23853,
    "text": "The plaintiffs claim that Toolworks deliberately falsified these estimates and that the Underwriters knew of this deceit.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-776957:31151:31380",
@@ -4490,8 +4816,9 @@
    "end": 31380,
    "text": "Similarly, in In re Apple Computer Sec. Litig., 886 F.2d 1109, 1117 (9th Cir.1989), we upheld summary judgment to defendants where it was undisputed that the defendants had sold $84 million in stock sales over a ten-month period.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-7031817:53962:54067",
@@ -4504,8 +4831,9 @@
    "end": 54067,
    "text": "He also pointed out that he owned Medstone stock (he did not say how much) and had never sold any shares.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-5307326:20844:20925",
@@ -4518,8 +4846,9 @@
    "end": 20925,
    "text": "8 could not succeed under clauses (a) or (c) because the channel stuffing did not",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-7104119:14761:14946",
@@ -4534,8 +4863,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-7080860:7584:7901",
@@ -4548,8 +4878,9 @@
    "end": 7901,
    "text": "In what the Appellants refer to as GT\u2019s cross-complaint, GT claimed that Scavenger had breached the contract in 1996, and that GT subsequently terminated the agreement in March 1997, because Scavenger never delivered two of the games and the two games it did deliver did not satisfy the requirements of the agreement.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-10661590:40588:40826",
@@ -4562,8 +4893,9 @@
    "end": 40826,
    "text": "While Peloton did not update its Form 10-Q language, it did explicitly tell investors\nthat the warned-of risk had materialized, unlike the Credit Suisse traders in Set Capital who kept hidden\ntheir plans to intentionally impact the price.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-10691344:26087:26170",
@@ -4576,8 +4908,9 @@
    "end": 26170,
    "text": "19\n\fincrease and asset divestiture, which raised concerns among investors regarding",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-3031196:9896:10098",
@@ -4590,8 +4923,9 @@
    "end": 10098,
    "text": "We cannot agree that the only reasonable interpretation of the contested sentence is that it warned potential investors that PCI may not have received all of the capital from the $25 million stock sale.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-392661:7314:7532",
@@ -4604,8 +4938,9 @@
    "end": 7532,
    "text": "Between March 3 and March 6, State Teachers, one of the largest public pension funds in the United States with assets of over $3 billion, sold 288,257 shares of Fluor stock held in its portfolio for about $6.4 billion.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-814260:5626:5759",
@@ -4620,8 +4955,9 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-9384692:68296:68392",
@@ -4634,8 +4970,9 @@
    "end": 68392,
    "text": "4\nIndividual Defendants\u2019 access to internal reports and\nClari support the inference of scienter.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-9433636:79602:79716",
@@ -4648,8 +4985,9 @@
    "end": 79716,
    "text": "Stating that harm could result from a breach is\nnot falsified by some \u201cunknown\u201d possibility of harm from a\nbreach.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-8437283:44390:44552",
@@ -4664,8 +5002,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-146625:41372:41594",
@@ -4680,8 +5019,9 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-384555:7502:7614",
@@ -4694,8 +5034,9 @@
    "end": 7614,
    "text": "Barry testified that Provost told him that a preliminary earnings statement would be coming out in a week or so.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-4389313:3439:3567",
@@ -4710,8 +5051,9 @@
    "expected": [
     "quarter_end_manipulation"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-612383:3577:3721",
@@ -4726,8 +5068,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-612383:27328:27559",
@@ -4743,8 +5086,9 @@
     "suspicious_trading_timing",
     "concealment"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-784768:35290:35392",
@@ -4757,8 +5101,9 @@
    "end": 35392,
    "text": "Plaintiffs do not allege that defendants sold stock or profited in any way during the relevant period.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-7031898:38050:38374",
@@ -4771,8 +5116,9 @@
    "end": 38374,
    "text": "Because only a small portion of the total OEM contracts included the \u201cmodel\u201d language, Deloitte should have known that the model agreement was false and misleading, and inclusion of the model agreement in the July 1 SEC letter gives rise to a reasonable inference that Deloitte knew or recklessly disregarded this falsehood.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-8437283:77582:77683",
@@ -4785,8 +5131,9 @@
    "end": 77683,
    "text": "Continental was also involved in this private transaction, selling 1,358,030 shares of Class B stock.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-685125:9126:9443",
@@ -4801,9 +5148,10 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "dev_b",
+   "split": "calibration",
    "stratum": "targeted",
-   "note": "internal paper plus deliberate delay; borderline"
+   "note": "internal paper plus deliberate delay; borderline",
+   "batch": "b"
   },
   {
    "id": "cl-8922007:31241:31496",
@@ -4816,8 +5164,9 @@
    "end": 31496,
    "text": "Thus the jury was effectively told that in addition to establishing justifiable reliance, plaintiffs were required to prove due diligence in investigation as a separate element of a New York fraud claim just as the court had specified for the 10b-5 claim.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-1039434:62035:62383",
@@ -4830,8 +5179,9 @@
    "end": 62383,
    "text": "First, Vilar and Tanaka protest the District Court\u2019s refusal to instruct the jury that, to prove a violation of Section 10(b) and Rule 10b-5, \u201cthe government must prove beyond all reasonable doubt that the alleged victim did in fact rely upon the alleged device, scheme, or practice in purchasing or selling shares of the alleged listed securities.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-773500:31002:31186",
@@ -4844,8 +5194,9 @@
    "end": 31186,
    "text": "We found in each case that the failure of other defendants to sell their stock undermined the plaintiffs' theories that negative information was withheld to obtain a higher sell price.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-7093881:26380:26537",
@@ -4858,8 +5209,9 @@
    "end": 26537,
    "text": "They sold at about what the stock was worth after the bad news was public, not when they might have gained market advantage from as yet undisclosed bad news.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-4237321:24382:24517",
@@ -4872,8 +5224,9 @@
    "end": 24517,
    "text": "ESG Capital pled that after attorney Meyer told managing agent Burns that the \u201cdeal is on,\u201d ESG Capital wired the $2.8 million deposit.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-591453:8289:8511",
@@ -4888,9 +5241,10 @@
    "expected": [
     "statements_despite_warnings"
    ],
-   "split": "dev_b",
+   "split": "calibration",
    "stratum": "targeted",
-   "note": "warning two weeks before the press release; borderline"
+   "note": "warning two weeks before the press release; borderline",
+   "batch": "b"
   },
   {
    "id": "cl-8895274:12743:12853",
@@ -4903,8 +5257,9 @@
    "end": 12853,
    "text": "The other appellees, however, asserted that they did not intend to repurchase LRS when they sold their shares.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-10326057:111735:111809",
@@ -4917,8 +5272,9 @@
    "end": 111809,
    "text": "fraudulent proxies he would have sold his shares on the NASDAQ or actively",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-9384692:105023:105336",
@@ -4931,8 +5287,9 @@
    "end": 105336,
    "text": "As the district court noted, Plaintiffs failed to identify\nspecific information within internal reports or data that\nconflicted with public statements, or other facts that would\nhave made it \u201cso obvious\u201d that Defendants must have been\naware that their assessments of the pipeline and slipped deals\nwere incorrect.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-757840:32393:32792",
@@ -4945,8 +5302,9 @@
    "end": 32792,
    "text": "Significantly, the text of the voicemail message itself actually reveals very little about the crime; it discloses only (1) the existence of insider trading, (2) the first name of the suspected inside trader, (3) the fact that the inside trader had sold stock recently and would sell short in the near future, and (4) the existence, but not the significance, of two individuals named \u201cTom\u201d and \u201cLou.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-4877428:60471:60567",
@@ -4959,8 +5317,9 @@
    "end": 60567,
    "text": "The Offering Documents warned investors of extensive risks\nrelated to the purchase of XIV Notes.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-384555:48455:48775",
@@ -4973,8 +5332,9 @@
    "end": 48775,
    "text": "Thereafter all purchasers bought on an equal informational footing, and any outside purchaser who bought on July 17 and 18 was able to decide within a reasonable time after the July 18-19 publicity whether to hold or sell his shares in the light of the publicly-released news regarding Liggett\u2019s less favorable earnings.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-4237321:7873:8021",
@@ -4987,8 +5347,9 @@
    "end": 8021,
    "text": "Webb told managing agent Burns that Venable LLP did not represent any party in the transactions between managing agent Burns and Soumaya Securities.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-765484:4536:4704",
@@ -5001,8 +5362,9 @@
    "end": 4704,
    "text": "The new REIT subsequently would be taken public, and the former RPT shareholders would be entitled to sell their shares in the new REIT after a one-year holding period.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-7034477:15820:16191",
@@ -5017,8 +5379,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-311063:6524:6753",
@@ -5031,8 +5394,9 @@
    "end": 6753,
    "text": "The result was that by the end of 1962, GOA had sold 23 of its 36 plants, including 7 of the 11 listed by Robbins as the top earners, for a total price of $29,832,260, of which $5,247,506 was in cash and $24,584,754 was in notes.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-700615:3219:3461",
@@ -5047,9 +5411,10 @@
    "expected": [
     "departure_timing"
    ],
-   "split": "dev_b",
+   "split": "calibration",
    "stratum": "targeted",
-   "note": "resignation near the investigation; borderline"
+   "note": "resignation near the investigation; borderline",
+   "batch": "b"
   },
   {
    "id": "cl-10871935:13242:13437",
@@ -5062,8 +5427,9 @@
    "end": 13437,
    "text": "Under the totality of the circumstances in these cases, the\nfailure to disclose that the risks warned against had actually\nmaterialized rendered the seemingly hypothetical disclosures\nmisleading.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-4413358:27439:27732",
@@ -5076,8 +5442,9 @@
    "end": 27732,
    "text": "When Tellabs told the world that sales of its 5500 system were \u201cstill going strong,\u201d it was saying both that the current sales were strong and that they would continue to be so, at least for a time, since the statement would be misleading if Tellabs knew that its sales were about to collapse.",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-1448459:20997:21051",
@@ -5090,8 +5457,9 @@
    "end": 21051,
    "text": "could only be terminated within one year by its breach",
    "expected": [],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-7060249:28572:28803",
@@ -5106,8 +5474,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-700615:2879:3061",
@@ -5122,8 +5491,9 @@
    "expected": [
     "departure_timing"
    ],
-   "split": "dev_b",
-   "stratum": "targeted"
+   "split": "calibration",
+   "stratum": "targeted",
+   "batch": "b"
   },
   {
    "id": "cl-497054:16150:16411",
@@ -5136,8 +5506,9 @@
    "end": 16411,
    "text": "[bjroadly construed, the complaint alleges that [the attorney] participated in the development and implementation of the [investment] plan even though he knew or recklessly disregarded that [the corporate defendant] was not investing plaintiffs\u2019 funds properly.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-678564:61924:62033",
@@ -5150,8 +5521,9 @@
    "end": 62033,
    "text": "SEC v. Price Waterhouse, 797 F.Supp. 1217, 1240 (S.D.N.Y.1992) (citations, quotations, and footnote omitted).",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-4685515:19340:19414",
@@ -5164,8 +5536,9 @@
    "end": 19414,
    "text": "13 the SEC, Kramer v. Time Warner, Inc., 937 F.2d 767, 774 (2d Cir. 1991).",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-3066145:39742:39863",
@@ -5178,8 +5551,9 @@
    "end": 39863,
    "text": "The court also disregarded the September 2006 memorandum preparing BP officials to testify before Congress, which acknowl",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-355114:29296:29533",
@@ -5192,8 +5566,9 @@
    "end": 29533,
    "text": "Her connection with the manipulation consisted of two transactions, a purchase of 100 units and a purchase and sale of 500 units, producing a profit of $228.75 before commissions and not including any loss on the 100 shares she retained.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-3066145:27188:27409",
@@ -5206,8 +5581,9 @@
    "end": 27409,
    "text": "The revelation that BP ignored red flags would portend serious corporate mismanagement, a portent that would be detrimental both to BP and to Johnson personally, as head of the Pru-dhoe Bay Unit responsible for the spill.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-1249351:3865:4070",
@@ -5220,8 +5596,9 @@
    "end": 4070,
    "text": "During a May 1999 telephone conversation, CCM told ATSI that the Shaar Fund had invested in several strong, successful companies and that the Levinson Defendants were interested in ATSI\u2019s long-term growth.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-3149038:4361:4453",
@@ -5236,9 +5613,10 @@
    "expected": [
     "departure_timing"
    ],
-   "split": "test_c",
+   "split": "blind_holdout",
    "stratum": "targeted",
-   "note": "CEO removal and a resignation a day later; borderline"
+   "note": "CEO removal and a resignation a day later; borderline",
+   "batch": "a"
   },
   {
    "id": "cl-7031508:20698:20851",
@@ -5253,8 +5631,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8478222:1347:1546",
@@ -5267,8 +5646,9 @@
    "end": 1546,
    "text": "The district court found that PERA\u2019s complaint was \u201cdevoid of any allegations of motive on the part of PwC\u201d and there was no evidence that PwC knew of any \u201cpurported indications of trouble at\u201d BISYS.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-1249351:30983:31355",
@@ -5281,8 +5661,9 @@
    "end": 31355,
    "text": "ATSI's allegations that the Levin-son Defendants, Wolfson, and Rose Glen manipulated the market are based on (1) high-volume selling of ATSI\u2019s stock with coinciding drops in the stock price, (2) trading patterns around conversion time, (3) the stock\u2019s negative reaction to positive news, and (4) the volume of trades in excess of settlement during a 10-day period in 2003.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-7035065:12254:12417",
@@ -5295,8 +5676,9 @@
    "end": 12417,
    "text": "They also allege that the company knew that Marlboro sales were deteriorating and that the company\u2019s strategy of raising cigarette prices was no longer succeeding.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-8986164:12599:12844",
@@ -5309,8 +5691,9 @@
    "end": 12844,
    "text": "We have held that reference to an offering memorandum satisfies 9(b)\u2019s requirement of identifying time, place, speaker, and content of representation where, as here, defendants are insiders or affiliates participating in the offer of securities.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-7040845:24397:24504",
@@ -5323,8 +5706,9 @@
    "end": 24504,
    "text": "We therefore conclude that the third quarter forecast is not actionable as a false or misleading statement.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-678564:3070:3256",
@@ -5337,8 +5721,9 @@
    "end": 3256,
    "text": "Teddy Ruxpin was an immediate success, becoming a top seller for the 1985 Christmas season and generating net sales of $93 million in WOW's first fiscal year, which ended March 31, 1986.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-355114:3926:4201",
@@ -5351,8 +5736,9 @@
    "end": 4201,
    "text": "When it allowed trading to be resumed on October 31, 1973, there were no reported bids for the stock; in November 1973, two of the mutual funds hereafter mentioned sold their BL stock at prices which, after giving effect to a 100% stock dividend, were less than $1 per share.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-7040845:36067:36240",
@@ -5365,8 +5751,9 @@
    "end": 36240,
    "text": "Bennion, MIPS\u2019 vice president and treasurer, and Jobe, MIPS\u2019 president of the technology group, provided unrebutted evidence that they sold their stock for innocent reasons.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-1249351:5689:6022",
@@ -5379,8 +5766,9 @@
    "end": 6022,
    "text": "ATSI claims that these representations were false because (1) the Shaar Fund\u2019s net worth was not high enough to meet the requirements for being an accredited investor and (2) the Shaar Fund intended to engage, and did engage, in short selling and manipulation of ATSI\u2019s stock before, during, and after entering into these agreements.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8925343:36236:36478",
@@ -5393,8 +5781,9 @@
    "end": 36478,
    "text": "In Tucker, a section 10(b) case, this court noted that \u201cunder the securities laws, a person who has defrauded the plaintiff in violation of those laws may be liable for contribution to another person who has similarly defrauded the plaintiff.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-548679:144:403",
@@ -5407,8 +5796,9 @@
    "end": 403,
    "text": "I would hold that section 20(a) of the Act, which already imposes vicarious liability upon all employers for the fraudulent acts of their employees, precludes the grafting of the common law doctrine of respondeat superior onto a federal securities law action.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-3066145:43093:43240",
@@ -5421,8 +5811,9 @@
    "end": 43240,
    "text": "First, the allegations may be viewed holistically, along with other allegations in the complaint, to raise a strong inference of scienter under the",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-8499175:6211:6455",
@@ -5435,8 +5826,9 @@
    "end": 6455,
    "text": "Although it may be arguable that Pricewaterhouse would have been more prudent if it had independently investigated the assumptions underlying these evaluations, the U.S. Auditing Standards expressly allow auditors to rely on outside valuations.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-2651069:3298:3511",
@@ -5451,8 +5843,9 @@
    "expected": [
     "concealment"
    ],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-7106641:2128:2305",
@@ -5467,8 +5860,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-771508:28973:29230",
@@ -5481,8 +5875,9 @@
    "end": 29230,
    "text": "Accordingly, Gurary, after amending his complaint and through further investigation and discovery, could have developed some factual support that Feigenbaum \u201csecretly intended not to perform or knew that he could not perform\u201d the promises he made to Gurary.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-7035065:36846:37186",
@@ -5495,8 +5890,9 @@
    "end": 37186,
    "text": "For the same reasons that we did not agree that, in the circumstances of this case, a company\u2019s desire to maintain a high bond or credit rating may qualify as a sufficient motive for fraud, we do not agree that the Complaint adequately alleges insider trading by Philip Morris based on the company\u2019s sale of $700 million in debt securities.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-1456832:10920:11106",
@@ -5509,8 +5905,9 @@
    "end": 11106,
    "text": "This requirement \u201ccan be satisfied \u2018by pointing to inconsistent contemporaneous statements or information (such as internal reports) which were made by or available to the defendants.\u2019 \u201d",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8937585:13721:13846",
@@ -5525,8 +5922,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8937585:7132:7227",
@@ -5539,8 +5937,9 @@
    "end": 7227,
    "text": "Goldman purchased 1,000 shares of the stock on August 26, 1982, at a price of $15.50 per share.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-7106641:8086:8454",
@@ -5553,8 +5952,9 @@
    "end": 8454,
    "text": "At oral argument, plaintiffs\u2019 counsel characterized their position as follows: if the facts as pled give rise to a reasonable and warranted inference of scienter, then the court must accept this inference entirely, without consideration of competing negative inferences, even where, under the circumstances, those competing inferences may be equally or more plausible.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-372623:24433:24533",
@@ -5567,8 +5967,9 @@
    "end": 24533,
    "text": "Congress has since deleted the \u201cregistered under this Act\u201d language, Pub.L.No.95-405, \u00a7 10, 92 Stat.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8472291:1004:1191",
@@ -5581,8 +5982,9 @@
    "end": 1191,
    "text": "Section 10(b) of the Securities Exchange Act and Rule 10b-5 promulgated thereunder prohibit the making of false statements of material fact relating to the purchase or sale of securities.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-6471230:20491:20695",
@@ -5595,8 +5997,9 @@
    "end": 20695,
    "text": "Plaintiffs next contend that defendants had a duty to disclose\nthe article payments because defendants, in their SEC filings,\naffirmatively warned investors of the volatility of the Company\u2019s\nstock price.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-3066145:15512:15740",
@@ -5609,8 +6012,9 @@
    "end": 15740,
    "text": "At the pleading stage, a complaint stating claims under Section 10(b) and Rule 10b-5 must satisfy the dual pleading requirements of Federal Rule of Civil Procedure 9(b) and the Private Securities Litigation Reform Act (\u201cPSLRA\u201d).",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-678564:67009:67289",
@@ -5623,8 +6027,9 @@
    "end": 67289,
    "text": "Shareholder Abercrombie started selling WOW shares (to raise cash for real estate improvements) after the announcement of large quarterly losses and, in total, still held onto eighty-six percent of her WOW stock (2,870,000 shares) at the time the corporation filed for bankruptcy.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-770687:25910:26234",
@@ -5637,8 +6042,9 @@
    "end": 26234,
    "text": "183 F.3d at 986 (\u201cAlthough unusual or suspicious stock sales by corporate insiders may constitute circumstantial evidence of scienter, insider trading is suspicious only when it is dramatically out of line with prior trading practices at times calculated to maximize the personal benefit from undisclosed inside information.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-3149038:25796:25908",
@@ -5651,8 +6057,9 @@
    "end": 25908,
    "text": "The parties have likewise addressed their briefing to general agency law rather than that of a particular state.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-6471230:9509:9747",
@@ -5665,8 +6072,9 @@
    "end": 9747,
    "text": "connection with the investigation, and, in 2016, Brodfuehrer traveled\nto Washington, D.C. to meet with the SEC. Brodfuehrer told CW2\nthat he feared that the investigation could cost Brodfuehrer his CPA\nlicense or lead to his imprisonment.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8472291:3944:4224",
@@ -5679,8 +6087,9 @@
    "end": 4224,
    "text": "Generic allegations showing at most that Defendants engaged in a \u201chands on\u201d management style within the company will not give rise to a strong inference of conscious or deliberate recklessness without particularized allegations indicating involvement in or knowledge of the fraud.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-751844:14978:15225",
@@ -5695,8 +6104,9 @@
    "expected": [
     "concealment"
    ],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8925343:14252:14518",
@@ -5709,8 +6119,9 @@
    "end": 14518,
    "text": "Rather, the Supreme Court has stated, \u201cprovided the initial certification was proper .. . the claims of the class members would not need to be mooted or destroyed because subsequent events or the proof at trial had undermined the named plaintiffs\u2019 individual claims.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8499175:631:890",
@@ -5723,8 +6134,9 @@
    "end": 890,
    "text": "Because of these audits and reports, plaintiffs allege, Doral was able to conceal substantial frauds, which ultimately required Doral to disclose that it had overstated its pre-tax income by $920 million and understated its debt by approximately $3.3 billion.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8442613:27015:27121",
@@ -5737,8 +6149,9 @@
    "end": 27121,
    "text": "The record reflects, and the parties do not dispute, that Lemtrada\u2019s treatment effect was, in fact, large.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-1253901:3029:3259",
@@ -5753,8 +6166,9 @@
    "expected": [
     "concealment"
    ],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-6471230:5593:5756",
@@ -5767,8 +6181,9 @@
    "end": 5756,
    "text": "2 The same year, Brodfuehrer repeatedly told CW1\nthat, because he had concerns about Sicignano\u2019s conduct, he was not\ncomfortable signing the Company\u2019s SEC filings.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-7106641:3955:4284",
@@ -5781,8 +6196,9 @@
    "end": 4284,
    "text": "A securities fraud complaint must now \u201cspecify each statement alleged to have been misleading, the reason or reasons why the statement is misleading, and, if an allegation regarding the statement or omission is made on information and belief, the complaint shall state with particularity all facts on which that belief is formed.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-355114:20382:20537",
@@ -5795,8 +6211,9 @@
    "end": 20537,
    "text": "If we ignore these transactions, all that is left is the sale of 500 shares at a small profit at the very beginning of the period of alleged manipulations.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8472291:549:936",
@@ -5809,8 +6226,9 @@
    "end": 936,
    "text": "All allegations in the complaint are taken as true and construed in the light most favorable to the plaintiff; however, as a result of the heightened pleading requirements of the Private Securities Litigation Reform Act (PSLRA), 15 U.S.C. \u00a7 78u-4(b), \u201cthe court must consider all reasonable inferences to be drawn from the allegations, including inferences unfavorable to the plaintiffs.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-770687:36860:37025",
@@ -5823,8 +6241,9 @@
    "end": 37025,
    "text": "Because the press release statements were derived from the financial statements, the arguments presented here are equally applicable to the press release statements.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-769619:18807:18985",
@@ -5837,8 +6256,9 @@
    "end": 18985,
    "text": "Here, by contrast, there can be no presumption that Carter-Wallace was aware of a statistically significant connection between Felbatol and aplastic anemia before August 1, 1994.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-3174020:20673:20830",
@@ -5851,8 +6271,9 @@
    "end": 20830,
    "text": "Thus, the SAC adequately alleges that before May 10, 2010, CVB had been alerted to facts which \u201cwould cause serious doubts\u201d about Garrett\u2019s ability to repay.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8937585:37806:38174",
@@ -5867,8 +6288,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-751844:14384:14601",
@@ -5881,8 +6303,9 @@
    "end": 14601,
    "text": "That McNulty and Thompson both refused to provide him with relevant information should have alerted Shanklin to the likelihood of material omissions and misrepresentations in the November 1990 filing that he prepared.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-1456832:17481:17799",
@@ -5895,8 +6318,9 @@
    "end": 17799,
    "text": "Fourth, according to the First Amended Complaint, several references in the offer document and elsewhere to a preconceived \u201cplan\u201d to sell NCB shares to Capitol on the three year anniversary of NCB\u2019s operations misled investors into believing that they had a moral or legal obligation to tender their shares to Capitol.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8986164:19175:19443",
@@ -5909,8 +6333,9 @@
    "end": 19443,
    "text": "The complaint also pled a sufficient factual basis for the allegations of scienter with respect to the inducement of Ouaknine\u2019s assent to sell his shares in MacFarlane 95th and to accept in lieu of cash a nonrecourse promissory note backed only by Lockton Perry stock.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-9495090:14638:14812",
@@ -5925,8 +6350,9 @@
    "expected": [
     "concrete_personal_motive"
    ],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-10657441:25517:25651",
@@ -5939,8 +6365,9 @@
    "end": 25651,
    "text": "Second, that one employee told Angotti and Palmer that the\n\u201cTongue and Done\u201d slogan \u201coversimplified the use of a\n\f18 SNEED V. TALPHERA",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-1249351:8294:8483",
@@ -5953,8 +6380,9 @@
    "end": 8483,
    "text": "The Purchase Agreement pursuant to which these securities were sold included two representations by Rose Glen that ATSI claims to be false on the same basis as the Levinson representations:",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-2651069:3615:3724",
@@ -5967,8 +6395,9 @@
    "end": 3724,
    "text": "In April 2011, plaintiff sold her 100,010 shares of Xcelera common stock to OFC pursuant to the tender offer.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-7040845:28498:28561",
@@ -5981,8 +6410,9 @@
    "end": 28561,
    "text": "Generally, scienter should not be resolved by summary judgment.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-8925343:31649:32020",
@@ -5995,8 +6425,9 @@
    "end": 32020,
    "text": "However, the recovery of any purchaser, exclusive of interest, shall not exceed the actual loss of that purchaser based on the market price of Solitron stock on October 31, 1979, that being the date on which the class was closed and following which no opt-out was authorized, or the actual loss based on actual selling price of the stock if sold prior to October 31,1979.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8694981:1137:1295",
@@ -6009,8 +6440,9 @@
    "end": 1295,
    "text": "We assume the parties\u2019 familiarity with the facts and the record of prior proceedings, which we reference only as necessary to explain our decision to affirm.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-1253901:1576:1783",
@@ -6023,8 +6455,9 @@
    "end": 1783,
    "text": "The facts preceding this appeal, including the precise nature of the allegations contained in the first and second amended complaints, have been exhaustively set forth in the district court\u2019s opinions below.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-769619:993:1126",
@@ -6037,8 +6470,9 @@
    "end": 1126,
    "text": "The United States District Court for the Southern District of New York, Duffy, J., held that the complaint failed to allege scienter.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-770687:17785:17943",
@@ -6051,8 +6485,9 @@
    "end": 17943,
    "text": "Furthermore, the \u201cStrategic Plan\u201d listed various weaknesses of the company, including \u201clack of vertical accountability amongst staff\u2019 and \u201cno internal audits.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-1249351:39937:40239",
@@ -6065,8 +6500,9 @@
    "end": 40239,
    "text": "The complaint alleges, on information and belief, a fraudulent misrepresentation by the Shaar Fund in promising, in the Securities Purchase Agreement, not to enter a short position prior to closing or cover a short position entered into prior to execution of the agreement using converted common stock.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-6471230:27959:28116",
@@ -6079,8 +6515,9 @@
    "end": 28116,
    "text": "52 The district court\nfound that the complaint did not adequately allege a manipulative act\nor market activity sufficient to state a claim under those rules.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-9495090:9604:9809",
@@ -6093,8 +6530,9 @@
    "end": 9809,
    "text": "Espy alleges that two J2 acquisitions and subsidiaries in\nparticular\u2014J2 Ireland and Everyday Health\u2014failed to\nperform and showed declines in revenue that were not\nreflected in J2\u2019s consolidated accounting.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-219976:15724:15853",
@@ -6107,8 +6545,9 @@
    "end": 15853,
    "text": "That is sufficient to advance materially the litigation, and therefore certification of the interlocutory appeal was permissible.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-678564:66863:67004",
@@ -6121,8 +6560,9 @@
    "end": 67004,
    "text": "Director Howenstein \"sold only 50,000 shares before WOW's bankruptcy, though he possessed over 970,000\" shares at the time of the bankruptcy.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-7106641:11475:11679",
@@ -6135,8 +6575,9 @@
    "end": 11679,
    "text": "In Yourish, plaintiffs claimed that defendants\u2019 statement that it knew it was not going to repeat some very heavy shipments was an admission that its earlier statements projecting strong sales were false.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-7035065:22181:22459",
@@ -6149,8 +6590,9 @@
    "end": 22459,
    "text": "Second, this sole comment regarding the company\u2019s intent to focus on profits does not remotely compare to the situation in Time Warner, in which this Court noted that the company had \u201chyped\u201d a specific plan, thereby inducing investors to believe that alternatives were excluded.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-219976:27712:27860",
@@ -6163,8 +6605,9 @@
    "end": 27860,
    "text": "It does not constitute fraud unless, when the promise was made, the defendant secretly intended not to perform or knew that he could not perform.\u201d);",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8442613:10449:10534",
@@ -6177,8 +6620,9 @@
    "end": 10534,
    "text": "The dossier is scheduled to be submitted to FDA review in the second quarter of 2012.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-3066145:50330:50417",
@@ -6191,8 +6635,9 @@
    "end": 50417,
    "text": "D. Annual Report Statement Regarding Compliance with Environmental Laws and Regulations",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-8916309:6222:6477",
@@ -6205,8 +6650,9 @@
    "end": 6477,
    "text": "\u201c . . . before [a party] can be held liable as an aider and abetter, there must be a showing that [such a party]: (a) knew of the investment adviser-client relationship; (b) had knowledge of the fraud; and (c) acted in concert with the investment adviser.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-7031508:6750:6988",
@@ -6219,8 +6665,9 @@
    "end": 6988,
    "text": "Plaintiffs also alleged that insiders benefitted from their knowledge of this material, adverse information and the false statements concerning IMCERA\u2019s future because the inflated share price increased defendants\u2019 executive compensation.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-570490:6611:6733",
@@ -6233,8 +6680,9 @@
    "end": 6733,
    "text": "He told Healey that he had not made any independent verification of the technical and financial data in regard to Chelsea.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-3174020:4923:5063",
@@ -6247,8 +6695,9 @@
    "end": 5063,
    "text": "Wright told the Board that Garrett had pleaded with CVB for more time to resolve the loan situation, but that no agreement had been reached.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8986164:21814:21975",
@@ -6261,8 +6710,9 @@
    "end": 21975,
    "text": "As to MacFarlane Development, we affirm the dismissal of these claims because the amended complaint did not adequately link it to the alleged misrepresentations.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-10657441:9699:9881",
@@ -6275,8 +6725,9 @@
    "end": 9881,
    "text": "Talphera had repeatedly warned investors\nabout the risk of such a letter, even though the PRC had\nworked with the FDA in trying to ensure its marketing\ncomplied with FDA regulations.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-7031508:21582:21804",
@@ -6289,8 +6740,9 @@
    "end": 21804,
    "text": "The fact that the other defendants did not sell their shares during the relevant class period undermines plaintiffs\u2019 claim that defendants delayed notifying the public \u201cso that they could sell their stock at a huge profit.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-1249351:33735:33842",
@@ -6303,8 +6755,9 @@
    "end": 33842,
    "text": "912 F.2d 897, 902 (7th Cir.1990) (\u201c[T]he value of a company is rarely constant over an entire year .... \u201d).",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-372623:43594:43769",
@@ -6317,8 +6770,9 @@
    "end": 43769,
    "text": "That such transactions shall be made in accordance with such rules and regulations as the Commission may promulgate regarding the manner of the execution of such transactions.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-7031508:20292:20454",
@@ -6333,8 +6787,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-6471230:2463:2630",
@@ -6347,8 +6802,9 @@
    "end": 2630,
    "text": "JOHN A. TUCKER (Jonathan H. Friedman, on the\nbrief), Foley & Lardner LLP, Jacksonville, FL, New\nYork, NY; Charles C. Ritter, Jr., on the brief, Duke,\n\f3 No. 21-0347-cv",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-1456832:13049:13227",
@@ -6361,8 +6817,9 @@
    "end": 13227,
    "text": "Similarly, Rubke\u2019s allegations that JMP\u2019s prior relationship with Capitol should have alerted Capitol to the investment bank\u2019s biases do not adequately allege subjective falsity.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-7040845:29832:30161",
@@ -6375,8 +6832,9 @@
    "end": 30161,
    "text": "As we have explained, \u201creckless\u201d conduct involves \u201c \u2018not merely simple, or even inexcusable negligence, but an extreme departure from the standards of ordinary care, and which presents a danger of misleading buyers or sellers that is either known to the defendant or is so obvious that the actor must have been aware of it/ \u201d Id.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-7035065:36315:36569",
@@ -6391,8 +6849,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-372623:26361:26434",
@@ -6405,8 +6864,9 @@
    "end": 26434,
    "text": "The 1978 amendments deleted a requirement identical to the one in section",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-570490:33674:33881",
@@ -6419,8 +6879,9 @@
    "end": 33881,
    "text": "the trial testimony that prior to commencing the suit, Healey told McAlister that he was considering suing Dominick in anticipation that it would settle in order to avoid having its \u201cgood name smeared,\u201d (Tr.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-1253901:42110:42385",
@@ -6433,8 +6894,9 @@
    "end": 42385,
    "text": "To be sure, misclassification of assets does matter (as Plaintiffs point out, it has implications for ratio analysis), but the tenor of the SAC is that JPMC knew that the prepays were worthless all along \u2014 an argument that is not only implausible, but also counter-intuitive.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-570490:3833:4174",
@@ -6447,8 +6909,9 @@
    "end": 4174,
    "text": "He resigned from the Chelsea board in May 1988, and in September 1988 brought the present action principally under the 1933 Act and 1934 Act, alleging that Chelsea and the Dominick Companies had misrepresented to him both the true financial condition of Chelsea and the purposes for which the proceeds of the private placement would be used.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-1253901:40788:41010",
@@ -6461,8 +6924,9 @@
    "end": 41010,
    "text": "SAB No. 99, while alluding to market reactions as a valid consideration in analyzing materiality, warned that market volatility alone is \u201ctoo blunt an instrument to be depended on in considering whether a fact is material.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-3066145:24393:24738",
@@ -6475,8 +6939,9 @@
    "end": 24738,
    "text": "And while the spill itself certainly raised public skepticism with respect to BP\u2019s pipeline maintenance and corrosion monitoring practices, disclosure of the fact that the company ignored troubling warning signs may have altered the \u201ctotal mix\u201d of information available to investors, who depend upon BP\u2019s management team to make sound decisions.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-10657441:9243:9364",
@@ -6489,8 +6954,9 @@
    "end": 9364,
    "text": "Talphera ceased using the \u201cTongue and Done\u201d slogan\nafter receiving a warning letter from the FDA dated\nFebruary 11, 2021.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-7040845:36571:36784",
@@ -6503,8 +6969,9 @@
    "end": 36784,
    "text": "Although Ludvigson sold only 3,265 shares during the class period, Ludvigson made many of the allegedly false and misleading statements to the analysts during the April 25, 1991 and July 31, 1991 conference calls.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8937585:39639:39928",
@@ -6517,8 +6984,9 @@
    "end": 39928,
    "text": "Hence, even if the court was correct that John Sykes\u2019s motivation in selling his stock was to fund retirement activities, plaintiff would doubtless argue that the desire to sell the stock to fund retirement was an incentive for John Sykes to cause the making of inflationary misstatements.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-771508:2421:2620",
@@ -6531,8 +6999,9 @@
    "end": 2620,
    "text": "This litigation arose out of an alleged scheme by defendant Winehouse in which Winehouse allegedly organized a \u201ccartel\u201d to purchase a percentage of Nu-Tech convertible stock in the names of nominees.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-751844:13102:13204",
@@ -6545,8 +7014,9 @@
    "end": 13204,
    "text": "and McNulty allegedly told him that the transfer\u2019s purpose was to fund deposits on real estate leases.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-771508:2666:2782",
@@ -6559,8 +7029,9 @@
    "end": 2782,
    "text": "securities firms to become market makers in Nu-Tech common stock, and then proceeded to sell the common stock short,",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-1456832:27242:27325",
@@ -6573,8 +7044,9 @@
    "end": 27325,
    "text": "Thus, she has not properly alleged the falsity of these statements under the PSLRA.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-7040845:13406:13610",
@@ -6587,8 +7059,9 @@
    "end": 13610,
    "text": "In addition, plaintiffs contend that this agreement was subject to another material contingency \u2014 set out in a \u201cside letter\u201d\u2014 which stated that MIPS was required to ship deliverables by December 31, 1991.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-771508:5351:5665",
@@ -6601,8 +7074,9 @@
    "end": 5665,
    "text": "Six days later, Gurary, in a conference call arranged by an intermediary, spoke directly with Wine-house, who allegedly admitted to him that he deliberately had shorted the stock to drive the price down, that he intended to continue, and advised Gurary to sell his shares because the price would drop to \u201ca dollar.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-8937585:18044:18122",
@@ -6615,8 +7089,9 @@
    "end": 18122,
    "text": "In Denton, the complaint had incorporated by reference the contract sued upon.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "keyword"
+   "split": "blind_holdout",
+   "stratum": "keyword",
+   "batch": "a"
   },
   {
    "id": "cl-8478222:6717:6911",
@@ -6629,8 +7104,9 @@
    "end": 6911,
    "text": "In this context, prejudice \u201crefers to a lack of sufficiency of notice or a lack of sufficient opportunity to prepare armed with the knowledge that the prior *745ruling is not deemed controlling.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-372623:25269:25391",
@@ -6643,8 +7119,9 @@
    "end": 25391,
    "text": "The fact that Congress deleted \u201cregistered under this Act\u201d might suggest that a gap in the law existed prior to amendment.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-355114:40436:40563",
@@ -6657,8 +7134,9 @@
    "end": 40563,
    "text": "As of 1961, the SEC had made four unsuccessful efforts to have the 1933 and 1934 acts amended to correspond with the 1940 acts.",
    "expected": [],
-   "split": "test_c",
-   "stratum": "random"
+   "split": "blind_holdout",
+   "stratum": "random",
+   "batch": "a"
   },
   {
    "id": "cl-8694981:14437:14682",
@@ -6671,8 +7149,9 @@
    "end": 14682,
    "text": "See Acito v. IMCERA Grp., Inc., 47 F.3d 47, 54 (2d Cir.1995) (holding that selling stock, by itself, insufficient to plead scienter, absent allegations that \"stock sales were \u2018unusual\u2019 \u201d); accord Rothman v. Gregor, 220 F.3d 81, 94 (2d Cir.2000).",
    "expected": [],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   },
   {
    "id": "cl-770687:30763:30967",
@@ -6687,8 +7166,9 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_c",
-   "stratum": "targeted"
+   "split": "blind_holdout",
+   "stratum": "targeted",
+   "batch": "a"
   }
  ]
 }

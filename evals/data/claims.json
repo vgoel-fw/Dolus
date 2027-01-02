@@ -1,0 +1,97 @@
+{
+ "notice": "what each claim requires, checked against the courts' own words",
+ "items": [
+  {
+   "id": "claim:10b",
+   "statute": "10b",
+   "circuit": "9",
+   "expect": "element",
+   "why": "scienter covers intent and deliberate recklessness",
+   "support": {
+    "document_id": "cl-4389313",
+    "case": "City of Dearborn Heights Act 345 Police & Fire Retirement System v. Align Technology, Inc.",
+    "source_sha256": "de9d7f87371baebbd2c5565d9496cb1d88153b82dc77bc402dbb7c82c73f854c",
+    "start": 36040,
+    "end": 36210,
+    "quote": "Section 10(b) and Rule 10b-5 when he acts with scienter, a \u201cmental state that not only covers intent to deceive, manipulate, or defraud, but also deliberate recklessness."
+   }
+  },
+  {
+   "id": "claim:11",
+   "statute": "11",
+   "circuit": "9",
+   "expect": "not_an_element",
+   "why": "liability for innocent or negligent misstatements",
+   "support": {
+    "document_id": "cl-790656",
+    "case": "In re Daou Systems, Inc. Securities Litigation",
+    "source_sha256": "707c94de5665a284b01ec0fb6d1ad7928bfce69bf86b5a48d624b1cc62f7f61a",
+    "start": 57412,
+    "end": 57506,
+    "quote": "\u00a7 11; defendants will be liable for innocent or negligent material misstatements or omissions."
+   }
+  },
+  {
+   "id": "claim:12a2",
+   "statute": "12a2",
+   "circuit": "2",
+   "expect": "not_an_element",
+   "why": "neither \u00a7 11 nor \u00a7 12(a)(2) requires scienter or reliance",
+   "support": {
+    "document_id": "cl-784768",
+    "case": "Rombach v. Chang",
+    "source_sha256": "5a619fcff926dafaad695e28f6e0b126a3c51c5fc8e246a959add62d810f9a2e",
+    "start": 39966,
+    "end": 40068,
+    "quote": "12(a)(2) requires that plaintiffs allege the scienter or reliance elements of a fraud cause of action."
+   }
+  },
+  {
+   "id": "claim:17a",
+   "statute": "17a",
+   "circuit": "9",
+   "expect": "split",
+   "why": "(a)(2) needs only negligence",
+   "support": {
+    "document_id": "cl-4488883",
+    "case": "Gary Varjabedian v. Emulex Corp.",
+    "source_sha256": "ee9789067296f9393df68e53de1eb4465bbeb0c39037bd54266ba74ba6b5f917",
+    "start": 21575,
+    "end": 21623,
+    "quote": "17(a)(2) does not\nrequire a showing of scienter."
+   }
+  },
+  {
+   "id": "claim:20a-2d",
+   "statute": "20a",
+   "circuit": "2",
+   "expect": "derivative",
+   "note_has": "culpable participation",
+   "why": "second circuit wants culpable participation",
+   "support": {
+    "document_id": "cl-10679427",
+    "case": "Gimpel v. Hain Celestial Group, Inc.",
+    "source_sha256": "855a838e2ed9b391bce7289b0c48270b835918b98982ad8337a917be52f408b5",
+    "start": 94765,
+    "end": 94839,
+    "quote": "culpable participation by the defendant in the perpetration of the\n\nfraud."
+   }
+  },
+  {
+   "id": "claim:20a-9th",
+   "statute": "20a",
+   "circuit": "9",
+   "expect": "derivative",
+   "note_has": "good faith",
+   "why": "ninth circuit: control plus a good faith defense",
+   "support": {
+    "document_id": "cl-8437283",
+    "case": "84 Employer-Teamster Joint Council Pension Trust Fund v. America West Holding Corp.",
+    "source_sha256": "40c19aa58c9e29c8ebd3dae03c36ff8d7140d50ccccb1b8f7ee3e01856abc149",
+    "start": 66543,
+    "end": 66716,
+    "quote": "Section 20(a) provides joint and several liability for controlling persons who aid and abet violations of the 1934 Act absent a finding of good faith and lack of inducement."
+   }
+  }
+ ]
+}
