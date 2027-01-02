@@ -5,6 +5,7 @@ as exact sparse features. no network, no deps, deterministic. it's a stand-in fo
 neural encoder, not one. set DOLUS_ENCODER=sbert:<model name> to use a real
 sentence-transformers model if that package is installed.
 """
+from functools import lru_cache
 import math
 import os
 import re
@@ -38,6 +39,7 @@ CONCEPTS = {
 _CONCEPT_OF = sorted(((p, c) for c, ps in CONCEPTS.items() for p in ps), key=lambda x: -len(x[0]))
 
 
+@lru_cache(maxsize=200000)
 def stem(word):
     for suf in _SUFFIX:
         if len(word) > len(suf) + 2 and word.endswith(suf):
@@ -45,8 +47,9 @@ def stem(word):
     return word
 
 
+@lru_cache(maxsize=200000)
 def concepts(word):
-    return [c for p, c in _CONCEPT_OF if word.startswith(p)][:2]
+    return tuple(c for p, c in _CONCEPT_OF if word.startswith(p))[:2]
 
 
 class HashingEncoder:

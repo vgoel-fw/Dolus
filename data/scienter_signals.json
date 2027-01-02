@@ -24,7 +24,10 @@
   "\\bknew or (?:recklessly )?disregarded\\b",
   "\\bplaintiffs? (?:must )?(?:specifically )?plead\\b",
   "\\b\\d+ (?:U\\.S\\.|F\\.\\s?(?:2d|3d|4th)|S\\.\\s?Ct\\.) (?:at )?\\d+\\b",
-  "\\bthe (?:district )?court (?:recognized|noted|observed)\\b"
+  "\\bthe (?:district )?court (?:recognized|noted|observed)\\b",
+  "\\bmust certify\\b",
+  "\\bknew facts or had access to\\b",
+  "\\bwe found in each case\\b"
  ],
  "signals": [
   {
@@ -189,7 +192,7 @@
    "roles": {
     "internal": [
      "internal (?:reports?|memos?|memoranda|emails?|dashboards?|data|forecasts?|projections?|presentations?|analys[ie]s)",
-     "(?:weekly|monthly|daily|quarterly) (?:reports?|meetings?|calls?|updates?|reviews?)",
+     "(?:weekly|monthly|daily) (?:\\S+ )?(?:reports?|meetings?|calls?|updates?|reviews?)",
      "board (?:minutes|presentations?|materials|decks?)",
      "(?:sales|pipeline|inventory|backlog) (?:reports?|data|dashboards?)",
      "(?:received|reviewed|was sent|were sent|had access to) (?:\\S+ ){0,4}(?:reports?|data|emails?|memos?)"
@@ -200,7 +203,7 @@
      "when,? in reality",
      "(?:stated|said|assured|represented|presented|told) (?:\\S+ ){0,25}(?:while|when|although) (?:\\S+ ){0,3}(?:allegedly )?(?:knew|was aware|were aware|had been told)",
      "(?:was|were) aware (?:of|that) (?:\\S+ ){0,20}based on",
-     "(?:told|said|wrote|admitted|emailed) (?:\\S+ ){0,4}(?:that )?[\\\"\u201c]?(?:\\[?w\\]?e|I) (?:really |simply )?(?:don.t|do not|did not|didn.t|don\u2019t) (?:even )?know"
+     "(?:told|said|wrote|admitted|emailed) (?:\\S+ ){0,4}(?:that )?[\\\"“]?(?:\\[?w\\]?e|I) (?:really |simply )?(?:don.t|do not|did not|didn.t|don’t) (?:even )?know"
     ],
     "internal_finding": [
      "(?:internal )?(?:reports?|data|memos?|emails?|studies|study|records?) (?:demonstrated|showed|revealed|reflected|indicated|established)",
@@ -212,7 +215,25 @@
      "earnings calls?",
      "press releases?",
      "(?:10-k|10-q|8-k|sec filings?|registration statement|prospectus)",
-     "(?:raised|maintained|reaffirmed|issued) (?:its )?guidance"
+     "(?:raised|maintained|reaffirmed|issued) (?:its )?guidance",
+     "announced",
+     "(?:quarterly|annual) report",
+     "(?:public|favorable|positive|optimistic|rosy|bullish) statements?",
+     "(?:false|misleading) (?:\\S+ ){0,3}(?:statements?|representations?)",
+     "assur(?:ed|ing|ances)",
+     "projected",
+     "reported (?:record|strong|revenues?|earnings|a profit|net income)",
+     "not aware of any"
+    ],
+    "delivered": [
+     "(?:reports?|packages?|memos?|memorand\\w+|emails?|letters?|studies|data|updates?|presentations?|spreadsheets?|summar\\w+|results) (?:\\S+ ){0,12}(?:was|were) (?:\\S+ )?(?:sent|distributed|circulated|provided|given|forwarded|delivered|presented|available|emailed) to",
+     "(?:received|reviewed|read|was given|were given|was sent|were sent|was shown|had access to|were copied on|monitored) (?:\\S+ ){0,7}(?:reports?|data|emails?|memos?|memorand\\w+|dashboards?|packages?|complaints|summar\\w+|spreadsheets?|letters?|results|projections|forecasts)",
+     "reports? to which (?:\\S+ ){0,4}(?:had|have) access",
+     "(?:defendants?|executives?|officers?|management|ceo|cfo) (?:\\S+ ){0,6}(?:had access to|possessed|were privy to|was privy to) (?:\\S+ ){0,4}(?:information|facts)",
+     "(?:advised|informed|notified|alerted|warned|told) (?:the (?:company|board|ceo|cfo|executives?|officers?|defendants?)|management|senior management) (?:\\S+ ){0,8}that"
+    ],
+    "told_named": [
+     "(?:advised|informed|notified|alerted|warned) (?-i:[A-Z][\\w.]+(?: [A-Z][\\w.]+)?) (?:\\S+ ){0,10}that"
     ]
    },
    "rule": {
@@ -226,10 +247,23 @@
      ],
      [
       "internal_finding"
+     ],
+     [
+      "delivered",
+      "statement"
+     ],
+     [
+      "told_named",
+      "statement"
      ]
     ],
     "scope": 2,
-    "partial": []
+    "partial": [],
+    "partial_alternatives": [
+     [
+      "delivered"
+     ]
+    ]
    },
    "prototypes": [
     "Weekly sales reports sent to the CEO showed demand collapsing while he told analysts demand was strong.",
@@ -409,11 +443,15 @@
     }
    ],
    "exclude": [
-    "\\b(?:plaintiffs?|appellees?|appellants?|pension funds?|retirement system|investors?|purchasers?|class members|shareholders)\\b(?:\\S+ ){0,22}(?:sold|sell)\\b",
     "\\bwarrants\\b",
     "\\bplants\\b",
     "\\bwhether\\b(?:\\S+ ){0,10}(?:sold|sell)\\b",
-    "\\bwould have (?:sold|sell)\\b"
+    "\\bwould have (?:sold|sell)\\b",
+    "\\b(?:plaintiffs?|appellees?|appellants?|funds?|retirement systems?|investors|purchasers?|class members|shareholders|underwriters?)(?:,[^,]{0,140},)? (?:had |have |who |also |then |later )?(?:sold|sells?|selling)\\b",
+    "\\b(?:the )?(?:company|corporation|issuer|registrant|debtor) (?:had |has |also |then |later )?(?:sold|sells|offered|issued)\\b",
+    "\\b(?:did not|never|nor did (?:\\S+ )?|failure (?:\\S+ ){0,6}to|not alleged to have) ?(?:sell|sold)\\b",
+    "\\b(?:pension|retirement)(?:(?!alleg)[^.]){0,130}\\bsold\\b",
+    "\\bappellees?(?:(?!alleg)[^.]){0,120}\\bsold\\b"
    ]
   },
   {
@@ -478,7 +516,7 @@
    ],
    "authorities": [
     {
-     "label": "17 C.F.R. \u00a7 240.10b5-1",
+     "label": "17 C.F.R. § 240.10b5-1",
      "point": "awareness standard and plan defense"
     },
     {
@@ -604,6 +642,11 @@
      "going concern",
      "refused to (?:sign|certify|issue)",
      "could not rely"
+    ],
+    "weakness": [
+     "material weakness(?:es)?",
+     "internal controls? (?:over (?:\\S+ ){1,3})?(?:was|were) (?:not effective|ineffective|inadequate|deficient)",
+     "(?:disclaimed|withdrew|withdrawn|qualified) (?:\\S+ ){0,3}(?:audit )?opinion"
     ]
    },
    "rule": {
@@ -612,7 +655,12 @@
      "exit"
     ],
     "scope": 1,
-    "partial": []
+    "partial": [],
+    "alternatives": [
+     [
+      "weakness"
+     ]
+    ]
    },
    "prototypes": [
     "The outside auditor resigned and withdrew its opinion on the prior financial statements.",
@@ -648,7 +696,12 @@
      "hid (?:the|its|his|her|their) (?:\\S+ ){0,4}from",
      "(?:plan|scheme|effort|decision|agreed|agreement|sought|attempt(?:ed)?|approved (?:a )?plan) to (?:conceal|hide|cover up|mask|bury)",
      "manipulat(?:ed|ing) (?:\\S+ ){0,3}(?:records|books|financial (?:records|statements))\\s(?:\\S+ ){0,6}to (?:conceal|hide|mask)",
-     "\\b(?:secretly|surreptitiously|covertly)\\b"
+     "\\b(?:secretly|surreptitiously|covertly)\\b",
+     "(?:doctored|forged|altered|fabricated|falsified|sham|fictitious|phony|backdated) (?:\\S+ ){0,3}(?:reports?|documents?|records?|invoices?|contracts?|entries|receipts?|sales|transactions?|customers?|letters?)",
+     "forgery",
+     "(?:nominee|straw|shell) (?:\\S+ )?(?:accounts?|purchasers?|compan\\w+|entit\\w+|owners?)",
+     "lied to",
+     "cover(?:ed|ing)? up"
     ]
    },
    "rule": {
@@ -759,14 +812,22 @@
      "round[- ]trip(?:ping)?",
      "(?:recognized|booked) revenue (?:prematurely|early|before)",
      "(?:extended|offered) (?:\\S+ ){0,3}(?:payment terms|discounts|return rights)",
-     "shipped (?:\\S+ ){0,3}(?:early|before customers)"
+     "shipped (?:\\S+ ){0,3}(?:early|before customers)",
+     "(?:adjust|inflat|manipulat|increas|chang)\\w* (?:\\S+ ){0,4}(?:upward|the books|percent of completion|reserves?|accruals?|revenues?|earnings)",
+     "(?:cookie[- ]jar|reserve releases?|released reserves)",
+     "(?:top-?side|manual) (?:journal )?entries",
+     "pre-?book(?:ed|ing)"
     ],
     "period": [
      "end of (?:the |each )?quarter",
      "quarter[- ]end",
      "last (?:days|week|weeks) of (?:the |each )?quarter",
      "(?:fiscal )?year[- ]end",
-     "to (?:meet|hit|make) (?:the )?(?:numbers?|targets?|guidance|consensus)"
+     "to (?:meet|hit|make) (?:the )?(?:numbers?|targets?|guidance|consensus)",
+     "(?:close|end) of (?:each|every|the) (?:month|quarter|period|year)",
+     "(?:each|every) quarter",
+     "quarterly (?:targets?|goals?|numbers)",
+     "analysts?.{0,3} (?:expectations|estimates|consensus)"
     ]
    },
    "rule": {
@@ -774,7 +835,7 @@
      "act",
      "period"
     ],
-    "scope": 1,
+    "scope": 2,
     "partial": [
      "act"
     ]
@@ -868,8 +929,13 @@
     "suspicious_trading_timing"
    ],
    "patterns": [
-    "consistent with (?:his|her|their|prior|historical|past) (?:\\S+ )?(?:trading|sales|pattern)",
-    "(?:similar|comparable) (?:amounts?|sales) in (?:prior|previous|earlier) (?:years|periods|quarters)"
+    "consistent with (?:\\S+ ){0,3}(?:prior|historical|past|previous|pre-class|trading|sales|pattern)",
+    "(?:similar|comparable) (?:amounts?|sales) in (?:prior|previous|earlier)",
+    "in line with (?:\\S+ ){0,3}(?:prior|past|historical)",
+    "(?:regularly|routinely|periodically|historically) sold",
+    "sold (?:more|as many|roughly as much|as much) (?:\\S+ ){0,4}(?:before|prior to|in the (?:prior|preceding|previous))",
+    "not (?:unusual|suspicious|dramatically|out of line)",
+    "as (?:\\S+ ){0,3}options (?:vested|expired|were (?:about|set) to expire)"
    ]
   },
   {
@@ -880,10 +946,15 @@
     "concrete_personal_motive"
    ],
    "patterns": [
-    "(?:retained|increased|kept) (?:\\S+ ){0,3}(?:holdings|shares|stake|position)",
-    "(?:bought|purchased|acquired) (?:additional )?(?:shares|stock)",
+    "(?:retained|increased|kept|still (?:held|owned)|held on ?to|maintained) (?:\\S+ ){0,6}(?:holdings|shares|stake|position|stock)",
+    "(?:bought|purchased|acquired) (?:\\S+ ){0,3}(?:additional|more) (?:shares|stock)",
     "did not sell",
-    "no (?:insider|stock) sales"
+    "no (?:insider|stock) sales",
+    "(?:neither|none|no) (?:\\S+ ){0,18}(?:alleged to have sold|sold (?:any|\\S+ stock|\\S+ shares|stock|shares))",
+    "never sold",
+    "sold (?:only|just|less than|no more than) ",
+    "(?:small|minuscule|modest|insignificant) (?:percentage|portion|fraction) of (?:his|her|their)",
+    "(?:holdings|ownership) (?:increased|grew|rose)"
    ]
   },
   {
@@ -895,11 +966,16 @@
     "concealment"
    ],
    "patterns": [
-    "(?:promptly )?(?:launched|commissioned|opened) an? (?:internal |independent )?investigation",
+    "(?:launch|commission|open|commenc|conduct|initiat|announc|expand)\\w* (?:\\S+ ){0,6}(?:internal |independent )?(?:investigation|audit|inquiry|review of)",
+    "internal investigation",
     "hired (?:outside|independent) (?:counsel|auditors?|forensic)",
-    "self-?reported",
-    "remediat(?:ed|ion)",
-    "voluntarily disclosed"
+    "self-?report(?:ed|ing)",
+    "remediat(?:ed|ion|ing)",
+    "voluntarily (?:disclosed|reported|restated|produced|cooperated)",
+    "cooperat(?:ed|ing|ion) with (?:the )?(?:sec|doj|investigat\\w+|regulators?|government)",
+    "(?:sought|relied on|obtained|followed) (?:the )?(?:advice|opinion|guidance) of (?:\\S+ ){0,2}(?:counsel|auditors?|accountants?|attorneys?)",
+    "(?:consulted|discussed it) with (?:\\S+ ){0,3}(?:auditors?|counsel|accountants?)",
+    "corrected (?:the|its) (?:error|disclosure|statements?)"
    ]
   },
   {
@@ -912,8 +988,15 @@
    "patterns": [
     "cautionary (?:language|statements?)",
     "risk factors?",
-    "warned investors",
-    "disclosed the (?:risk|possibility|uncertainty)"
+    "(?:warned|cautioned|advised|told) (?:investors|shareholders|the market|purchasers)",
+    "(?:warned|cautioned) that (?:\\S+ ){0,12}(?:could|may|might|would)",
+    "disclosed (?:the|this|its|that|these) (?:\\S+ ){0,6}(?:risks?|possibility|uncertaint\\w+|problems?|issues?|practice|debt|investigation|decline)",
+    "disclaimers?",
+    "(?:expressly|specifically) (?:declined|disclaimed|disclosed|warned|stated that it (?:did|had) not)",
+    "had not (?:independently )?verified",
+    "subject to (?:\\S+ ){0,3}(?:risks?|uncertaint\\w+|conditions|regulatory approval)",
+    "no assurances? (?:that|can)",
+    "publicly (?:available|disclosed|known)"
    ]
   },
   {
@@ -923,20 +1006,57 @@
     "*"
    ],
    "patterns": [
-    "innocent explanation",
-    "nonfraudulent",
-    "non-fraudulent",
-    "good[- ]faith",
-    "honest (?:mistake|error)",
+    "innocent (?:explanations?|reasons?|purposes?|mistake|error)",
+    "non-?fraudulent",
+    "(?:in|acted in) good[- ]faith",
+    "honest (?:mistake|error|belief)",
     "without (?:executive|management) awareness",
-    "plausible (?:alternative|competing) (?:inference|explanation)"
+    "plausible (?:alternative|competing|opposing|nonculpable) (?:inference|explanation)",
+    "(?:to|in order to) (?:pay|cover|satisfy|fund|finance) (?:\\S+ ){0,4}(?:tax\\w*|divorce|tuition|college|mortgage|retirement|estate|medical)",
+    "(?:to|in order to) (?:buy|purchase) (?:\\S+ ){0,3}(?:home|house|residence)",
+    "estate planning",
+    "tax (?:withholding|obligations?|liabilit\\w+)",
+    "legitimate (?:business|corporate) (?:reasons?|purposes?|judgment)",
+    "(?:clerical|inadvertent|unintentional|computer|software|coding) (?:error|mistake|omission)",
+    "(?:mere|simple) (?:negligence|mismanagement|mistake)"
+   ]
+  },
+  {
+   "id": "weak_source",
+   "label": "Source is weak or disavowed",
+   "counters": [
+    "contrary_internal_information",
+    "red_flags_disregarded",
+    "conscious_avoidance",
+    "statements_despite_warnings",
+    "concealment",
+    "quarter_end_manipulation"
+   ],
+   "patterns": [
+    "second-?hand",
+    "hearsay",
+    "(?:heard|learned|was told) (?:\\S+ ){0,4}(?:from|by) (?:other|another|co-?workers?|colleagues?|unnamed|an unnamed)",
+    "heard (?:that|office|rumou?rs)",
+    "rumou?rs?",
+    "provid\\w+ no (?:context|details?|basis|dates?|specifics)",
+    "(?:does|do|did) not (?:identify|specify|state|say|explain|describe|reveal) (?:who|when|which|what|how|the (?:source|basis|content|date))",
+    "no (?:firsthand|first-hand|personal) (?:knowledge|basis)",
+    "without (?:personal|firsthand|first-hand) knowledge",
+    "disavow\\w*",
+    "recant\\w*",
+    "contrary to my understanding",
+    "(?:never|did not) (?:met|meet|spoke|speak|interact\\w*|communicat\\w*) (?:with )?(?:\\S+ ){0,3}(?:cfo|ceo|defendants?|executives?|officers?)",
+    "(?:left|departed|worked (?:\\S+ ){0,20}until|employed (?:\\S+ ){0,20}until|ended) (?:\\S+ ){0,10}(?:months|years|weeks) before",
+    "(?:years|months) before the (?:\\S+ ){0,4}(?:arose|occurred|class period|began|happened)",
+    "no job title",
+    "unnamed (?:source|employee)s?"
    ]
   }
  ],
  "statutes": [
   {
    "id": "10b",
-   "label": "Exchange Act \u00a7 10(b) / Rule 10b-5",
+   "label": "Exchange Act § 10(b) / Rule 10b-5",
    "scienter": "element",
    "standard": "Intent to deceive, manipulate or defraud, or recklessness. PSLRA requires particular facts giving a strong inference, at least as compelling as any opposing inference.",
    "circuits": {
@@ -947,7 +1067,7 @@
    "authorities": [
     "Ernst & Ernst v. Hochfelder, 425 U.S. 185 (1976)",
     "Tellabs, Inc. v. Makor Issues & Rights, Ltd., 551 U.S. 308 (2007)",
-    "15 U.S.C. \u00a7 78u-4(b)(2)",
+    "15 U.S.C. § 78u-4(b)(2)",
     "Kalnit v. Eichler, 264 F.3d 131 (2d Cir. 2001)",
     "In re Silicon Graphics Inc. Sec. Litig., 183 F.3d 970 (9th Cir. 1999)",
     "South Ferry LP, #2 v. Killinger, 542 F.3d 776 (9th Cir. 2008)"
@@ -966,18 +1086,18 @@
     "concealment": 1.5
    },
    "authorities": [
-    "17 C.F.R. \u00a7 240.10b5-1",
+    "17 C.F.R. § 240.10b5-1",
     "SEC Release No. 33-11138 (Dec. 14, 2022)"
    ]
   },
   {
    "id": "11",
-   "label": "Securities Act \u00a7 11",
+   "label": "Securities Act § 11",
    "scienter": "not_an_element",
    "standard": "No scienter needed; issuer strictly liable, others have a due diligence defense. Intent signals matter only if the claim sounds in fraud, which pulls in Rule 9(b) particularity.",
    "circuits": {
-    "2": "Rule 9(b) applies to \u00a7 11 claims premised on fraud.",
-    "9": "Rule 9(b) applies to \u00a7 11 claims that sound in fraud."
+    "2": "Rule 9(b) applies to § 11 claims premised on fraud.",
+    "9": "Rule 9(b) applies to § 11 claims that sound in fraud."
    },
    "emphasis": {},
    "authorities": [
@@ -988,18 +1108,18 @@
   },
   {
    "id": "12a2",
-   "label": "Securities Act \u00a7 12(a)(2)",
+   "label": "Securities Act § 12(a)(2)",
    "scienter": "not_an_element",
-   "standard": "No scienter; defendant can show it did not know and could not have known with reasonable care. Same 9(b) caveat as \u00a7 11 if pleaded as fraud.",
+   "standard": "No scienter; defendant can show it did not know and could not have known with reasonable care. Same 9(b) caveat as § 11 if pleaded as fraud.",
    "circuits": {},
    "emphasis": {},
    "authorities": [
-    "15 U.S.C. \u00a7 77l(a)(2)"
+    "15 U.S.C. § 77l(a)(2)"
    ]
   },
   {
    "id": "14a",
-   "label": "Exchange Act \u00a7 14(a) / Rule 14a-9",
+   "label": "Exchange Act § 14(a) / Rule 14a-9",
    "scienter": "not_an_element",
    "standard": "Negligence is generally enough for proxy claims. Check circuit authority for the defendant type.",
    "circuits": {
@@ -1012,9 +1132,9 @@
   },
   {
    "id": "17a",
-   "label": "Securities Act \u00a7 17(a) (SEC)",
+   "label": "Securities Act § 17(a) (SEC)",
    "scienter": "split",
-   "standard": "\u00a7 17(a)(1) requires scienter; \u00a7 17(a)(2) and (3) need only negligence. No private right of action.",
+   "standard": "§ 17(a)(1) requires scienter; § 17(a)(2) and (3) need only negligence. No private right of action.",
    "circuits": {},
    "emphasis": {},
    "authorities": [
@@ -1023,7 +1143,7 @@
   },
   {
    "id": "20a",
-   "label": "Exchange Act \u00a7 20(a) control person",
+   "label": "Exchange Act § 20(a) control person",
    "scienter": "derivative",
    "standard": "Needs a primary violation plus control. Second Circuit adds culpable participation; Ninth Circuit does not, but allows a good faith defense.",
    "circuits": {
@@ -1041,7 +1161,7 @@
   },
   {
    "id": "9",
-   "label": "Exchange Act \u00a7 9 manipulation",
+   "label": "Exchange Act § 9 manipulation",
    "scienter": "element",
    "standard": "Willful conduct with a manipulative purpose, such as inducing others to trade.",
    "circuits": {},
@@ -1050,23 +1170,23 @@
     "quarter_end_manipulation": 1.5
    },
    "authorities": [
-    "15 U.S.C. \u00a7 78i"
+    "15 U.S.C. § 78i"
    ]
   },
   {
    "id": "16b",
-   "label": "Exchange Act \u00a7 16(b) short-swing",
+   "label": "Exchange Act § 16(b) short-swing",
    "scienter": "not_an_element",
    "standard": "Strict liability. Intent and timing signals do not matter to liability.",
    "circuits": {},
    "emphasis": {},
    "authorities": [
-    "15 U.S.C. \u00a7 78p(b)"
+    "15 U.S.C. § 78p(b)"
    ]
   },
   {
    "id": "sox304",
-   "label": "SOX \u00a7 304 clawback",
+   "label": "SOX § 304 clawback",
    "scienter": "not_an_element",
    "standard": "Reimbursement does not require personal misconduct by the CEO or CFO.",
    "circuits": {
@@ -1074,13 +1194,13 @@
    },
    "emphasis": {},
    "authorities": [
-    "15 U.S.C. \u00a7 7243",
+    "15 U.S.C. § 7243",
     "SEC v. Jensen, 835 F.3d 1100 (9th Cir. 2016)"
    ]
   },
   {
    "id": "criminal",
-   "label": "Criminal securities fraud (15 U.S.C. \u00a7 78ff)",
+   "label": "Criminal securities fraud (15 U.S.C. § 78ff)",
    "scienter": "element",
    "standard": "Willfully. Conscious avoidance can substitute for actual knowledge under the Global-Tech test.",
    "circuits": {},
@@ -1089,7 +1209,7 @@
     "concealment": 2
    },
    "authorities": [
-    "15 U.S.C. \u00a7 78ff(a)",
+    "15 U.S.C. § 78ff(a)",
     "Global-Tech Appliances, Inc. v. SEB S.A., 563 U.S. 754 (2011)"
    ]
   }

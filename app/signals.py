@@ -19,9 +19,12 @@ def load_rules(path=None):
     validate_rules(rules)
     for s in rules['signals']:
         s['_roles'] = {k: [re.compile(r'(?<![\w-])(?:' + p + r')(?![\w])', re.I) for p in v] for k, v in s['roles'].items()}
+        # one alternation per signal: most sentences match nothing, so reject them in a single scan
+        s['_any'] = re.compile(r'(?<![\w-])(?:' + '|'.join('(?:' + p + ')' for v in s['roles'].values() for p in v) + r')(?![\w])', re.I)
         s['_exclude'] = [re.compile(p, re.I) for p in s.get('exclude', [])]
         s['_generic'] = [re.compile(p, re.I) for p in s.get('generic', [])]
-    rules['_standard'] = [re.compile(p, re.I) for p in rules.get('standard_language', [])]
+    std = rules.get('standard_language', [])
+    rules['_standard'] = [re.compile('|'.join('(?:' + p + ')' for p in std), re.I)] if std else []
     for c in rules['counter_signals']:
         c['_patterns'] = [re.compile(r'(?<![\w-])(?:' + p + r')(?![\w])', re.I) for p in c['patterns']]
     return rules
@@ -91,7 +94,9 @@ def is_standard(text, rules):
 def _role_hits(signal, sent):
     if sent.get('standard'):
         return {}
-    text = flat(sent['text'])
+    text = sent.get('flat') or flat(sent['text'])
+    if not signal['_any'].search(text):
+        return {}
     if any(x.search(text) for x in signal['_exclude']):
         return {}
     hits = {}
@@ -148,9 +153,11 @@ def timeline(text, sents, rules):
     by_id = {s['id']: s for s in rules['signals']}
     events = []
     for sent in sents:
-        ft = flat(sent['text'])
+        ft = sent.get('flat') or flat(sent['text'])
         dates = parse_dates(ft)
         rel = relative_offsets(ft)
+        if not dates and not rel:
+            continue  # nothing to place on a timeline
         for role, sid in EVENT_ROLES.items():
             pats = by_id[sid]['_roles'].get(role, [])
             m = next((x for p in pats for x in [p.search(ft)] if x and not _negated(ft, x.start())), None)
@@ -198,6 +205,7 @@ def symbolic(text, rules, sents=None):
     """per signal: which rule roles were satisfied and where"""
     sents = sents if sents is not None else sentences(text)
     for x in sents:
+        x['flat'] = flat(x['text'])
         x['standard'] = is_standard(x['text'], rules)
     events = timeline(text, [x for x in sents if not x['standard']], rules)
     results = {}

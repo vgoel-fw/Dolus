@@ -1,13 +1,21 @@
 """Read-only CourtListener source catalog, independent of case outcome cohorts."""
 import hashlib
 import json
+import re
 from pathlib import Path
-from .encoder import get_encoder
+from .retrieval import OpinionIndex
 from urllib.parse import urlsplit
-from .passages import build_passages, search_passages, public
+from .passages import build_passages, search_passages, public, tag
+
+def tidy(text, limit=420):
+    """last couple of sentences, starting at a sentence"""
+    t = text[-limit:]
+    m = re.search(r'(?<=[.!?”"])\s+(?=[A-Z“"])', t[:-80])
+    return ('' if m or len(text) <= limit else '…') + (t[m.end():] if m else t)
+
 
 class SourceCatalog:
-    def __init__(self, path, taxonomy, cache_dir=None):
+    def __init__(self, path, taxonomy, cache_dir=None):  # cache_dir is unused now, kept for callers
         self.documents = json.loads(Path(path).read_text()) if Path(path).exists() else []
         if not isinstance(self.documents, list):
             raise ValueError('Source catalog must be a list.')
@@ -25,48 +33,16 @@ class SourceCatalog:
             if hashlib.sha256(document['text'].encode()).hexdigest()!=document['sha256']:
                 raise ValueError('Source text checksum mismatch.')
         self.by_document = {d['id']: d for d in self.documents}
-        self.passages = self._load_or_build(taxonomy, cache_dir)
+        self.passages = build_passages(self.documents, taxonomy)
         self.by_passage = {p['id']: p for p in self.passages}
+        self._opinions = None
 
-    def _load_or_build(self, taxonomy, cache_dir):
-        # building tags + vectors costs ~6ms per passage, so a 100 opinion corpus would add a
-        # minute to every start. cache keyed on corpus, rules, taxonomy, encoder and code.
-        root = Path(__file__).resolve().parent
-        h = hashlib.sha256()
-        for d in self.documents:
-            h.update(d['sha256'].encode())
-        h.update(json.dumps(taxonomy, sort_keys=True).encode())
-        h.update(get_encoder().name.encode())
-        for f in ('passages.py', 'signals.py', 'fusion.py', 'encoder.py', '../data/scienter_signals.json'):
-            h.update((root / f).read_bytes())
-        key = h.hexdigest()
-        path = Path(cache_dir) / 'passages-cache.json' if cache_dir else None
-        if path and path.exists():
-            try:
-                blob = json.loads(path.read_text())
-                if blob.get('key') == key:
-                    for p in blob['passages']:
-                        v = p.get('_vec')
-                        if isinstance(v, dict) and 'd' in v:
-                            p['_vec'] = dict(v['d'])
-                        elif isinstance(v, dict) and 'l' in v:
-                            p['_vec'] = v['l']
-                    return blob['passages']
-            except (ValueError, KeyError, OSError):
-                pass
-        passages = build_passages(self.documents, taxonomy)
-        if path:
-            try:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                out = []
-                for p in passages:
-                    q = dict(p); v = q.get('_vec')
-                    q['_vec'] = {'d': {str(k): x for k, x in v.items()}} if isinstance(v, dict) else {'l': list(v)} if v is not None else None
-                    out.append(q)
-                tmp = path.with_suffix('.tmp'); tmp.write_text(json.dumps({'key': key, 'passages': out})); tmp.replace(path)
-            except OSError:
-                pass
-        return passages
+    @property
+    def opinions(self):
+        # built on first use, about 6s for 142 opinions, then every query is milliseconds
+        if self._opinions is None:
+            self._opinions = OpinionIndex(self.documents, self.passages)
+        return self._opinions
 
     def search(self, payload):
         query = payload.get('query')
@@ -78,7 +54,8 @@ class SourceCatalog:
         limit=payload.get('limit',12)
         if type(limit) is not int or not 1<=limit<=30:
             raise ValueError('Result limit must be 1–30.')
-        results=search_passages(query,self.passages,circuit,limit)
+        found=self.opinions.top_passages(query,circuit)
+        results=search_passages(query,[p for p,_ in found],circuit,limit,{p['id']:w for p,w in found})
         return {'results':results,'documents':len(self.documents),'passages':len(self.passages),
                 'notice':'Draft structural tags; compare context and verify subsequent treatment. No case outcomes inferred.'}
 
@@ -87,8 +64,22 @@ class SourceCatalog:
         if passage is None:
             raise KeyError('Passage not found.')
         doc=self.by_document[passage['document_id']]
-        return {'passage':public(passage),
+        return {'passage':public(tag(passage)),
                 'before':doc['text'][max(0,passage['start']-900):passage['start']],
                 'after':doc['text'][passage['end']:passage['end']+900],
                 'citation':doc.get('citation',''),'date':doc.get('date',''),
                 'source_url':doc['source_url'],'ocr_warning':doc.get('ocr_warning',False)}
+
+    def on_point(self, text, circuit, signals=(), limit=8):
+        """opinions for a fact pattern, and for each intent signal the case law courts use on it"""
+        def card(r):
+            d=self.by_document[r['id']]; p=r['passage']; by=r['cited_for'] and self.by_document[r['cited_for']['by']]
+            return {'id':d['id'],'name':d['name'],'citation':d.get('citation',''),'date':d.get('date',''),'circuit':d['circuit'],'same_circuit':d['circuit']==circuit,
+                    'source_url':d['source_url'],'score':r['score'],'passage':{'id':p['id'],'text':p['text']} if p else None,
+                    'cited_for':{'text':tidy(r['cited_for']['text']),'by':by['name'],'source_url':by['source_url']} if by else None}
+        out={'opinions':[card(r) for r in self.opinions.rank(text[:12000],limit=limit)],'by_signal':{}}
+        for s in signals:
+            quotes=' '.join(b['quote'] for b in s['bindings'].values()) or (s.get('semantic_match') or {}).get('text','')
+            out['by_signal'][s['id']]=[card(r) for r in self.opinions.rank(f"{s['label']}. {s['description']} {quotes}",limit=3)]
+        out['notice']='Ranked by wording and by what later opinions cite each case for. Check the opinion and its later treatment before citing.'
+        return out

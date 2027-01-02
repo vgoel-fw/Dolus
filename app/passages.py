@@ -8,6 +8,8 @@ import re
 from collections import Counter
 from .encoder import get_encoder
 
+# calibrated on evals/data/authority.json, calibration split only
+W_WORDS, W_STRUCT, W_SEM = .8, .1, .1
 _TOKEN = re.compile(r"[a-z0-9]+", re.I)
 _STOP = set("a an the and or of to in for on at by with from as is are was were be been that this it its they their not no but which who has have had would could should may must can we our court plaintiffs defendants plaintiff defendant".split())
 _RULES = {
@@ -87,6 +89,14 @@ def _spans(text, max_chars=1800):
             yield start, end
 
 
+def tag(p):
+    """structure and vector for one passage, computed the first time it is looked at"""
+    if 'structure' not in p:
+        p['structure'] = _structure(p['text'], [{'id': k, 'keywords': v} for k, v in p['factor_keywords'].items()])
+        p['_vec'] = get_encoder().encode_one(p['text'])
+    return p
+
+
 def build_passages(documents, taxonomy):
     """Return JSON-safe passage records with heuristic structure and exact offsets.
 
@@ -104,7 +114,6 @@ def build_passages(documents, taxonomy):
             excerpt = text[start:end]
             if len(_tokens(excerpt)) < 12:
                 continue
-            structure = _structure(excerpt, taxonomy)
             records.append({
                 "id": f"{doc['id']}:{start}:{end}", "document_id": doc["id"],
                 "name": doc["name"], "circuit": doc["circuit"],
@@ -114,8 +123,6 @@ def build_passages(documents, taxonomy):
                 "start": start, "end": end, "pinpoint": f"Stored text characters {start}–{end} (zero-based, end exclusive)",
                 "review_status": doc.get("review_status", "needs_review"),
                 "data_kind": doc.get("data_kind", "unknown"),
-                "structure": structure,
-                "_vec": get_encoder().encode_one(excerpt),
                 # Search can derive query factor tags without hidden global state.
                 "factor_keywords": {f["id"]: f.get("keywords", []) for f in (taxonomy.get("factors", []) if isinstance(taxonomy, dict) else taxonomy)},
             })
@@ -126,7 +133,7 @@ def public(p):
     return {k: v for k, v in p.items() if k not in ("factor_keywords", "_vec")}
 
 
-def search_passages(query, passages, circuit=None, limit=12):
+def search_passages(query, passages, circuit=None, limit=12, lexical=None):
     """Rank exact passages by 60% structural overlap + 25% semantic + 15% lexical cosine.
 
     Circuit is an exact optional filter. Results include scores, matching reasons,
@@ -150,7 +157,7 @@ def search_passages(query, passages, circuit=None, limit=12):
     qvec = encoder.encode_one(query)
     results = []
     for p in candidates:
-        structure = p["structure"]
+        structure = tag(p)["structure"]
         numerator = denominator = 0.0
         reasons, distinctions = [], []
         for dimension, weight in dimensions.items():
@@ -166,20 +173,23 @@ def search_passages(query, passages, circuit=None, limit=12):
                 distinctions.append(f"Passage-only {dimension.replace('_', ' ')}: {', '.join(sorted(pset - qset))}")
         structural = numerator / denominator if denominator else 0.0
         counts = Counter(_tokens(p["text"]))
-        divisor = math.sqrt(sum(v*v for v in qcounts.values()) * sum(v*v for v in counts.values()))
-        lexical = sum(v * counts[k] for k, v in qcounts.items()) / divisor if divisor else 0.0
+        if lexical is not None:
+            wording = lexical.get(p["id"], 0.0)  # bm25 from the index, 0..1 against the best passage
+        else:
+            divisor = math.sqrt(sum(v*v for v in qcounts.values()) * sum(v*v for v in counts.values()))
+            wording = sum(v * counts[k] for k, v in qcounts.items()) / divisor if divisor else 0.0
         vec = p.get("_vec")
         semantic = encoder.cosine(qvec, vec) if vec is not None else 0.0
         if semantic < 0.08:
             semantic = 0.0  # hash collisions, not meaning
-        if not numerator and not lexical and not semantic:
+        if not numerator and not wording and not semantic:
             continue
         if query_structure["polarity"] != structure["polarity"]:
             distinctions.append("Negation language differs; check which proposition is negated in context.")
-        if lexical:
+        if wording:
             reasons.append("Shared wording: " + ", ".join(sorted(set(qcounts) & set(counts))[:12]))
         result = public(p)
-        result.update(score=round(.6 * structural + .25 * semantic + .15 * lexical, 4), structural_score=round(structural, 4), semantic_score=round(semantic, 4), lexical_score=round(lexical, 4), reasons=reasons, distinctions=distinctions, query_structure=query_structure,
-                      method=f"Structural tags incl. intent signals (60%), {encoder.name} similarity (25%), token cosine (15%); similarity is not legal equivalence.")
+        result.update(score=round(W_STRUCT * structural + W_SEM * semantic + W_WORDS * wording, 4), structural_score=round(structural, 4), semantic_score=round(semantic, 4), lexical_score=round(wording, 4), reasons=reasons, distinctions=distinctions, query_structure=query_structure,
+                      method=f"Shared wording by bm25 ({W_WORDS:.0%}), structural tags incl. intent signals ({W_STRUCT:.0%}), {encoder.name} similarity ({W_SEM:.0%}); similarity is not legal equivalence.")
         results.append(result)
     return sorted(results, key=lambda p: (-p["score"], str(p["document_id"]), p["start"]))[:limit]

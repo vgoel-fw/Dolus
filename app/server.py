@@ -3,6 +3,7 @@ import argparse
 import json
 import mimetypes
 import os
+import threading
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit, parse_qs, unquote
@@ -75,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
                 if p.get('use_llm'):
                     if not isinstance(p.get('text'),str) or not 0<len(p['text'])<=100000:raise ValueError('Invalid input text length.')
                     p['profile']=extract(p['text'],taxonomy)
-                return self.send_json(analyze(p,store.cases(),taxonomy))
+                return self.send_json(analyze(p,store.cases(),taxonomy,self.server.source_catalog))
             if path=='/api/matters':
                 if method=='GET':return self.send_json(store.matters())
                 if method=='POST':
@@ -99,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
             if method=='GET' and path=='/api/export':
                 id=parse_qs(parsed.query).get('matter_id',[''])[0]; m=store.matter(id)
                 if not m:raise KeyError('Matter not found.')
-                return self.send_json({'matter':m,'analysis':analyze(m,store.cases(),taxonomy),'taxonomy_version':taxonomy['version']})
+                return self.send_json({'matter':m,'analysis':analyze(m,store.cases(),taxonomy,self.server.source_catalog),'taxonomy_version':taxonomy['version']})
             if method=='GET' and not path.startswith('/api/'):
                 web=(ROOT/'web').resolve(); target=(web/('index.html' if path=='/' else path.lstrip('/'))).resolve()
                 if not target.is_relative_to(web) or not target.is_file():raise KeyError('File not found.')
@@ -114,6 +115,7 @@ def create_server(port=8765,db_path=None):
     state=ROOT/'var';state.mkdir(exist_ok=True)
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler);server.taxonomy=taxonomy;server.store=Store(db_path or state/'scienter.sqlite3',taxonomy,cases)
     server.source_catalog=SourceCatalog(ROOT/'data/flp_opinions.json',taxonomy,cache_dir=state)
+    threading.Thread(target=lambda:server.source_catalog.opinions,daemon=True).start()  # warm the index while the page loads
     return server
 
 def main():

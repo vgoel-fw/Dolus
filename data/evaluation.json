@@ -1,17 +1,11 @@
 {
   "cases": 6,
-  "tp": 8,
-  "fp": 1,
-  "fn": 5,
-  "precision": 0.889,
-  "recall": 0.615,
+  "tp": 9,
+  "fp": 3,
+  "fn": 4,
+  "precision": 0.75,
+  "recall": 0.692,
   "errors": [
-    {
-      "case": "zucco-2009",
-      "factor": "cw_reliability",
-      "expected": "present",
-      "draft": "unknown"
-    },
     {
       "case": "zucco-2009",
       "factor": "magnitude_duration",
@@ -37,10 +31,22 @@
       "draft": "unknown"
     },
     {
+      "case": "novak-2000",
+      "factor": "contemporaneous_knowledge",
+      "expected": "unknown",
+      "draft": "present"
+    },
+    {
       "case": "atsi-2007",
       "factor": "opposing_inferences",
       "expected": "present",
       "draft": "unknown"
+    },
+    {
+      "case": "dynex-2008",
+      "factor": "motive_opportunity",
+      "expected": "unknown",
+      "draft": "present"
     }
   ],
   "limits": [

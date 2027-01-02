@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-draft",
+  "version": "0.2.0-draft",
   "factors": [
     {
       "id": "insider_trading",
@@ -16,6 +16,12 @@
       "questions": [
         "Which defendant sold, when, and how much of available holdings?",
         "What was the prior trading baseline and any plan adoption or amendment date?"
+      ],
+      "patterns": [
+        "insider (?:sales?|selling|trad\\w+)",
+        "(?:sold|selling|sales? of|sell) (?:\\S+ ){0,7}(?:shares|stock|holdings)",
+        "10b5-1",
+        "exercised (?:\\S+ ){0,3}options"
       ]
     },
     {
@@ -35,6 +41,14 @@
         "Does tenure overlap the alleged events?",
         "Is knowledge firsthand or hearsay, and who is the underlying source?",
         "What dated facts and corroborating documents connect the account to a defendant?"
+      ],
+      "patterns": [
+        "confidential (?:witness(?:es)?|sources?|informants?)",
+        "CW-?\\s?\\d+",
+        "CWs?",
+        "former (?:\\S+ ){0,3}employees?",
+        "unnamed (?:sources?|employees?)",
+        "FE ?\\d+"
       ]
     },
     {
@@ -54,6 +68,15 @@
         "Which accounting treatment or GAAP rule was allegedly violated?",
         "What period and financial line items changed?",
         "Are the allegations about falsity distinguished from scienter?"
+      ],
+      "patterns": [
+        "GAAP|GAAS",
+        "restat\\w+",
+        "(?:recogni[sz]\\w+|overstat\\w+|inflat\\w+) (?:\\S+ ){0,4}(?:revenues?|earnings|income|profits?|inventory)",
+        "accounting",
+        "(?:revenue|inventory|reserves?|goodwill) (?:recognition|valuation|write-?(?:off|down)s?)",
+        "internal controls?",
+        "unaudited|audited"
       ]
     },
     {
@@ -71,6 +94,13 @@
       "questions": [
         "Who departed, when and for what stated reason?",
         "What sourced allegation links the departure to misconduct?"
+      ],
+      "patterns": [
+        "resign\\w*",
+        "stepped down",
+        "(?:was|were) (?:fired|ousted|terminated|replaced|removed)",
+        "(?:executive|officer|cfo|ceo)s? departures?",
+        "left the company"
       ]
     },
     {
@@ -88,6 +118,11 @@
       "questions": [
         "How central was the operation and how unusual was the event?",
         "What specifically connects senior management to the relevant information?"
+      ],
+      "patterns": [
+        "core (?:operations?|business|products?)",
+        "(?:flagship|principal|primary|main|most important) (?:products?|business|customers?)",
+        "(?:majority|substantial portion|\\d+ ?(?:%|percent)) of (?:\\S+ ){0,4}(?:revenues?|sales)"
       ]
     },
     {
@@ -107,6 +142,13 @@
         "Which agency, action and date?",
         "Was there an inquiry, charge, settlement without admission, or adjudicated finding?",
         "Does it concern the same conduct and individuals?"
+      ],
+      "patterns": [
+        "(?:sec|doj|fda|ftc|department of justice|securities and exchange commission|attorney general|regulators?)\\b(?:\\W+\\w+){0,8}\\W+(?:investigat\\w+|inquir\\w+|subpoenas?|enforcement|charg\\w+|warning letter|report\\w*)",
+        "(?:investigat\\w+|inquir\\w+|report(?:ed)?) (?:\\S+ ){0,10}(?:sec|doj|securities and exchange|department of justice)\\b",
+        "subpoena\\w*",
+        "wells notice",
+        "consent decree"
       ]
     },
     {
@@ -126,6 +168,15 @@
       "questions": [
         "What information contradicted which public statement?",
         "Who received it, on what date, and how is receipt supported?"
+      ],
+      "patterns": [
+        "(?:was|were|became|been) (?:\\S+ )?aware",
+        "(?:knew|known|knowing|knowledge)",
+        "access to (?:\\S+ ){0,5}(?:information|reports?|data|facts)",
+        "internal (?:\\S+ )?(?:reports?|documents?|memos?|data)",
+        "(?:warned|advised|informed|alerted|notified)",
+        "(?:weekly|monthly|daily) (?:reports?|meetings?|summar\\w+)",
+        "received (?:\\S+ ){0,5}(?:reports?|complaints|data|emails?)"
       ]
     },
     {
@@ -144,6 +195,15 @@
       "questions": [
         "What concrete personal benefit is alleged?",
         "Is the incentive particularized or generally shared by corporate officers?"
+      ],
+      "patterns": [
+        "motiv\\w+",
+        "opportunity",
+        "bonus(?:es)?",
+        "(?:executive |incentive )?compensation",
+        "(?:public|secondary|stock|debt|registered direct) offering",
+        "(?:benefit|profit)(?:ed|ted)? from",
+        "merger|acquisition|acquired"
       ]
     },
     {
@@ -161,6 +221,14 @@
       "questions": [
         "When were statement, warning, trade and correction made?",
         "Does the source support earlier knowledge rather than hindsight?"
+      ],
+      "patterns": [
+        "(?:days?|weeks?|months?|hours?) (?:later|earlier|before|after|prior)",
+        "(?:shortly|immediately|just|soon) (?:before|after|following|thereafter)",
+        "same day",
+        "on the eve of",
+        "within (?:\\w+ )?(?:days|weeks)",
+        "(?:before|after) (?:\\S+ ){0,6}(?:was|were) (?:disclosed|announced|revealed)"
       ]
     },
     {
@@ -180,13 +248,19 @@
       "questions": [
         "What amount and percentage of the relevant financial metric were affected?",
         "What are the statement and class periods, and how long did the conduct persist?"
+      ],
+      "patterns": [
+        "\\$ ?\\d[\\d.,]* ?(?:million|billion)",
+        "\\d[\\d.]* ?(?:%|percent)",
+        "class period",
+        "(?:\\w+|\\d+) (?:consecutive )?quarters"
       ]
     },
     {
       "id": "individual_attribution",
       "label": "Defendant attribution",
       "group": "Sources & knowledge",
-      "description": "Separate each individual\u2019s alleged state of mind from corporate attribution; corporate pleading can differ.",
+      "description": "Separate each individual’s alleged state of mind from corporate attribution; corporate pleading can differ.",
       "weight": 3,
       "keywords": [
         "CFO",
@@ -198,13 +272,19 @@
       "questions": [
         "Which statement and alleged knowledge belong to each defendant?",
         "Whose intent is alleged to be imputable to the corporation and why?"
+      ],
+      "patterns": [
+        "(?:chief (?:executive|financial|operating|accounting) officers?|CEO|CFO|COO|president|treasurer|comptroller|controller|chair(?:man|woman|person)?|vice presidents?|general counsel)s?",
+        "(?:individual|each) defendants?",
+        "on behalf of (?:\\S+ ){0,3}(?:defendants?|company|corporat\\w+)",
+        "(?-i:\\b[A-Z][a-z]+(?:-[A-Z]?[a-z]+)?) (?:knew|was aware|received|attended|signed|approved|directed|ordered|admitted|testified)"
       ]
     },
     {
       "id": "opposing_inferences",
       "label": "Opposing inferences",
       "group": "Holistic assessment",
-      "description": "Preserve supported nonculpable explanations and the court\u2019s collective evaluation; never total factors into a scienter verdict.",
+      "description": "Preserve supported nonculpable explanations and the court’s collective evaluation; never total factors into a scienter verdict.",
       "weight": 2,
       "keywords": [
         "innocent explanation",
@@ -216,16 +296,25 @@
       "questions": [
         "What plausible competing explanations does the opinion identify?",
         "How does the court assess all allegations together?"
+      ],
+      "patterns": [
+        "innocent",
+        "non-?(?:culpable|fraudulent)",
+        "(?:opposing|competing|plausible) (?:\\S+ )?inferences?",
+        "business judgment",
+        "good[- ]faith",
+        "negligen\\w+",
+        "mistake|error"
       ]
     }
   ],
   "doctrine": {
     "2": {
-      "title": "Second Circuit \u00b7 PSLRA strong inference",
+      "title": "Second Circuit · PSLRA strong inference",
       "summary": "Tellabs requires a holistic comparison against plausible nonculpable inferences. Second Circuit decisions describe motive and opportunity or strong circumstantial evidence of conscious misbehavior or recklessness; generalized corporate motives are insufficient. Corporate attribution is distinct from naming an individual defendant. Research orientation only: this draft is not an exhaustive current-law treatment or citator check.",
       "citations": [
         {
-          "label": "Tellabs, 551 U.S. 308, 323\u201326 (2007)",
+          "label": "Tellabs, 551 U.S. 308, 323–26 (2007)",
           "url": "https://www.govinfo.gov/app/details/USREPORTS-551/USREPORTS-551-308"
         },
         {
@@ -233,29 +322,29 @@
           "url": "https://openjurist.org/493/f3d/87"
         },
         {
-          "label": "Novak, 216 F.3d 300, 311\u201314 (2000; pre-Tellabs)",
+          "label": "Novak, 216 F.3d 300, 311–14 (2000; pre-Tellabs)",
           "url": "https://caselaw.findlaw.com/court/us-2nd-circuit/1436176.html"
         },
         {
-          "label": "Dynex, 531 F.3d 190, 195\u201397 (2008)",
+          "label": "Dynex, 531 F.3d 190, 195–97 (2008)",
           "url": "https://law.justia.com/cases/federal/appellate-courts/ca2/06-2902/06-2902-cv_opn-2011-03-27.html"
         }
       ]
     },
     "9": {
-      "title": "Ninth Circuit \u00b7 intentional conduct or deliberate recklessness",
-      "summary": "Apply Tellabs holistically alongside the Ninth Circuit\u2019s particularity requirements for intentional conduct or deliberate recklessness. Zucco distinguishes CW reliability and personal knowledge from whether the statements indicate scienter. Core-operations allegations require context. Research orientation only: this draft is not an exhaustive current-law treatment or citator check.",
+      "title": "Ninth Circuit · intentional conduct or deliberate recklessness",
+      "summary": "Apply Tellabs holistically alongside the Ninth Circuit’s particularity requirements for intentional conduct or deliberate recklessness. Zucco distinguishes CW reliability and personal knowledge from whether the statements indicate scienter. Core-operations allegations require context. Research orientation only: this draft is not an exhaustive current-law treatment or citator check.",
       "citations": [
         {
-          "label": "Tellabs, 551 U.S. 308, 323\u201326 (2007)",
+          "label": "Tellabs, 551 U.S. 308, 323–26 (2007)",
           "url": "https://www.govinfo.gov/app/details/USREPORTS-551/USREPORTS-551-308"
         },
         {
-          "label": "Zucco, 552 F.3d 981, 991\u201395 (2009)",
+          "label": "Zucco, 552 F.3d 981, 991–95 (2009)",
           "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/06-35758/0635758-2011-02-25.html"
         },
         {
-          "label": "Daou, 411 F.3d 1006, 1022\u201323 (2005; pre-Tellabs)",
+          "label": "Daou, 411 F.3d 1006, 1022–23 (2005; pre-Tellabs)",
           "url": "https://law.justia.com/cases/federal/appellate-courts/F3/411/1006/497079/"
         },
         {

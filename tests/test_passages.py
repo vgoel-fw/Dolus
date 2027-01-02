@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from app.passages import build_passages, search_passages
+from app.passages import build_passages, search_passages, tag
 from app.source_catalog import SourceCatalog
 from app.engine import analyze
 
@@ -73,7 +73,7 @@ class PassageTests(unittest.TestCase):
     def test_negation_and_pdf_wrap_are_visible_without_rewriting_quote(self):
         text='The confidential witness had no personal knowl-\nedge and relied on hearsay about the chief financial officer and company reports.'
         docs=[{'id':'x','name':'Test source','circuit':'9','source_url':'https://www.courtlistener.com/opinion/1/test/','text':text}]
-        p=build_passages(docs,TAX)[0]
+        p=tag(build_passages(docs,TAX)[0])
         self.assertEqual(p['text'],text)
         self.assertEqual(p['structure']['polarity'],'negation_present')
         self.assertIn('firsthand',p['structure']['evidence_bases']) # Mention only, not an affirmative legal finding.

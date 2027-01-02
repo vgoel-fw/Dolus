@@ -42,12 +42,13 @@ def validate_profile(profile, text, taxonomy):
     return {**profile, 'factors':result}
 
 def draft(text, taxonomy):
-    sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+|\n+', text) if s.strip()]
+    from .signals import sentences as split_sentences
+    sentences = [s['text'] for s in split_sentences(text)]
     factors = {}
     for f in taxonomy['factors']:
         hits = []; positive = []; negative = []
         for sentence in sentences:
-            matches = [m for key in f.get('keywords', []) for m in re.finditer(r'\b'+re.escape(key)+r'\b',sentence,re.I)]
+            matches = [m for key in f.get('keywords', []) for m in re.finditer(r'\b'+re.escape(key)+r'\b',sentence,re.I)] + [m for p in f.get('patterns', []) for m in re.finditer(r'(?<![\w-])(?:'+p+r')(?!\w)',re.sub(r'\s',' ',sentence),re.I)]
             if not matches: continue
             hits.append(sentence)
             # A negation affects its nearby mention, not an unrelated later clause.
@@ -97,7 +98,7 @@ def calibrate(cases, present, mode):
         'unit':'distinct case_id','mode':mode,'binary_n':binary,'cohort_factors':sorted(present),
         'selection_note':'All eligible cases matching every present factor, exact circuit, posture and defendant scope; independent of retrieval rank. Unknown factors are unconstrained.'}
 
-def analyze(payload, cases, taxonomy):
+def analyze(payload, cases, taxonomy, catalog=None):
     if not isinstance(payload,dict):raise ValueError('Analysis payload must be an object.')
     for field in ['cross_circuit','use_llm']:
         if field in payload and type(payload[field]) is not bool:raise ValueError(field+' must be a boolean.')
@@ -124,4 +125,5 @@ def analyze(payload, cases, taxonomy):
     if not isinstance(statute,str):raise ValueError('statute must be text.')
     from .fusion import analyze_intent
     intent=analyze_intent(text,statute,circuit)
-    return {'profile':profile,'intent':intent,'results':results[:12],'stats':calibrate(cohort,present,mode),'doctrine':taxonomy.get('doctrine',{}).get(circuit,{}),'warnings':(['Preview: real opinion annotations await review and are excluded from statistics.'] if mode=='preview' else []) + ['Similarity scores measure profile overlap and narrative similarity, not likelihood of scienter.']}
+    on_point=catalog.on_point(text,circuit,intent['signals']) if catalog else None
+    return {'profile':profile,'intent':intent,'on_point':on_point,'results':results[:12],'stats':calibrate(cohort,present,mode),'doctrine':taxonomy.get('doctrine',{}).get(circuit,{}),'warnings':(['Preview: real opinion annotations await review and are excluded from statistics.'] if mode=='preview' else []) + ['Similarity scores measure profile overlap and narrative similarity, not likelihood of scienter.']}

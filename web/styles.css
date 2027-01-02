@@ -404,3 +404,9 @@ dialog[open]{animation:drawer .18s ease-out}
 @media (max-width:720px){.sample-list{grid-template-columns:1fr}}
 .home-grid .card:last-child .data-table{display:block;max-height:420px;overflow:auto}
 .home-grid .card:last-child .data-table tbody{display:table;width:100%}
+
+.authority-name{font-size:15px;font-weight:600;margin:4px 0 2px}
+.authority-name a{text-decoration:none}.authority-name a:hover{text-decoration:underline}
+.cited-for{font-size:13px;color:var(--text-2);margin:8px 0 0}
+.muted{color:var(--text-3)}
+.signal-cases{margin-top:10px;font-size:13px}.signal-cases ul{margin:4px 0 0;padding-left:18px}
