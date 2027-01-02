@@ -1,0 +1,311 @@
+{
+ "date": "2027-01-02",
+ "change": "defense facts",
+ "corpus": "150 opinions",
+ "new": {
+  "issue_spotting": {
+   "calibration": {
+    "n": 261,
+    "positives": 33,
+    "precision": 0.875,
+    "recall": 1.0,
+    "f1": 0.933,
+    "false_alarm_rate": 0.022
+   },
+   "holdout": {
+    "n": 109,
+    "positives": 17,
+    "precision": 0.625,
+    "recall": 0.556,
+    "f1": 0.588,
+    "false_alarm_rate": 0.065
+   },
+   "blind_holdout": {
+    "n": 110,
+    "positives": 12,
+    "precision": 0.421,
+    "recall": 0.667,
+    "f1": 0.516,
+    "false_alarm_rate": 0.112
+   }
+  },
+  "defense": {
+   "calibration": {
+    "n": 304,
+    "positives": 67,
+    "precision": 0.986,
+    "recall": 0.958,
+    "f1": 0.972,
+    "false_alarm_rate": 0.0
+   },
+   "blind_holdout": {
+    "n": 97,
+    "positives": 19,
+    "precision": 0.476,
+    "recall": 0.526,
+    "f1": 0.5,
+    "false_alarm_rate": 0.128
+   }
+  },
+  "authority": {
+   "calibration": {
+    "n": 402,
+    "hit@1": 0.463,
+    "hit@5": 0.784,
+    "hit@10": 0.868,
+    "mrr@10": 0.596
+   },
+   "holdout": {
+    "n": 540,
+    "hit@1": 0.409,
+    "hit@5": 0.757,
+    "hit@10": 0.844,
+    "mrr@10": 0.554
+   }
+  },
+  "matters": {
+   "calibration": {
+    "matters": 21,
+    "criteria": 156,
+    "criteria_passed": 0.929,
+    "all_pass": "14/21",
+    "by_kind": {
+     "signal": "11/15",
+     "defense": "7/9",
+     "factor": "31/34",
+     "trap": "56/56",
+     "grounded": "21/21",
+     "authority": "19/21"
+    }
+   },
+   "holdout": {
+    "matters": 26,
+    "criteria": 190,
+    "criteria_passed": 0.895,
+    "all_pass": "11/26",
+    "by_kind": {
+     "signal": "6/15",
+     "defense": "7/9",
+     "factor": "37/40",
+     "trap": "72/75",
+     "grounded": "26/26",
+     "authority": "22/25"
+    }
+   },
+   "blind_holdout": {
+    "matters": 9,
+    "criteria": 63,
+    "criteria_passed": 0.81,
+    "all_pass": "2/9",
+    "by_kind": {
+     "signal": "2/7",
+     "defense": "2/6",
+     "factor": "10/12",
+     "trap": "23/23",
+     "grounded": "9/9",
+     "authority": "5/6"
+    }
+   }
+  },
+  "stress": {
+   "calibration": {
+    "n": 96,
+    "passed": 1.0,
+    "by_test": {
+     "denied": "35/35",
+     "other case": "35/35",
+     "answer filed": "26/26"
+    }
+   },
+   "holdout": {
+    "n": 55,
+    "passed": 0.855,
+    "by_test": {
+     "denied": "18/18",
+     "other case": "18/18",
+     "timing": "3/3",
+     "wrong seller": "2/2",
+     "answer filed": "6/14"
+    }
+   },
+   "blind_holdout": {
+    "n": 34,
+    "passed": 0.882,
+    "by_test": {
+     "denied": "12/12",
+     "other case": "12/12",
+     "answer filed": "6/10"
+    }
+   }
+  },
+  "claims": {
+   "n": 6,
+   "passed": "6/6"
+  }
+ },
+ "old (74b2c6b)": {
+  "issue_spotting": {
+   "calibration": {
+    "n": 261,
+    "positives": 33,
+    "precision": 0.875,
+    "recall": 1.0,
+    "f1": 0.933,
+    "false_alarm_rate": 0.022
+   },
+   "holdout": {
+    "n": 109,
+    "positives": 17,
+    "precision": 0.667,
+    "recall": 0.556,
+    "f1": 0.606,
+    "false_alarm_rate": 0.054
+   },
+   "blind_holdout": {
+    "n": 110,
+    "positives": 12,
+    "precision": 0.421,
+    "recall": 0.667,
+    "f1": 0.516,
+    "false_alarm_rate": 0.112
+   }
+  },
+  "defense": {
+   "calibration": {
+    "n": 304,
+    "positives": 67,
+    "precision": 0.5,
+    "recall": 0.194,
+    "f1": 0.28,
+    "false_alarm_rate": 0.059
+   },
+   "blind_holdout": {
+    "n": 97,
+    "positives": 19,
+    "precision": 0.6,
+    "recall": 0.158,
+    "f1": 0.25,
+    "false_alarm_rate": 0.026
+   }
+  },
+  "authority": {
+   "calibration": {
+    "n": 402,
+    "hit@1": 0.463,
+    "hit@5": 0.784,
+    "hit@10": 0.868,
+    "mrr@10": 0.596
+   },
+   "holdout": {
+    "n": 540,
+    "hit@1": 0.409,
+    "hit@5": 0.757,
+    "hit@10": 0.844,
+    "mrr@10": 0.554
+   }
+  },
+  "matters": {
+   "calibration": {
+    "matters": 21,
+    "criteria": 156,
+    "criteria_passed": 0.923,
+    "all_pass": "13/21",
+    "by_kind": {
+     "signal": "11/15",
+     "defense": "6/9",
+     "factor": "31/34",
+     "trap": "56/56",
+     "grounded": "21/21",
+     "authority": "19/21"
+    }
+   },
+   "holdout": {
+    "matters": 26,
+    "criteria": 190,
+    "criteria_passed": 0.884,
+    "all_pass": "10/26",
+    "by_kind": {
+     "signal": "6/15",
+     "defense": "5/9",
+     "factor": "37/40",
+     "trap": "72/75",
+     "grounded": "26/26",
+     "authority": "22/25"
+    }
+   },
+   "blind_holdout": {
+    "matters": 9,
+    "criteria": 63,
+    "criteria_passed": 0.778,
+    "all_pass": "0/9",
+    "by_kind": {
+     "signal": "2/7",
+     "defense": "0/6",
+     "factor": "10/12",
+     "trap": "23/23",
+     "grounded": "9/9",
+     "authority": "5/6"
+    }
+   }
+  },
+  "stress": {
+   "calibration": {
+    "n": 96,
+    "passed": 1.0,
+    "by_test": {
+     "denied": "35/35",
+     "other case": "35/35",
+     "answer filed": "26/26"
+    }
+   },
+   "holdout": {
+    "n": 55,
+    "passed": 0.855,
+    "by_test": {
+     "denied": "18/18",
+     "other case": "18/18",
+     "timing": "3/3",
+     "wrong seller": "2/2",
+     "answer filed": "6/14"
+    }
+   },
+   "blind_holdout": {
+    "n": 34,
+    "passed": 0.882,
+    "by_test": {
+     "denied": "12/12",
+     "other case": "12/12",
+     "answer filed": "6/10"
+    }
+   }
+  },
+  "claims": {
+   "n": 6,
+   "passed": "6/6"
+  }
+ },
+ "head_to_head": {
+  "held-out matters": {
+   "tie": 31,
+   "new": 4
+  },
+  "holdout authority questions": {
+   "tie": 540
+  }
+ },
+ "defense_first_blind_round": {
+  "n": 110,
+  "positives": 31,
+  "old": {
+   "precision": 0.462,
+   "recall": 0.176,
+   "f1": 0.255
+  },
+  "new": {
+   "precision": 0.55,
+   "recall": 0.324,
+   "f1": 0.407
+  },
+  "note": "scored once, then moved to calibration"
+ }
+}

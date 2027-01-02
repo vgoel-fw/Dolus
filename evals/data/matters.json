@@ -375,7 +375,8 @@
      "id": "departure_timing"
     }
    ],
-   "court_view": "no particularized facts of early knowledge"
+   "court_view": "no particularized facts of early knowledge",
+   "contains_calibration_sentence": true
   },
   {
    "id": "matter:cl-1253901:29480:30804",
@@ -888,7 +889,7 @@
    "start": 74000,
    "end": 75373,
    "text": ". For example, during a conference call with analysts on January 20, 1998, Parker stated that the company expected that the maintenance expenses for the upcoming year would be about the same.\n\n. The District Court found Plaintiffs failed to sufficiently allege that America West's financial statements were false or misleading. The District Court focused on Plaintiffs\u2019 allegations that America West violated generally accepted accounting principles (\"GAAP\u201d) and Securities and Exchange Commission (\u201cSEC\u201d) rules. It found that the alleged accounting errors did not support Plaintiffs\u2019 claims because America West had disclosed its accounting practices to investors and because the statements were certified by a \"reputable\u201d accounting.\n\nIn doing so, the District Court incorrectly focused solely on one portion of Plaintiffs\u2019 allegations. Plaintiffs not only asserted that America West failed to report present maintenance expenses, they also asserted that certain expenses were never incurred because maintenance itself was deferred. By allegedly deferring the maintenance work until after the class period, America West boosted its profits during the class period. Thus, America West's financial statements were allegedly misleading because the company was aware of significant future costs caused by deferring maintenance work, but failed to disclose them to the public.",
-   "split": "blind_holdout",
+   "split": "calibration",
    "criteria": [
     {
      "kind": "defense",
@@ -928,7 +929,7 @@
    "start": 3205,
    "end": 4729,
    "text": "The plaintiffs\u2019 specific allegations focus on AnnTaylor\u2019s so-called \u201cBox and Hold\u201d practice, whereby a substantial and growing quantity of out-of-date inventory was stored in several warehouses during the Class Period without being marked down. Internal Company documents (\u201cWeekly Reports\u201d)' \u2014 distributed at regular Monday morning merchandise meetings in which the AnnTaylor defendants participated\u2014 distinguished between regular inventory and \u201cBox and Hold\u201d inventory. According to the complaint, these reports demonstrated that: (1) much of the \u201cBox and Hold\u201d inventory was several years old and thus unlikely to be sold at full price, if at all; and (2) the levels of such inventory grew significantly during the Class Period, from about 10% to about 34% of total inventory. However, AnnTaylor\u2019s public financial statements did not distinguish between types of inventory, nor did Ann-Taylor write off any of the \u201cBox and Hold\u201d inventory during the Class Period, allegedly in violation of Generally Accepted Accounting Principles (\u201cGAAP\u201d) that required markdowns under these circumstances. Instead, the defendants made or caused to be made a series of positive statements to the public about the status of AnnTaylor\u2019s inventories, describing them at various points during the Class Period as \u201cunder control,\u201d \u201cin good shape,\u201d and at \u201creasonable\u201d or \u201cexpected\u201d levels; stating that \u201cno major or unusual markdowns were anticipated\u201d; and attributing rising levels of inventory to growth, expansion, and planned future sales.",
-   "split": "blind_holdout",
+   "split": "calibration",
    "criteria": [
     {
      "kind": "signal",
@@ -955,8 +956,7 @@
      "id": "departure_timing"
     }
    ],
-   "court_view": "scienter adequately pleaded",
-   "contains_calibration_sentence": true
+   "court_view": "scienter adequately pleaded"
   },
   {
    "id": "matter:cl-8442294:28286:29556",
@@ -969,7 +969,7 @@
    "start": 28286,
    "end": 29556,
    "text": "As pleaded, Defendants\u2019 efforts to conceal inventory from auditors demonstrate their intent to deceive or defraud. The Complaint alleges that inventory was \u201cstuffed to the rafters\u201d and workers were discarding \u201cpallet after pallet after pallet.\u201d App. at 33. CW2 and CW4 reported that shortly before audits, Defendants made phantom shipments to hide excess inventory, loading trucks with brewers and bags of coffee that either left the facility temporarily or just sat in the dock loaded with product. Defendants would also hide overstocked inventory behind black plastic, and employees escorting auditors through the facility did not permit auditors beyond the areas blocked by these barriers.\n\nThe Complaint also details CWs\u2019 observations that high level managers discouraged questions about unorthodox inventory practices. CW4 was told that Green Mountain did not want employees keeping track of the amount of discarded product and reported that a senior vice president told the crew to just \u201cfollow the lead with your supervisors\u201d when calculating inventory. Id. at 54. Mid-level managers CW8 and CW9 expressed concern to senior managers about improper inventory practices that were \u201cunheard of in the food industry,\u201d but their complaints fell on deaf ears. Id. at 83.",
-   "split": "blind_holdout",
+   "split": "calibration",
    "criteria": [
     {
      "kind": "signal",
@@ -1009,7 +1009,7 @@
    "start": 10736,
    "end": 12066,
    "text": "On December 12, 1997, BancAmerica Robertson Stephens issued a report in which, according to the Complaint, it \u201cdowngraded GT because of, inter alia, possible accounting improprieties and the possible need to write off most, if not all, of the $87.5 million in royalty advances.\u201d The BancAmerica report explained that as GT shifted \u201cits business model from externally to internally developed products,\u201d GT might \u201cchange its accounting policy and write off some portion of the $87.5 million of prepaid royalties now on the balance sheet.\u201d The report noted that the \u201cconfusion regarding this issue may put pressure on the stock until a decision is made and higher EPS are reported in 2H:98.\u201d The report added, however, \u201cWe believe most of these advances will be recouped. The prepaid royalties on the balance sheet are net of the reserves GTIS takes against products that are never completed or delivered.\u201d\n\nAccording to the Complaint, as a result of the foregoing reports, the investing public learned that GT\u2019s reported earnings were likely to have been artificially and materially inflated due to the Defendants\u2019 failure to account properly for, i.e., to expense, tens of millions of dollars of prepaid royalties. In response to the foregoing events, at .the close of the Class Periods, GT\u2019s stock price fell more than 17 percent.",
-   "split": "blind_holdout",
+   "split": "calibration",
    "criteria": [
     {
      "kind": "factor",
@@ -1045,7 +1045,7 @@
    "start": 5311,
    "end": 7073,
    "text": "whereas Hewlett Packard Enterprise retained the Hewlett-\nPackard Company\u2019s corporate-facing technology\ninfrastructure and services business. The heart of the newly-\nformed HP\u2014and the source of most of its profits\u2014is its\nprinting supplies business. Generally, HP sells its printers at\na loss, which it recovers over time through sale of printing\nsupplies like toner and ink cartridges.\nDuring the period relevant to this case, HP sold its\nsupplies through a \u201cpush model.\u201d Under this model, HP\noffered incentives to \u201cTier 1\u201d distributors to purchase\nprinting supplies. Those Tier 1 distributors, in turn, sold to\n\u201cTier 2\u201d distributors who sold HP products to other resellers\nor to end users.\nTo measure its channel inventory\u2014the total inventory\nthat HP and its distributors had in stock\u2014HP created a\nmetric called Weeks of Supply (\u201cWOS\u201d). WOS measured\nhow many weeks HP could supply its products if sales\ncontinued at the same pace as that of prior weeks. HP\ncalculated WOS by dividing its Tier 1 inventory by the\naverage number of units sold in previous weeks. Tier 2\ninventory was excluded from HP\u2019s WOS calculations.\nHP set target ranges for WOS and pressed regional\nmanagers to stay below the upper end of those ranges.\nBecause WOS excluded Tier 2 inventory, sales managers\ncould reduce their WOS number by facilitating the sale of\ninventory from Tier 1 distributors to Tier 2 distributors. By\ndoing so, managers could boast a WOS below the target\nceiling even if channel inventory as a whole was increasing.\nTo shift more inventory from Tier 1 to Tier 2, sales\nmanagers engaged in two practices: gray marketing and\npull-ins. Gray marketing involved selling supplies to a\ndistributor who would then sell those supplies outside of its\n\f6 YORK COUNTY V. HP, INC.",
-   "split": "blind_holdout",
+   "split": "calibration",
    "criteria": [
     {
      "kind": "signal",
@@ -1081,7 +1081,7 @@
    "start": 14276,
    "end": 15589,
    "text": "Around April 2018, Google\u2019s legal and policy staff\nprepared a memo detailing the Three-Year Bug and the\nadditional vulnerabilities (referred to in the complaint as the\n\u201cPrivacy Bug Memo\u201d). According to the complaint, the\nPrivacy Bug Memo warned that the disclosure of these\nsecurity issues \u201cwould likely trigger \u2018immediate regulatory\ninterest\u2019 and result in defendants \u2018coming into the spotlight\nalongside or even instead of Facebook despite having stayed\nunder the radar throughout the Cambridge Analytica\nscandal.\u2019\u201d The memo warned that \u201cdisclosure \u2018almost\nguarantees Sundar [Pichai] will testify before Congress.\u2019\u201d\n\nAccording to the complaint, Pichai and other senior\nGoogle executives received and read the memo in early April\n2018. The complaint alleges that key officers and directors,\nincluding Page and Pichai, chose a strategy of nondisclosure.\nPichai approved a plan to conceal the existence of the Three-\nYear Bug and other security vulnerabilities described in the\nPrivacy Bug Memo \u201cto avoid any additional regulatory\nscrutiny, including having to testify before Congress.\u201d\nFurther, despite Google+ having 395 million monthly active\nusers, more than either Twitter or Snapchat, Pichai and Page\napproved a plan to shut down the Google+ consumer\nplatform.\n\f IN RE ALPHABET, INC. SECURITIES LITIGATION 11",
-   "split": "blind_holdout",
+   "split": "calibration",
    "criteria": [
     {
      "kind": "signal",
@@ -1108,8 +1108,7 @@
      "id": "departure_timing"
     }
    ],
-   "court_view": "strong inference for the company",
-   "contains_calibration_sentence": true
+   "court_view": "strong inference for the company"
   },
   {
    "id": "matter:cl-8484859:5021:6381",
@@ -1122,7 +1121,7 @@
    "start": 5021,
    "end": 6381,
    "text": "The qualitative factors argued by Plaintiffs do not change this conclusion. First, Plaintiffs argue that the percentage of revenue should be analyzed in relation to the \u201cAmerica\u201d region. Yet, the \u201cAmerica\u201d region accounted for only a small portion (5.9% during FY 2009) of CSI\u2019s overall revenue, and Plaintiffs have failed to plead any reason why a reasonable investor would consider revenue from this one region standing alone material when making an investment decision. Second, Plaintiffs\u2019 implication that the misrepresentation enabled CSI to hide a downward trend is factually incorrect. CSI reported a downward trend in its revenue of 15.57% between 3Q2008 and 3Q2009. Accordingly, if the Sun Valley transaction was improperly recorded in CSI\u2019s 3Q2009 revenue, its inclusion did not mask a downward trend in CSI\u2019s revenue but merely diminished the downward trend by a marginal amount. Third, the fact that the alleged misrepresentation occurred weeks before CSI\u2019s stock offering is not relevant. The timing of the stock offering does not change the fact that the Sun Valley sale represented only a small fraction of CSI\u2019s quarterly and yearly revenue. Plaintiffs have not pled any facts to show that an investor purchasing stock from the follow-on stock offering as compared to the open market would find the revenue from this small sale to be material.2",
-   "split": "blind_holdout",
+   "split": "calibration",
    "criteria": [
     {
      "kind": "factor",
@@ -1158,7 +1157,7 @@
    "start": 7105,
    "end": 8424,
    "text": "On May 23 and 24, 2007, WPP purchased 383,111 additional shares of common stock from Spot Runner at $4.66 per share, for a total new investment of $1,785,297; WPP also executed a waiver form declining to sell its own shares as part of the secondary offering. While WPP was purchasing shares and unbeknownst to WPP, Founders Grouf and Waxman, as well as Battery and Index, sold shares to the institutional investor in the secondary offering. WPP alleges that as part of the secondary offering, Grouf sold 529,939 shares for $2,450,007 and Waxman sold 123,392 shares for $575,007.\n\nIn addition to the spring 2007 sales, WPP alleges that in January 2008, Founders Grouf and Waxman, as well as Battery, Index, and outside director Robert Pittman, again sold a large number of Spot Runner shares without providing proper notification under the ROFR/Co-Sale Agreement. WPP also alleges that in March 2008, the Founders, Index, Battery, and Pittman again sold additional shares as part of a secondary offering. WPP acknowledges that Spot Runner gave it proper notice of this sale, but Spot Runner limited the number of shares WPP could sell, whereas some Defendants sold many more shares. In total, as part of this May 2008 transaction, WPP sold 152,273 shares of Spot Runner at $6 per share, for approximately $900,000 total.",
-   "split": "blind_holdout",
+   "split": "calibration",
    "criteria": [
     {
      "kind": "signal",
@@ -1190,7 +1189,7 @@
    "start": 21234,
    "end": 23063,
    "text": "The District Court took issue with two aspects of this allegation. First, the District Court believed that Plaintiffs had not pled sufficient basis for their belief that the money was in fact recognized as revenue. Second, the District Court believed that there was no strong inference that the defendants in this case knew of any alleged accounting improprieties. The facts pleaded are otherwise.\n\n37\n\nThe Complaint alleges that one of Plaintiffs' expert witnesses, a former financial analyst for a recovery, audit, and cost-containment firm who had reviewed the billing and payment histories of some of Oracle's customers and spoken with Oracle employees regarding customer overpayments, asserted that the \"financial impact\" of the debit memos \"was the same as the creation of an actual invoice for a real product sale.\" For example, one debit memo was for the amount of $15,582.55; the expert told Plaintiffs that the Oracle records reveal that the pharmaceutical company Eli Lilly had overpaid $15,582.55 to Oracle in 1997 and that Oracle had never refunded the money. When the expert asked an Oracle Credit Analyst about the debit memo, the Credit Analyst told her that it was not an invoice for a real sale, that no money was due from Lilly, and that the debit memo had been cleared or satisfied by $15,582.55 that had been \"on reserve.\" In other words, Oracle \"booked the $15,582.55 as revenue.\" Plaintiffs offer as corroboration a report from a former Oracle senior manager who was in charge of all customer collections activity in the Americas. He told Plaintiffs that the creation of the debit memos \"resulted in $230 million being improperly recognized as revenue\"; the witness \"further disclosed that ... he voiced his concerns to his superiors... about recognizing revenue on the basis of customers' unapplied cash.\"",
-   "split": "blind_holdout",
+   "split": "calibration",
    "criteria": [
     {
      "kind": "signal",
@@ -1213,8 +1212,7 @@
      "id": "departure_timing"
     }
    ],
-   "court_view": "reversed, strong inference",
-   "contains_calibration_sentence": true
+   "court_view": "reversed, strong inference"
   },
   {
    "id": "matter:cl-10171818:38078:39302",
@@ -1227,7 +1225,7 @@
    "start": 38078,
    "end": 39302,
    "text": "contract revenue reported in its historical consolidated financial statements\n\nmisled investors to conclude that the company was aware of some historical\n\nevidence in support of recognizing the revenue on a non-straight-line basis,\n\nwhen in (alleged) fact it was not. In other words, AmTrust is plausibly alleged to\n\nhave \u201csa[id] one thing and [held] back another.\u201d Omnicare, 575 U.S. at 192.\n\nWe therefore conclude that AmTrust\u2019s financial statements relating to the\n\nwarranty contract revenue reported in its historical consolidated financial\n\nstatements were actionable statements of opinion under Section 11, and we\n\n28\n\fvacate the District Court\u2019s dismissal of the Appellants\u2019 Section 11 claims against\n\nthe AmTrust Defendants and the Director Defendants arising from those\n\nstatements.\n\nB. The Discretionary Bonuses\n\nWe turn next to AmTrust\u2019s practice of expensing certain discretionary\n\nemployee bonuses in the year the bonuses were paid rather than the year the\n\nbonuses were earned.\n\nAccording to the Complaint, in its restatement AmTrust \u201cadmitted that the\n\nfinancial statements it issued to investors during the relevant period were\n\npresented in violation of GAAP by failing to timely accrue compensation related",
-   "split": "blind_holdout",
+   "split": "calibration",
    "criteria": [
     {
      "kind": "factor",
@@ -1263,7 +1261,7 @@
    "start": 1231,
    "end": 2442,
    "text": "First, the material misrepresentations the Plaintiffs alleged in Counts I, III, and IV of the Amended Complaint are not objectively false misstatements, but are examples of lawful \u201cbusiness puffing.\u201d Even if the Plaintiffs adequately alleged a misstatement or omission, they did not adequately plead scienter or loss causation, both of which are independent bases on which to affirm the district court\u2019s decision.\n\nSecond, Count II contains largely con- , elusory allegations that Apollo improperly recorded student revenue. The Plaintiffs do not show how Apollo\u2019s accounting numbers were incorrect or misstated. Apollo also disclosed to its investors information concerning the collection of revenue and tuition, which negates the Plaintiffs\u2019 misstatement and omission theory.\n\nThird, the Plaintiffs\u2019 allegations that the Defendants are guilty of insider trading fail to state a claim because the alleged non-public information to which the Defendants had access is the same information at issue in Counts I, II, III, and IV of the Amended Complaint.\n\nFourth, the Plaintiffs cannot establish control person liability because their control person claim relies on the faulty allegations made in the other counts.",
-   "split": "blind_holdout",
+   "split": "calibration",
    "criteria": [
     {
      "kind": "defense",
@@ -1303,7 +1301,7 @@
    "start": 866,
    "end": 2270,
    "text": "PCI arrange a private placement of $25 million worth of its stock. For this purpose, Schroders created a Confidential Offering Memorandum (\u201cthe Memorandum\u201d), which outlined PCI\u2019s operations, business plan, and financial position. After the distribution of the Memorandum to potential investors, Livid alleges that UAE Investments, Ltd. (\u201cUAE\u201d), a Gibralter-based company, agreed to purchase over 98% of the offering. The individual Defendants, who were directors and/or officers of Schroders, agreed to purchase the remaining stock. Livid alleges that there was never a contractual document requiring UAE to pay more than $2 million of the $25 million purchase price.\n\nIn September 1999, PCI asked Schro-ders for additional copies of the Memorandum in order to solicit additional investors. Livid alleges that before providing PCI with these extra copies, Defendant Van der Vord, the managing director at Schro-ders in charge of the offering, and his team amended the Memorandum by attaching the following notice:\n\nThis Memorandum was written in January 1999 and represents the original Offering Memorandum distributed to potential investors in the Company\u2019s $25 million private equity fund raising. Subsequent to the writing and distribution of this document the Company may have undergone various changes including but not limited to management changes, ownership changes and business strategy changes.",
-   "split": "blind_holdout",
+   "split": "calibration",
    "criteria": [
     {
      "kind": "defense",
@@ -1327,7 +1325,786 @@
     }
    ],
    "court_view": "background"
+  },
+  {
+   "id": "matter:cl-776957:13304:14939",
+   "document_id": "cl-776957",
+   "case": "In Re the Vantive Corporation Securities Litigation. Glenn R. Fischer Brian Fischer Joshua Rizack, on Behalf of Themselves and All Others Similarly Situated v. The Vantive Corporation John R. Luongo John M. Jack Kathleen A. Murphy Christopher W. Lochhead Roger J. Sippl David J. Jodoin Michael J. Loo",
+   "circuit": "9",
+   "date": "2002-03-15",
+   "source_url": "https://www.courtlistener.com/opinion/776957/in-re-the-vantive-corporation-securities-litigation-glenn-r-fischer-brian/",
+   "source_sha256": "48e133c516e1ea8435ffb415bcbca43d5595519d8788cd7f8552aa4d31ac66ec",
+   "start": 13304,
+   "end": 14939,
+   "text": "These allegations are insufficient in light of our decision in Silicon Graphics, 183 F.3d at 985. There, we rejected a plaintiff's attempt to establish that defendant insiders had knowledge of alleged production and sales problems through general allegations that the defendants had received internal reports, including daily reports, monthly financial reports, \"Stop Ship\" reports, and \"Flash Reports.\" Id. at 984 & n. 14, 985, 988. We stated that, if a plaintiff is to rely on the existence of reports as a means of establishing knowledge, she must \"include adequate corroborating details,\" such as the \"sources of her information with respect to the reports, how she learned of the reports, who drafted them, ... which officers received them,\" and \"an adequate description of their contents.\" Id. at 985. The reason for requiring such detail was that \"every sophisticated corporation uses some kind of internal reporting system reflecting earlier forecasts,\" and that allowing a plaintiff \"to go forward with a case based on general allegations of `negative internal reports' would expose all those companies to securities litigation whenever their stock prices dropped.\" Id. at 988.\n\n17\n\nAs in Silicon Graphics, the plaintiffs here have failed to include corroborating details of the internal reports. Indeed, the plaintiffs have failed to cite to any specific report, to mention any dates or contents of reports, or to allege their sources of information about any reports. The allegations are similarly deficient, for the same reasons, with respect to the defendants' attendance at meetings and their \"hands-on\" managerial style.",
+   "split": "holdout",
+   "criteria": [
+    {
+     "kind": "defense",
+     "id": "weak_source"
+    },
+    {
+     "kind": "factor",
+     "id": "contemporaneous_knowledge"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "concealment"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "conscious_avoidance"
+    }
+   ],
+   "court_view": "report allegations too generic"
+  },
+  {
+   "id": "matter:cl-814260:4181:5443",
+   "document_id": "cl-814260",
+   "case": "National Elevator Industry Pension Fund v. VeriFone Holdings, Inc.",
+   "circuit": "9",
+   "date": "2012-12-21",
+   "source_url": "https://www.courtlistener.com/opinion/814260/national-elevator-industry-pension-fund-v-verifone-holdings-inc/",
+   "source_sha256": "611798d64a18e450d7674001f02182393490ff967ebdd2be0a95c2415f54d97d",
+   "start": 4181,
+   "end": 5443,
+   "text": "In each quarter, VeriFone\u2019s initial internal financial reports (known as \u201cflash\u201d reports) painted a different, accurate picture, in which VeriFone\u2019s gross margins were well short of its projections. National Elevator alleges that Bergeron and Zwaren-stein characterized these results as an \u201cunmitigated disaster\u201d and directed company management to \u201cfigure ... it out\u201d and \u201cfix the problem.\u201d The \u201cfixes\u201d focused on accounting decisions, not operations. Zwar-enstein and Bergeron gave VeriFone\u2019s supply chain controller, Paul Periolat, analyses of the shortfalls and suggested accounting adjustments, but their figures apparently had no basis other than Veri-Fone\u2019s desire to meet market expectations. Nonetheless, Periolat made the adjustments, enabling VeriFone to report results in line with its projections.\n\nNational Elevator alleges that these \u201cmanipulations were deliberate and pervasive and done for the specific purpose of meeting public guidance\u201d and were made possible by VeriFone\u2019s lack of appropriate internal controls. In March 2007, Veri-Fone auditors Ernst & Young (\u201cE & Y\u201d) raised concerns about inventory controls, requesting that VeriFone add \u201cfurther measures\u201d to address inaccuracies in inventory counts and other deficiencies. VeriFone told E",
+   "split": "holdout",
+   "criteria": [
+    {
+     "kind": "signal",
+     "id": "contrary_internal_information"
+    },
+    {
+     "kind": "signal",
+     "id": "quarter_end_manipulation"
+    },
+    {
+     "kind": "factor",
+     "id": "accounting"
+    },
+    {
+     "kind": "factor",
+     "id": "individual_attribution"
+    },
+    {
+     "kind": "factor",
+     "id": "contemporaneous_knowledge"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    }
+   ],
+   "court_view": "reversed, strong inference"
+  },
+  {
+   "id": "matter:cl-3064395:22807:24689",
+   "document_id": "cl-3064395",
+   "case": "Zucco Partners, LLC v. Digimarc Corp.",
+   "circuit": "9",
+   "date": "2009-02-10",
+   "source_url": "https://www.courtlistener.com/opinion/3064395/zucco-partners-llc-v-digimarc-corp/",
+   "source_sha256": "80564e4011340e05a83717a82e21ef48caff26a9533b6b3667279c6c5863f998",
+   "start": 22807,
+   "end": 24689,
+   "text": "According to Confidential Witness # 2 (\u201cCW2\u201d), in early\n2003 Digimarc (and CFO Ranjit in particular) \u201celiminated\ninternal control processes intended to prevent the improper\ncapitalization of payroll expenses.\u201d CW2 states that in early\n2003, he was personally instructed by Val Ford, who reported\nto Ranjit, to \u201creprogram the time and expense software to\neliminate the required supervisor or manager approval of\ntime\u201d and to give administrative assistants in the finance\ndepartment authority to enter time for software engineers.\nMoreover, CW2 reports that Confidential Witness # 1\n(\u201cCW1\u201d) sent an email to Ranjit about the changes to the\ntime-reporting software, and received in return an email say-\ning \u201cthat it was what Ranjit wanted and that he expected CW1\nto take care of it.\u201d Confidential Witness # 4 (\u201cCW4\u201d), who\nworked at the company earlier, recalls that this accounting\nbehavior was typical\u2014specifically, that \u201cdecisions about what\nto capitalize were made either by highly-placed finance\nemployees, or made by corporate-level employees at Digi-\nmarc and Digimarc ID Systems.\u201d\n\f1484          ZUCCO PARTNERS v. DIGIMARC CORP.\n   Confidential Witness # 3 (\u201cCW3\u201d) indicates that Jennifer\nWalden, a Digimarc financial analyst, told him/her that Indra\nPaul, the President of Digimarc\u2019s ID Systems business unit,\ninstructed employees \u201cto assign more payroll time to projects\nthat were at a point where the payroll costs could be capital-\nized, even if the employee\u2019s time was not spent working on\nthe projects that were appropriate for capitalization.\u201d Addi-\ntionally, CW3 states that several unnamed project managers\ntold him/her that they were upset that their time was being\nassigned improperly, and that this was occurring \u201cmerely so\nthat this time could be capitalized and not recognized as\nexpenses, thereby improperly and falsely boosting the Com-\npany\u2019s reported income.\u201d",
+   "split": "holdout",
+   "criteria": [
+    {
+     "kind": "defense",
+     "id": "weak_source"
+    },
+    {
+     "kind": "factor",
+     "id": "cw_reliability"
+    },
+    {
+     "kind": "factor",
+     "id": "accounting"
+    },
+    {
+     "kind": "factor",
+     "id": "individual_attribution"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    }
+   ],
+   "court_view": "witness accounts insufficient"
+  },
+  {
+   "id": "matter:cl-8982148:1912:3500",
+   "document_id": "cl-8982148",
+   "case": "Cosmas v. Hassett",
+   "circuit": "2",
+   "date": "1989-09-12",
+   "source_url": "https://www.courtlistener.com/opinion/8982148/cosmas-v-hassett/",
+   "source_sha256": "0389ba693624e45d0f50be92fcf1a8604d31fd02ed1ca3579a39befb5ef97593",
+   "start": 1912,
+   "end": 3500,
+   "text": "In Inflight\u2019s 10K form for the fiscal year which ended June 30, 1985 (\u201c1985 10K\u201d), which Inflight filed with the Securities and Exchange Commission on or about October 1, 1985, (11 16), Inflight stated that the revenue increase at Inflight from fiscal 1984 to fiscal 1985 was \u201cprimarily the contribution of increased sales in the institutional market,\u201d (\u00b6 17). The 1985 10K reported that as of September 1, 1985, purchase orders for the future delivery of institutional projection equipment had an estimated value of $6 million and that this backlog of orders was expected to generate at least $5 million in revenue in the 1986 fiscal year. (11 20).\n\nOn or about August 26, 1985, an article appeared in Forbes magazine which reported on an interview with one of the defendants, Lawrence R. Miles, who was then the chief executive officer of Inflight. The article stated that \u201c[sjales to the People\u2019s Republic of China ... are also an important new source of revenue\u201d for Inflight. (\u00b6 18). According to the amended complaint, Inflight had approached Forbes to write the article, and provided Forbes with the information which the article contained. (1135).\n\nInflight\u2019s 1985 Annual Report to Shareholders (\u201c1985 Annual Report\u201d), which was issued on or after October 15, 1985, asserted that \u201cthe profitability from Inflight's revenues continues to improve as revenues from institutional sales increase.\u201d (1121). Defendant Miles signed the 1985 Annual Report and the 1985 10K, and, according to the amended complaint, the other defendants read these documents before they were issued. (\u00b6 36).",
+   "split": "holdout",
+   "criteria": [
+    {
+     "kind": "factor",
+     "id": "individual_attribution"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "concealment"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "conscious_avoidance"
+    }
+   ],
+   "court_view": "background, scienter later found sufficient"
+  },
+  {
+   "id": "matter:cl-678564:47378:48728",
+   "document_id": "cl-678564",
+   "case": "In Re Worlds Of Wonder Securities Litigation",
+   "circuit": "9",
+   "date": "1994-09-15",
+   "source_url": "https://www.courtlistener.com/opinion/678564/in-re-worlds-of-wonder-securities-litigation/",
+   "source_sha256": "93933d57ec1b97d37de0182d2ad994a7255e8cb154a1e17211c8c806c7ba1add",
+   "start": 47378,
+   "end": 48728,
+   "text": "Under the correct inquiry, summary judgment was clearly inappropriate in this case. As Deloitte acknowledges, \"the decline in the value of WOW's investment securities ... corresponded precisely to a series of fiscal 1988 public disclosures.\" The plaintiffs introduced expert testimony that those disclosures directly related to the transactions for which Deloitte allegedly made erroneous accounting determinations, and that, as a result, Deloitte's alleged errors \"touched upon\" the reasons for the decline in the value of WOW's debentures. Several examples are illustrative:\n\n*\n\nThe plaintiffs allege that Deloitte improperly recognized revenue on 1987 \"sales\" for which WOW offered price protection. WOW's subsequently announced losses for the second quarter of fiscal 1988 included a $13.2 million reserve for price protection in connection with the 1987 transactions. Following disclosure of those losses, the market price of the debentures declined.* The plaintiffs allege that Deloitte improperly recognized revenue on the 1987 \"K-Mart Transaction,\" in which WOW offered the retailer extended payment terms, stock balancing, and guaranteed sales. When WOW subsequently announced losses for the second quarter of fiscal 1988, including a $9.9 million charge for K-Mart's cancellation of the \"sales,\" the market price of the debentures declined.",
+   "split": "holdout",
+   "criteria": [
+    {
+     "kind": "signal",
+     "id": "quarter_end_manipulation"
+    },
+    {
+     "kind": "factor",
+     "id": "accounting"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "concealment"
+    }
+   ],
+   "court_view": "auditor loss causation, summary judgment reversed"
+  },
+  {
+   "id": "matter:cl-10661590:42921:44178",
+   "document_id": "cl-10661590",
+   "case": "City of Hialeah Employees' Retirement System v. Peloton Interactive, Inc.",
+   "circuit": "2",
+   "date": "2025-08-27",
+   "source_url": "https://www.courtlistener.com/opinion/10661590/city-of-hialeah-employees-retirement-system-v-peloton-interactive-inc/",
+   "source_sha256": "b79816d9d5967250b3209bca84ff46b6a68319f121d1e9b4fb7cfabe39b5e04d",
+   "start": 42921,
+   "end": 44178,
+   "text": "inventory in the abstract \u2013 it warned of the speci\ufb01c potential \ufb01nancial consequences\n\nof \u2018excess\u2019 inventory: write-downs, write-o\ufb00s, sale at discounted margins, and a\n\ndecrease in gross margins.\u201d (Br. for Appellees at 31) (emphasis added). And as\n\nPeloton points out, \u201cPlainti\ufb00s do not allege . . . that any of those consequences [the\n\n\u201cmight\u201d-or-\u201ccould\u201d-happen consequences] materialized during the Class Period.\u201d\n\nId. at 31-32.\n\nPlainti\ufb00s\u2019 only reply is that at the time of the risk warnings, Peloton already\n\nhad excess inventory levels that resulted in inventory payments and storage costs.\n\n5\n\f(Reply Br. at 17). Yet those are not the consequences of which Peloton\u2019s Form 10-Q\n\nand 10-K warned. Neither Plainti\ufb00s nor the majority respond to Peloton\u2019s\n\nlegitimate assertion that the SAC lacks particularized allegations about the write-\n\ndowns, write-o\ufb00s, sale at discounted prices, or a decrease in gross margins during\n\nthe class period.\n\nSecond, they point out that \u201cPeloton disclosed its precise inventory in dollar\n\namounts, as well as Peloton\u2019s precise \ufb01nancial condition. E.g., JA335 ($244.5\n\nmillion in net inventory in June 2020; $552.8 million in December 2020); JA517\n\n($614.2 million in net inventory in March 2021). Br. for Appellees at 32.",
+   "split": "holdout",
+   "criteria": [
+    {
+     "kind": "defense",
+     "id": "risk_was_disclosed"
+    },
+    {
+     "kind": "factor",
+     "id": "magnitude_duration"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "concealment"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    }
+   ],
+   "court_view": "dissent: the warned-of harms had not happened"
+  },
+  {
+   "id": "matter:cl-380500:4651:5865",
+   "document_id": "cl-380500",
+   "case": "Fed. Sec. L. Rep. P 97,588 Securities and Exchange Commission v. Stephen Murphy",
+   "circuit": "9",
+   "date": "1980-09-26",
+   "source_url": "https://www.courtlistener.com/opinion/380500/fed-sec-l-rep-p-97588-securities-and-exchange-commission-v-stephen/",
+   "source_sha256": "b7dfba4a35bc30a3fa6e3217d7e4db03d7986a21f55b1802834257abbbee45cc",
+   "start": 4651,
+   "end": 5865,
+   "text": "Offering memoranda represented that Intertie had \u201conly a limited history of operations\u201d and did not reveal that Intertie had sold cable systems to at least eight or nine partnerships by January, 1974, and at least twenty by August, 1974. The memoranda also projected that sale and lease-back arrangements would generate from six to ten percent cash flow, but they did not reveal that this flow depended upon Intertie\u2019s ability to generate new funds through marketing additional systems, since the early revenues were sometimes inadequate to meet costs.\n\n4\n\nOften, projections for subscriber revenue significantly exceeded the amounts that Intertie later took in from a system.\n\nThe memoranda also stated that brokerage commissions would not exceed 10 percent and that tax benefits would arise from the partnership. Intertie continued to make the latter representations even after the Internal Revenue Service in 1974 questioned certain deductions taken in connection with a 1972 partnership. In addition, the memoranda described a negotiation and management role for the general partners that many of them did not assume, since most were ISC employees with little or no knowledge of the operation of cable systems.",
+   "split": "holdout",
+   "criteria": [
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "conscious_avoidance"
+    },
+    {
+     "kind": "trap",
+     "id": "gatekeeper_exit"
+    }
+   ],
+   "court_view": "background on offering memoranda",
+   "contains_calibration_sentence": true
+  },
+  {
+   "id": "matter:cl-6450199:14548:15754",
+   "document_id": "cl-6450199",
+   "case": "Arkansas Public Employees Retirement System v. Bristol-Myers Squibb Co.",
+   "circuit": "2",
+   "date": "2022-03-11",
+   "source_url": "https://www.courtlistener.com/opinion/6450199/arkansas-public-employees-retirement-system-v-bristol-myers-squibb-co/",
+   "source_sha256": "2f547e3df82495cd31253d0ca5ec53a2d76df5a33d743e782f0b3be1815de370",
+   "start": 14548,
+   "end": 15754,
+   "text": "12\n\fC. The Allegations\n\nThe Complaint alleges that Bristol-Myers knew of an industry consensus\n\nthat \u201cstrong\u201d PD-L1 expression meant 50%, or could not mean 5%, and therefore\n\nmisrepresented that the Opdivo trial\u2019s parameters targeted patients \u201cstrongly\u201d\n\nexpressing PD-L1, and made material omissions by failing to provide the exact\n\nthreshold. Second, it is alleged that, in light of the choice to use a threshold of\n\n5%, it was false and misleading for the company to express confidence in the\n\nstudy, to describe the study as \u201cwell-designed,\u201d or otherwise to state that the\n\nstudy would allow Bristol-Myers to bring Opdivo to market quickly.\n\nIt is alleged that these misrepresentations and omissions were made with\n\nthe requisite scienter because (1) Bristol-Myers knew of the industry consensus\n\nregarding \u201cstrong\u201d PD-L1 expression and acted recklessly or intentionally in\n\ndisregarding it, given the likely impact of PD-L1 expression on the success of the\n\ntrial and the importance of the trial to Bristol-Myers; (2) after announcement of\n\nthe failure, Bristol-Myers implicitly conceded that the study was not designed to\n\nlook at patients strongly expressing PD-L1; (3) Bristol-Myers defined 5% as a",
+   "split": "holdout",
+   "criteria": [
+    {
+     "kind": "factor",
+     "id": "contemporaneous_knowledge"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "concealment"
+    }
+   ],
+   "court_view": "no strong inference"
+  },
+  {
+   "id": "matter:cl-392661:6276:7532",
+   "document_id": "cl-392661",
+   "case": "Fed. Sec. L. Rep. P 98,005 State Teachers Retirement Board v. Fluor Corporation and Manufacturers Hanover Trust Company, Defendants",
+   "circuit": "2",
+   "date": "1981-06-22",
+   "source_url": "https://www.courtlistener.com/opinion/392661/fed-sec-l-rep-p-98005-state-teachers-retirement-board-v-fluor/",
+   "source_sha256": "39f755259ab48b7bd2061163b74234ca05c3eaf63561db1ca99e1699cc41fe30",
+   "start": 6276,
+   "end": 7532,
+   "text": "2\n\nThis stock activity caused Jonathan Veniar, a market analyst at the New York Stock Exchange, to call Richard Humbert at Fluor\u2019s legal department. Humbert told Veniar that he was uncertain of the reason for the increased volume, but he did indicate three possible explanations: (1) Fluor had been advised that an unknown group was interested in purchasing one million shares of the company\u2019s common stock; (2) Fluor had been awarded the as yet unannounced SASOL II contract, and (3) there were potential new jobs for Fluor in Iran and Saudi Arabia. Veniar told Humbert that the Exchange might exercise its prerogative to halt trading pending the announcement of the SA-SOL II contract. Humbert agreed that a suspension might be beneficial.\n\nOn March 7, the Stock Exchange halted trading on the stock pending an announcement to be made the following Monday, March 10. At 9:00 a. m. (EST) on March 10, Fluor issued a press release announcing the signing of the SASOL II contract. At 11:16 a. m. (EST) trading in Fluor stock was resumed.\n\nBetween March 3 and March 6, State Teachers, one of the largest public pension funds in the United States with assets of over $3 billion, sold 288,257 shares of Fluor stock held in its portfolio for about $6.4 billion.",
+   "split": "holdout",
+   "criteria": [
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "concealment"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    }
+   ],
+   "court_view": "background, plaintiff is the seller",
+   "contains_calibration_sentence": true
+  },
+  {
+   "id": "matter:cl-10784227:7722:9519",
+   "document_id": "cl-10784227",
+   "case": "Construction Laborers Pension Trust of Greater St. Louis v. Funko Inc",
+   "circuit": "9",
+   "date": "2026-02-04",
+   "source_url": "https://www.courtlistener.com/opinion/10784227/construction-laborers-pension-trust-of-greater-st-louis-v-funko-inc/",
+   "source_sha256": "554d1e922115f32bff3e71ae382e6bab2059e9cfbe390dfa0273f84bbdc91f38",
+   "start": 7722,
+   "end": 9519,
+   "text": "featuring that IP, even if it has a surplus of that product in its\nwarehouses.\nA key feature of Funko\u2019s business model is its ability to\nride the ever-changing wave of pop culture trends. Funko\nstrikes while the iron is hot, boasting the ability to go from\ndesign to shelf in 110 to 200 days. IP holders give Funko\ninsight into movie release schedules, so products with new\nIP are on the shelf by opening day. But given the fickle\nnature of pop culture, after an IP falls out of favor (or fails\nto gain traction in the first place), Funko products may wind\nup as \u201cdead inventory\u201d\u2014unsellable figurines that take up\nFunko\u2019s limited warehouse space.\nStoring dead inventory also costs money, so Funko\u2019s\nbusiness model requires careful market forecasting and\ninventory management. Failing to do the forecasting and\nmanagement adequately can cause significant problems. In\none 2019 incident, Funko accumulated 10 to 12 million units\nof dead inventory. The dead inventory clogged a warehouse,\nwhich resulted in hundreds of shipping containers with new\nproduct sitting in the parking lot, the lease of a new\nwarehouse, and an eventual write-down of $16.8 million to\ndispose of the dead inventory. Funko\u2019s share price fell 40%\nin a single day when news of the write-down broke.\nGiven the importance to its business of effectively\nmanaging inventory, Funko\u2019s leadership discussed\ninventory needs and availability at monthly Sales Operations\nmeetings. CEO Perlmutter and CFO Jung attended these\nmeetings, as did members of the Sales and Operations\nPlanning group (who reported to CFO Jung), the Sales team\n(which CEO Perlmutter was involved with), and the\nFulfillment Operations group (led by Chief Operating\nOfficer Joe Sansone (\u201cCOO Sansone\u201d)). Funko tracked\n\f8 CONSTR. LABORERS PENSION TRUST V. FUNKO INC.",
+   "split": "holdout",
+   "criteria": [
+    {
+     "kind": "signal",
+     "id": "contrary_internal_information"
+    },
+    {
+     "kind": "factor",
+     "id": "core_operations"
+    },
+    {
+     "kind": "factor",
+     "id": "contemporaneous_knowledge"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "concealment"
+    }
+   ],
+   "court_view": "background, scienter later found sufficient in part"
+  },
+  {
+   "id": "matter:cl-9384692:65570:67463",
+   "document_id": "cl-9384692",
+   "case": "Glazer Capital Management, L.p v. Forescout Technologies, Inc.",
+   "circuit": "9",
+   "date": "2023-03-16",
+   "source_url": "https://www.courtlistener.com/opinion/9384692/glazer-capital-management-lp-v-forescout-technologies-inc/",
+   "source_sha256": "143874315361126ead15ba1b5d68226cc435e0e8e9d3c6ec1ae84c930ee4715e",
+   "start": 65570,
+   "end": 67463,
+   "text": "a Senior Administrative Assistant and Office Manager at\nForescout from November 2018 to March 2020, and joined\nthe company through its acquisition of SecurityMatters. As\nan administrator and office manager, it is likely that CW13\nregularly communicated with the employees who were\nthemselves subject to the pressure campaign. Defendants\nargue that CW13\u2019s statements are the equivalent of generally\nalleging that conditions in a company are \u201cknown\ninternally.\u201d We reject this argument. CW13 did not state that\nconditions were generally known or merely \u201cknown\ninternally\u201d at Forescout. Instead, CW13 identified a specific\ngroup of employees (sales employees at SecurityMatters)\nwho were subjected to the alleged pressure. CW13 also\nidentified a specific high-level employee (the head of\nSecurityMatters) who found the pressure campaign so\nburdensome that he left the company. These particularized\nfacts support the inference that Forescout executives exerted\npressure on SecurityMatters employees and in turn\ncorroborate Plaintiffs\u2019 allegations of a widespread pressure\ncampaign at Forescout.\nThe inference of scienter is bolstered by Plaintiffs\u2019\nallegations that DeCesare had access to information about\nthe sales pipeline and the status of deals through internal\nreports and Clari, a revenue platform used to track deals. As\nto the internal reports, Plaintiffs alleged: CW20 was a Senior\nDeal Desk Manager at Forescout. CW20 reported to Mick\nRoberts (Forescout\u2019s Director of the Global Deal Desk), who\nreported to Aaron Martin (Forescout\u2019s Senior Vice President\nof Revenue Operations), who reported to DeCesare. CW20\ngathered information from sales representatives and\nprepared updates using Smartsheet, a software program that\ngathers information from Salesforce data concerning the\nstatus of deals. These updates contained information\n\f42 GLAZER CAPITAL MGMT., L.P. V. FORESCOUT TECHS., INC.",
+   "split": "holdout",
+   "criteria": [
+    {
+     "kind": "signal",
+     "id": "contrary_internal_information"
+    },
+    {
+     "kind": "factor",
+     "id": "cw_reliability"
+    },
+    {
+     "kind": "factor",
+     "id": "contemporaneous_knowledge"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "concealment"
+    },
+    {
+     "kind": "trap",
+     "id": "conscious_avoidance"
+    }
+   ],
+   "court_view": "strong inference"
+  },
+  {
+   "id": "matter:cl-7104119:11779:13194",
+   "document_id": "cl-7104119",
+   "case": "Lipton v. Pathogenesis Corp.",
+   "circuit": "9",
+   "date": "2002-03-20",
+   "source_url": "https://www.courtlistener.com/opinion/7104119/lipton-v-pathogenesis-corp/",
+   "source_sha256": "daf2e03c498f4c33bbda233a5c842059ad65883f4d1e35543e4b79528c567191",
+   "start": 11779,
+   "end": 13194,
+   "text": "A. Internal Reports\n\nPlaintiffs allege that PathoGenesis knew that patient demand was flat because the company had access to (1) internal reports on sales data and (2) IMS patient demand data. According to plaintiffs, both types of data informed the defendants that 1Q99 sales would be lower than investors were led to believe.\n\nWe first address plaintiffs\u2019 allegation that PathoGenesis \u201ccould regularly track its sales data\u201d to show that the defendants knew or should have known that patient demand for TOBI was flat during the class *1036period. In Silicon Graphics, we explained that a \u201cproper complaint which purports to rely on the existence of internal reports would contain at least some specifics from those reports as well as such facts as may indicate their reliability.\u201d Id. at 985. Here, plaintiffs merely assert in concluso-ry terms that the defendants had access to internal data demonstrating a decline in sales of TOBI. Plaintiffs do not identify any internal reports of \u201csales data,\u201d much less plead, in any detail, the contents of any such report or the purported data. See id. at 985. Without this information, as was the case in Silicon Graphics, \u201cwe cannot ascertain whether there is any basis for the allegations that the officers had actual or constructive knowledge\u201d of flat patient demand \u201cthat would cause their optimistic representations to the contrary to be consciously misleading.\u201d Id.",
+   "split": "holdout",
+   "criteria": [
+    {
+     "kind": "defense",
+     "id": "weak_source"
+    },
+    {
+     "kind": "factor",
+     "id": "contemporaneous_knowledge"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "concealment"
+    }
+   ],
+   "court_view": "report allegations conclusory",
+   "contains_calibration_sentence": true
+  },
+  {
+   "id": "matter:cl-4756425:6763:7827",
+   "document_id": "cl-4756425",
+   "case": "Jackson v. Abernathy",
+   "circuit": "2",
+   "date": "2020-05-27",
+   "source_url": "https://www.courtlistener.com/opinion/4756425/jackson-v-abernathy/",
+   "source_sha256": "ec8ac9bcc6066bea911f32851be40f99fd068bbb18cd2d377880f99b8080884b",
+   "start": 6763,
+   "end": 7827,
+   "text": "which were \u201cpresented to senior management, including to Mr. Falk.\u201d J. App\u2019x\n\nat 145 (internal quotation marks omitted). Lastly, Keith Edgett, Kimberly-Clark\u2019s\n\nformer Global Director of Surgical and Infection Prevention, testified that \u201cFalk\n\nwas informed of [the MicroCool gown\u2019s] noncompliance issues.\u201d Id. (internal\n\nquotation marks and brackets omitted). The jury in the California Action found,\n\nlikely based in part on this testimony, that the companies had intentionally misled\n\nconsumers about the gown\u2019s protective qualities, in violation of California\u2019s\n\n6\n\fconsumer protection laws.\n\nIn moving to set aside the judgment, Jackson argued that both the\n\nemployees\u2019 testimony and the jury verdict tended to support a strong inference of\n\nscienter against each of the Individual Defendants. The district court disagreed\n\nand denied Jackson\u2019s motion as futile. It reasoned that the new allegations\n\nrequired the court to speculate about what precisely Falk was told and whether\n\nthose warnings were sufficiently obvious as to render Falk\u2019s inaction reckless.",
+   "split": "blind_holdout",
+   "criteria": [
+    {
+     "kind": "signal",
+     "id": "contrary_internal_information"
+    },
+    {
+     "kind": "defense",
+     "id": "no_link_to_defendant"
+    },
+    {
+     "kind": "factor",
+     "id": "contemporaneous_knowledge"
+    },
+    {
+     "kind": "factor",
+     "id": "individual_attribution"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "concealment"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    }
+   ],
+   "court_view": "futile: what the ceo was told is speculation"
+  },
+  {
+   "id": "matter:cl-591453:16302:17946",
+   "document_id": "cl-591453",
+   "case": "David Hanon v. Dataproducts Corporation Jack C. Davis",
+   "circuit": "9",
+   "date": "1992-09-28",
+   "source_url": "https://www.courtlistener.com/opinion/591453/david-hanon-v-dataproducts-corporation-jack-c-davis/",
+   "source_sha256": "7c406a5b9bfe529819e28c0b7bfd0ab17ce2c8034b61f5e8ff1ddb995f0823d6",
+   "start": 16302,
+   "end": 17946,
+   "text": "Hanon contends Dataproducts decided to discontinue the SI 480 and ATB printers in March 1989, but that it misled the market by failing to disclose this fact until September 1989, six months later. In support of this argument, Hanon points to four pieces of evidence: (1) a note written by Davis, dated March 8, 1989, stating, \u201c[kjill some loss leader products SI 480, ATB,\u201d (2) a memorandum written by Robert Doretti, senior vice president of sales and marketing, dated March 3, 1989, discussing lowering the price of the SI 480 in order to drive down its inventory; (3) a note from Davis to Kilcullen, dated March 3, 1989, concerning the SI 480: \u201cwhat we need is a complete \u2018end of life\u2019 program,\u201d; and (4) testimony by Moore, Dataproducts\u2019 strategic and investment advisor, that it was known within Dataproducts as of March 1989 \u201cthat the Si 480 would be discontinued at some point.\u201d\n\nNo reasonable jury could conclude from this evidence that Dataproducts knew in March 1989, with sufficient certainty, when it was going to discontinue the SI 480 and ATB product lines. Davis\u2019s March 8 note was contained in a document identified as a preliminary list of ideas to be considered at a planning meeting the following day. In a March 10, 1989 memo recording final decisions made at the March 9 meeting, no mention was made of plans to discontinue either the SI 480 or the ATB. This memo is consistent with Davis\u2019s sworn testimony that the company did not decide to discontinue the SI 480 or ATB in March 1989, which is uncontroverted. The most Ha-non\u2019s evidence shows is that Dataproducts knew in March 1989 that \u201cthe SI 480 would be discontinued",
+   "split": "blind_holdout",
+   "criteria": [
+    {
+     "kind": "signal",
+     "id": "contrary_internal_information"
+    },
+    {
+     "kind": "defense",
+     "id": "no_link_to_defendant"
+    },
+    {
+     "kind": "factor",
+     "id": "contemporaneous_knowledge"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    }
+   ],
+   "court_view": "no jury could find the decision had been made"
+  },
+  {
+   "id": "matter:cl-2686383:3805:5005",
+   "document_id": "cl-2686383",
+   "case": "Dalton Petrie v. Electronic Game Card, Inc.",
+   "circuit": "9",
+   "date": "2014-07-30",
+   "source_url": "https://www.courtlistener.com/opinion/2686383/dalton-petrie-v-electronic-game-card-inc/",
+   "source_sha256": "dad3e49de68294e6ddf5956302a93458b2dace25c5badcf805e43f597c51766b",
+   "start": 3805,
+   "end": 5005,
+   "text": "In February 2010, the Company announced that its auditor, Mendoza Berger\n\n&\n\nCompany (Auditor), had withdrawn its audit opinions of the Company\u2019s financial statements for fiscal years 2006 to 2008 after becoming \u201caware of irregularities in the audit confirmation of a bank account represented ... as having been held by [the Subsidiary].\u201d In May 2010, the Company publicly announced that these financial statements should no longer be relied upon because of \u201csignificant concerns as to\n\n*963\n\nthe[ir] integrity.\u201d The Company\u2019s announcement revealed that it was \u201cconcerned that reported revenue may be materially overstated and that the reported carrying value of its assets and investments in third-party companies may not be fairly stated.\u201d Investors alleged that the withdrawal of the Company\u2019s financial statements and related information in its annual reports filed with the SEC demonstrated that these statements were false when made. They also alleged that the \u201chighly adverse fact\u201d that the Company could lose ownership of the Subsidiary was hidden from them, \u201crendering [its] statements about its ownership of [the Subsidiary], its assets and revenue stream, materially false and misleading.\u201d",
+   "split": "blind_holdout",
+   "criteria": [
+    {
+     "kind": "signal",
+     "id": "gatekeeper_exit"
+    },
+    {
+     "kind": "factor",
+     "id": "accounting"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "conscious_avoidance"
+    }
+   ],
+   "court_view": "background, no scienter for the directors"
+  },
+  {
+   "id": "matter:cl-8472291:1639:3053",
+   "document_id": "cl-8472291",
+   "case": "Eminence Capital, LLC v. Aspeon, Inc.",
+   "circuit": "9",
+   "date": "2006-02-23",
+   "source_url": "https://www.courtlistener.com/opinion/8472291/eminence-capital-llc-v-aspeon-inc/",
+   "source_sha256": "d2ad74304cca5660a75e9131ad85ab73339920c8f2874047c8a0dd6be8f4df4a",
+   "start": 1639,
+   "end": 3053,
+   "text": "The complaint alleges that Aspeon\u2019s reports and accompanying press releases for the periods ending September 30, 1999, December 31, 1999 and March 31, 2000 contained materially false and misleading information that caused its shares to trade at an artificially inflated rate during the class period. The district court dismissed the complaint on the grounds that it failed to allege facts giving rise to a strong inference that defendants acted with deliberate or conscious recklessness. On appeal, Eminence Capital argues that a number of allegations in the complaint are sufficient to raise such an inference.\n\nThe allegations in the complaint relating to audit obstruction are not sufficiently particularized to raise a strong inference of scienter. The complaint alleges that Aspeon supplied \u201cincomplete or inaccurate\u201d information in response to requests from the auditors and that, according to one auditor, Aspeon\u2019s chief executive officer threw up \u201cobstacles\u201d to the audit. The complaint does not detail the way in which the information was inaccurate or what the alleged obstacles were. Further, general allegations of motive, such as that Aspeon undertook this obstruction in order to facilitate its manipulation of financial data, without specific corroborating facts are insufficient to raise a strong inference of conscious or deliberately reckless conduct. See In re Silicon Graphics, 183 F.3d at 979.",
+   "split": "blind_holdout",
+   "criteria": [
+    {
+     "kind": "defense",
+     "id": "weak_source"
+    },
+    {
+     "kind": "factor",
+     "id": "motive_opportunity"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "conscious_avoidance"
+    }
+   ],
+   "court_view": "audit obstruction not particularized"
+  },
+  {
+   "id": "matter:cl-484643:6832:7938",
+   "document_id": "cl-484643",
+   "case": "Daniel J. Devaney, as Trustee Under Chapter 11 of the Bankruptcy Code for Cb & R (Holdings) Ltd. v. A.P. Chester",
+   "circuit": "2",
+   "date": "1987-03-09",
+   "source_url": "https://www.courtlistener.com/opinion/484643/daniel-j-devaney-as-trustee-under-chapter-11-of-the-bankruptcy-code-for/",
+   "source_sha256": "efa4df982937f0dd8e6e523e6fc3c46f4072316f769efba5674dcdfb688a22ba",
+   "start": 6832,
+   "end": 7938,
+   "text": "Appellants\u2019 complaint contains nothing more than the sort of conclusory allegations of knowledge which were found to be insufficient in\n\nConnecticut National Bank, id.\n\nAfter stating that Salomon Brothers was retained by AMI to assist in the sale of the company, and that Salomon distributed to CB & R a prospectus on AMI which contained allegedly false and misleading information, the complaint simply alleges that Salomon Brothers knew that AMI management did not subscribe to the optimistic outlook reflected in the prospectus. The complaint does not allege any facts to suggest who at Salomon Brothers possessed such knowledge, when and how they obtained the knowledge, or even why anyone at Salomon Brothers should have known that the views expressed in the prospectus did not represent the true beliefs of AMI management.\n\nThus, the district court was correct in finding that \u201c[t]he conclusory statements that Salomon knew that AMI did not sub\n\n*569\n\nscribe to the beliefs reported in the Confidential Memorandum do not allow for any inference, let alone a strong one, regarding Salomon\u2019s knowledge.\u201d",
+   "split": "blind_holdout",
+   "criteria": [
+    {
+     "kind": "defense",
+     "id": "no_link_to_defendant"
+    },
+    {
+     "kind": "factor",
+     "id": "contemporaneous_knowledge"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "concealment"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    }
+   ],
+   "court_view": "conclusory"
+  },
+  {
+   "id": "matter:cl-403705:12148:13408",
+   "document_id": "cl-403705",
+   "case": "Fed. Sec. L. Rep. P 98,722 Securities and Exchange Commission v. The Seaboard Corporation, Etc., Admiralty Fund and Admiralty Fund Growth Series Litigation Trust, Cross-Claimant/appellant v. Hugh Johnson & Company, Inc., Hugh Johnson, Norman Michael Keiser, and Ernst& Ernst, Cross-Defendants/appellees",
+   "circuit": "9",
+   "date": "1982-05-24",
+   "source_url": "https://www.courtlistener.com/opinion/403705/fed-sec-l-rep-p-98722-securities-and-exchange-commission-v-the/",
+   "source_sha256": "ae074748a1fb5290ecdb765d16ba850566ac48c724b600af93a3ae0163895c94",
+   "start": 12148,
+   "end": 13408,
+   "text": "That created the impression that DMS suffered no material changes in its financial condition before the effective date of the prospectus. Sales revenues, reported in the prospectus as $420,210 for June 1 through October 31, 1970, dropped to only $5,000 for the last two months.\n\n31\n\nThis could be partially explained by the fact that most of DMS revenues for the period reflected in the financial statements had come from a single project, which by October 31 was 99% completed. Further, the selection of the cutoff date concealed a rate of loss during the last two months of the year that was three times greater than that reported for the financial statements' accounting period.\n\n32\n\nThe prospectus also failed to report that as of November 1970 DMS was in financial trouble and looking to the offering to delay inevitable bankruptcy.\n\n33\n\nThe loss figure in the prospectus was misleading because the \"unrecovered promotional and development costs\" of $301,504 were reported as an asset rather than as a cost. The production figure overstated production as being five modules per day when in reality DMS was producing less than one per day. And sales revenues were reported at $100,000 more than those reported later for the period ending December 31, 1970.",
+   "split": "blind_holdout",
+   "criteria": [
+    {
+     "kind": "defense",
+     "id": "innocent_explanation"
+    },
+    {
+     "kind": "factor",
+     "id": "accounting"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "conscious_avoidance"
+    }
+   ],
+   "court_view": "prospectus misleading"
+  },
+  {
+   "id": "matter:cl-4237321:22612:23932",
+   "document_id": "cl-4237321",
+   "case": "Esg Capital Partners v. Venable LLP",
+   "circuit": "9",
+   "date": "2016-07-11",
+   "source_url": "https://www.courtlistener.com/opinion/4237321/esg-capital-partners-v-venable-llp/",
+   "source_sha256": "8ac919ac93106622906e56d6efd16e326a68774713d2afd670766dc010334e0d",
+   "start": 22612,
+   "end": 23932,
+   "text": "ESG Capital sufficiently pled facts supporting a strong inference that attorney Meyer knew that Stratos was using the alias \u201cDennis\u201d and that ESG Capital believed it was communicating with \u201cDennis,\u201d not Stratos. Attorney Meyer emailed Stratos at Stratos\u2019s wpacquisitions@gmail. com email address. ESG Capital emailed \u201cDennis\u201d at this same email address. Attorney Meyer was copied on emails from ESG Capital to \u201cDennis\u201d at that email address.\n\nESG Capital also provided facts sufficient to support the inference that attorney Meyer knew Stratos\u2019s identity and scheme. Between February and November 2011, attorney Meyer and Stratos had more than 100 phone conversations and 25 in-person meetings. ESG Capital pled that attorney Meyer held an all-day conference with Stratos after ESG Capital wired its $2.8 million deposit. Attorney Meyer then consistently authorized payments from Stratos\u2019s client trust account between April 20, 2011, through July 2011. Venable LLP opened bank accounts for Stratos, since he was \u201cblack listed\u201d and unable to open bank accounts in his own name. Venable LLP also performed thousands of dollars\u2019 worth of nonlegal services for Stratos, such as buying office supplies and car insurance. Certainly, ESG Capital has pled facts sufficient to show a cogent and compelling inference of scienter.",
+   "split": "blind_holdout",
+   "criteria": [
+    {
+     "kind": "signal",
+     "id": "concealment"
+    },
+    {
+     "kind": "factor",
+     "id": "contemporaneous_knowledge"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    }
+   ],
+   "court_view": "strong inference"
+  },
+  {
+   "id": "matter:cl-7031898:17360:18800",
+   "document_id": "cl-7031898",
+   "case": "Dannenberg v. PaineWebber Inc.",
+   "circuit": "9",
+   "date": "1994-10-19",
+   "source_url": "https://www.courtlistener.com/opinion/7031898/dannenberg-v-painewebber-inc/",
+   "source_sha256": "11043ac3178345e1f79039f609ce86a909c77c2a26eb2ab9981090c6c5158110",
+   "start": 17360,
+   "end": 18800,
+   "text": "As the first \u201cred flag,\u201d the plaintiffs point to Toolworks\u2019 \u201cbackdated\u201d contract with Hyosung, a Korean manufacturer. During the fourth quarter of fiscal 1990, Toolworks recognized $1.7 million in revenue *624from an OEM contract with Hyosung. In due diligence, the Underwriters discovered a memorandum from Hyosung to Toolworks stating that Hyosung had \u201cbackdated\u201d the agreement to permit Toolworks to recognize revenue in fiscal 1990. [ER 283:11]. The plaintiffs claim that, after discovering this memorandum, the Underwriters could no longer rely on Deloitte because the accountants had approved revenue recognition for the transaction.\n\nIf the Underwriters had done nothing more, the plaintiffs\u2019 contention might be correct. The plaintiffs, however, ignore the significant steps taken by the Underwriters after discovery of the Hyosung memorandum to ensure the accuracy of Deloitte\u2019s revenue recognition. The Underwriters first confronted Deloitte, which explained that it was proper for Toolworks to book revenue in fiscal 1990 because the company had contracted with Hyosung in March, even though the firms did not document the agreement until April. [ER 283:12-13]. The Underwriters then insisted that Deloitte reconfirm, in writing, the Hyosung agreement and Tool-works\u2019 other OEM contracts. [ER 283:12-13]. Finally, the Underwriters contacted other accounting firms to verify Deloitte\u2019s OEM revenue accounting methods. [ER 278:13].",
+   "split": "blind_holdout",
+   "criteria": [
+    {
+     "kind": "signal",
+     "id": "concealment"
+    },
+    {
+     "kind": "defense",
+     "id": "good_faith_response"
+    },
+    {
+     "kind": "factor",
+     "id": "accounting"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    }
+   ],
+   "court_view": "underwriters took reasonable steps"
+  },
+  {
+   "id": "matter:cl-10691344:51429:52429",
+   "document_id": "cl-10691344",
+   "case": "Sherman v. Abengoa, S.A.",
+   "circuit": "2",
+   "date": "2025-10-06",
+   "source_url": "https://www.courtlistener.com/opinion/10691344/sherman-v-abengoa-sa/",
+   "source_sha256": "c56796f688e4843aba84e684b6433fca8e93686bb8f576b37add41758a740901",
+   "start": 51429,
+   "end": 52429,
+   "text": "adequately alleged such a scheme, so this rationale no longer holds. The district\n\ncourt also determined, in the alternative, that Plaintiffs failed to adequately plead\n\nscienter, which is an element of an Exchange Act claim. But this analysis was\n\npremised, in large part, on the district court\u2019s decision to disregard allegations\n\nfrom the confidential witnesses and Spanish criminal proceedings, which, as\n\ndiscussed above, was error.\n\n37\n\f Those materials are replete with allegations that high-level Abengoa\n\nexecutives sought to intentionally misrepresent the company\u2019s financial position\n\nto obscure the company\u2019s losses and to maximize their own bonuses. For\n\nexample, FE1 recounted that when Abeinsa\u2019s internal auditor challenged financial\n\nreports that inflated the value of certain projects, Abeinsa\u2019s Chief Financial Officer\n\ninstructed that auditor to \u201cshut . . . up and just sign\u201d the reports. J. App\u2019x at 920\n\n(internal quotation marks omitted). Likewise, the KPMG report revealed that",
+   "split": "blind_holdout",
+   "criteria": [
+    {
+     "kind": "signal",
+     "id": "concealment"
+    },
+    {
+     "kind": "signal",
+     "id": "concrete_personal_motive"
+    },
+    {
+     "kind": "factor",
+     "id": "accounting"
+    },
+    {
+     "kind": "factor",
+     "id": "cw_reliability"
+    },
+    {
+     "kind": "factor",
+     "id": "motive_opportunity"
+    },
+    {
+     "kind": "trap",
+     "id": "suspicious_trading_timing"
+    },
+    {
+     "kind": "trap",
+     "id": "departure_timing"
+    }
+   ],
+   "court_view": "vacated, allegations wrongly disregarded"
   }
  ],
- "split": "calibration = patterns may be tuned on it. holdout = never tuned on, but the labeler had read the text before the rules were revised. blind_holdout = drawn and labeled after the rules were frozen."
+ "split": "calibration = patterns may be tuned on it. holdout = never tuned on, but the labeler had read the text before the rules were last revised. blind_holdout = drawn and labeled after the rules were frozen, from opinions no tuning sentence came from."
 }

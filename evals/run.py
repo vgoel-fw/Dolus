@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""score the engine on the securities-fraud eval. five tracks, see docs/EVAL.md.
+"""score the engine on the securities-fraud eval. six tracks, see docs/EVAL.md.
 
   python3 -m evals.run                     score the current engine
   python3 -m evals.run --out file.json     also save per-item results
@@ -31,7 +31,7 @@ def verify():
     repo = Path(__file__).resolve().parents[1]
     docs = {d['id']: d for d in json.loads((repo / 'data/flp_opinions.json').read_text())}
     sha = {i: hashlib.sha256(d['text'].encode()).hexdigest() for i, d in docs.items()}
-    for it in load('signals.json') + load('matters.json'):
+    for it in load('signals.json') + load('matters.json') + load('defense.json'):
         if sha[it['document_id']] != it['source_sha256'] or docs[it['document_id']]['text'][it['start']:it['end']] != it['text']:
             raise ValueError('eval item does not match its source: ' + it['id'])
     for it in load('claims.json'):
@@ -43,6 +43,14 @@ def verify():
             raise ValueError('authority item does not match its source: ' + it['id'])
 
 
+def prf(rows):
+    tp = sum(len(e & g) for e, g in rows); fp = sum(len(g - e) for e, g in rows); fn = sum(len(e - g) for e, g in rows)
+    p = tp / (tp + fp) if tp + fp else 0.0; r = tp / (tp + fn) if tp + fn else 0.0
+    neg = [g for e, g in rows if not e]
+    return {'n': len(rows), 'positives': sum(bool(e) for e, _ in rows), 'precision': round(p, 3), 'recall': round(r, 3),
+            'f1': round(2 * p * r / (p + r), 3) if p + r else 0.0, 'false_alarm_rate': round(sum(map(bool, neg)) / len(neg), 3)}
+
+
 # 1. issue spotting -------------------------------------------------------
 
 def issue_spotting():
@@ -51,12 +59,20 @@ def issue_spotting():
         got = sorted(s['id'] for s in E.intent(it['text'])['signals'])
         per[it['id']] = {'split': it['split'], 'expected': it['expected'], 'got': got}
     for sp in SPLITS:
+        out[sp] = prf([(set(r['expected']), set(r['got'])) for r in per.values() if r['split'] == sp])
+    return out, per
+
+
+# 1b. defense facts ------------------------------------------------------
+
+def defense():
+    per, out = {}, {}
+    for it in load('defense.json'):
+        per[it['id']] = {'split': it['split'], 'expected': it['expected'], 'got': sorted({c['id'] for c in E.intent(it['text'])['counter_signals']})}
+    for sp in SPLITS:
         rows = [(set(r['expected']), set(r['got'])) for r in per.values() if r['split'] == sp]
-        tp = sum(len(e & g) for e, g in rows); fp = sum(len(g - e) for e, g in rows); fn = sum(len(e - g) for e, g in rows)
-        p = tp / (tp + fp) if tp + fp else 0.0; r = tp / (tp + fn) if tp + fn else 0.0
-        neg = [g for e, g in rows if not e]
-        out[sp] = {'n': len(rows), 'positives': sum(bool(e) for e, _ in rows), 'precision': round(p, 3), 'recall': round(r, 3),
-                   'f1': round(2 * p * r / (p + r), 3) if p + r else 0.0, 'false_alarm_rate': round(sum(map(bool, neg)) / len(neg), 3)}
+        if rows:
+            out[sp] = prf(rows)
     return out, per
 
 
@@ -199,14 +215,14 @@ def run():
     verify()
     out, t0 = {}, time.time()
     E.catalog(); out['load_seconds'] = round(time.time() - t0, 1)
-    for name, fn in (('issue_spotting', issue_spotting), ('authority', authority), ('matters', matters), ('stress', stress), ('claims', claims)):
+    for name, fn in (('issue_spotting', issue_spotting), ('defense', defense), ('authority', authority), ('matters', matters), ('stress', stress), ('claims', claims)):
         t = time.time(); summary, items = fn()
         out[name] = {'summary': summary, 'items': items, 'seconds': round(time.time() - t, 1)}
     return out
 
 
 def show(out):
-    for name in ('issue_spotting', 'authority', 'matters', 'stress', 'claims'):
+    for name in ('issue_spotting', 'defense', 'authority', 'matters', 'stress', 'claims'):
         print(f"\n{name}  ({out[name]['seconds']}s)")
         s = out[name]['summary']
         if name == 'claims':

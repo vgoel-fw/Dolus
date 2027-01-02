@@ -1,18 +1,18 @@
 # the securities-fraud eval
 
-built for one practice: pleading and attacking scienter under § 10(b), Rule 10b-5 and the PSLRA. everything in it comes from the 142 CourtListener opinions in the repo, and the runner refuses to start if an item no longer matches the checksummed opinion it came from.
+built for one practice: pleading and attacking scienter under § 10(b), Rule 10b-5 and the PSLRA. everything in it comes from the 150 CourtListener opinions in the repo, and the runner refuses to start if an item no longer matches the checksummed opinion it came from.
 
 ```bash
 python3 -m evals.run
 ```
 
-takes about 15 seconds. `--out file.json` saves per-item results, `--vs file.json` runs head to head against saved results, and `DOLUS_ENGINE=/path/to/old/checkout` scores another version with the same code.
+takes about 12 seconds. `--out file.json` saves per-item results, `--vs file.json` runs head to head against saved results, and `DOLUS_ENGINE=/path/to/old/checkout` scores another version with the same code.
 
 ## what it borrows, and from where
 
 | source | idea taken | how it is used here |
 | --- | --- | --- |
-| [LegalBench](https://arxiv.org/abs/2308.11462) | legal reasoning is several skills (issue spotting, rule recall, rule application...), so test them separately | five tracks with separate scores, never one blended number |
+| [LegalBench](https://arxiv.org/abs/2308.11462) | legal reasoning is several skills (issue spotting, rule recall, rule application...), so test them separately | six tracks with separate scores, never one blended number |
 | [Harvey LAB](https://github.com/harveyai/harvey-labs) | whole matters, each with atomic pass/fail criteria, "all-pass" next to a criterion rate, criteria limited to what a supervising attorney would check | the matters track |
 | [Harvey LAB 2.0](https://www.harvey.ai/blog/introducing-legal-agent-benchmark-2-0) | moved its main grading from rubrics to head-to-head comparison | every release is scored head to head against the last one |
 | [Crosby / micro1 RedlineBench](https://www.micro1.ai/benchmarks/crosby-micro1-redlinebench) | multi-turn work, and watching for a one-sided position | the "answer filed" stress test, and criteria for defense facts |
@@ -21,13 +21,15 @@ what was actually read: Harvey's repo docs directly. the LAB 2.0 post and the Cr
 
 what was not copied: their graders are lawyers or LLM judges. this one is fully deterministic, so a score never moves unless the engine or the data does.
 
-## the five tracks
+## the six tracks
 
 **1. issue spotting.** 480 sentences, 62 positive. does a sentence allege a fact that supports one of 12 intent signals? negatives are mostly the hard kind: statements of law, other cases, "the complaint does not allege".
 
+**1b. defense facts.** 401 sentences, 86 positive. does a sentence state something that cuts against scienter: the risk was disclosed, the sales fit a pattern, the witness is weak, nothing ties the knowledge to this defendant? negatives include the lookalikes: "without disclosing", "failed to cooperate", cautionary language the court called meaningless.
+
 **2. authority.** 942 questions. a court states a proposition and cites a case we hold; the citation and the case name are removed, and the engine has to find the case. only opinions older than the citing one count, and the citing opinion is hidden from the engine. **the gold answer is the judge's own citation, so nobody on this project labeled it.** built by `evals/build_authority.py`.
 
-**3. matters.** 35 fact patterns as real opinions recount them, each with a checklist:
+**3. matters.** 56 fact patterns as real opinions recount them, each with a checklist:
 
 | criterion | a partner would ask |
 | --- | --- |
@@ -52,9 +54,34 @@ what was not copied: their graders are lawyers or LLM judges. this one is fully 
 
 these replace the old names dev, dev_b, test and test_c. within a track no opinion appears in two splits.
 
-two caveats on the matters splits. the labeler read the 14 holdout fact patterns before revising the rules, so they are weaker evidence than they look. and 3 of the 12 blind fact patterns contain one sentence that is in the calibration set for track 1 (flagged `contains_calibration_sentence`), so results are given with and without them.
+a set stops being blind the moment its failures are looked at or its text is read before a rule change. when that happens it moves down: the first 12 blind matters are now calibration, the next 12 are holdout, and the first blind batch of defense sentences is calibration. matters with a sentence that was tuned on are flagged `contains_calibration_sentence`. the current blind sets for defense facts and matters come only from opinions that no defense tuning sentence came from, 8 of them added to the corpus after the rules were written.
 
-## results, 2 January 2027
+## defense facts, second release of 2 January 2027
+
+old = commit 74b2c6b, scored by the same code on 150 opinions.
+
+| | split | n / positives | old | new |
+| --- | --- | --- | --- | --- |
+| defense sentences, recall | blind | 97 / 19 | 16% | **53%** |
+| defense sentences, precision | blind | | 60% | 48% |
+| defense sentences, F1 | blind | | 0.25 | **0.50** |
+| false alarms | blind | | 3% | 13% |
+| defense facts in fact patterns | blind, 9 matters | 6 | 0/6 | **2/6** |
+| | holdout, 26 matters | 9 | 5/9 | **7/9** |
+| matters with every criterion passed | blind / holdout | | 0/9, 10/26 | **2/9, 11/26** |
+| issue spotting F1 | holdout | 109 / 17 | 0.61 | 0.59 |
+
+head to head on the 35 held-out matters: new wins 4, ties 31, loses 0. authority, stress and claims did not move.
+
+it took two rounds, and the first one is worth keeping on record. after tuning on 194 sentences the calibration F1 was 0.92 and the blind F1 was 0.41. the patterns were lists of phrases. the second round rewrote the biggest category as structure (a negation, then knowledge, about a defendant) and scored 0.50 on a new blind draw. calibration F1 is 0.97, which mostly measures fit.
+
+what changed: a new "no link to this defendant" category, broader patterns for the other seven, and two kinds of filter. a denied or inadequate disclosure no longer counts as a disclosure, and a sentence that states a rule about investors counts for neither side.
+
+**so: it finds about half of the defense facts, and about half of what it flags is right.** it is a prompt to look, not a list to rely on. the app says so next to the list.
+
+## results, first release of 2 January 2027
+
+these are dated results on 142 opinions. the splits have moved since, as described above.
 
 old = commit cb3b732, scored by the same code.
 
@@ -97,7 +124,7 @@ by kind, on blind matters:
 | factors | 11/19 | 17/19 |
 | authority | 9/12 | 11/12 |
 
-**the weak spots are signals and defense facts.** defense facts went from 0/5 to 5/5 on the holdout the labeler had read and stayed at 0/3 on the blind set, which means that fix has not been shown to generalize. signals in full fact patterns are found about half the time, and only 1 of 4 once the overlapping matters are taken out. most of the gain on matters comes from factors and authority.
+**the weak spots at that point were signals and defense facts.** defense facts went from 0/5 to 5/5 on the holdout the labeler had read and stayed at 0/3 on the blind set, which means that fix has not been shown to generalize. signals in full fact patterns are found about half the time, and only 1 of 4 once the overlapping matters are taken out. most of the gain on matters comes from factors and authority.
 
 ## what changed in the engine because of this
 
@@ -117,7 +144,7 @@ weights were picked on calibration only. the tag-overlap score turned out to add
 ## limits
 
 - issue spotting and matters were labeled by one labeler, Claude, not an attorney. a securities litigator should relabel at least the matters
-- 26 held-out matters and 3-5 defense facts per split are small. one item moves a number a lot
+- 35 held-out matters and 6-9 defense facts per split are small. one item moves a number a lot
 - authority gold is what the court cited, not the only good answer, so 85% understates useful results and never measures whether a case is still good law
 - courts choose what to recount. a real complaint is longer and messier than these fact patterns
 - appellate opinions from two circuits only
