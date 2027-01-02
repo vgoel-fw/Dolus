@@ -144,7 +144,7 @@ Splits are **calibration** (may be tuned on), **holdout** (never tuned on) and *
 
 ### How it scored
 
-Scores on data the rules were never tuned on. "Start" is the engine before this eval existed, its authority scores measured when the corpus had 142 opinions.
+Scores on data the rules were never tuned on. One exception: a small fix was made after seeing two false alarms in the 109 holdout sentences for issue spotting ([details](docs/EVAL.md)). "Start" is the engine before this eval existed, its authority scores measured when the corpus had 142 opinions.
 
 | | Held-out data | Start | Now |
 | --- | --- | --- | --- |

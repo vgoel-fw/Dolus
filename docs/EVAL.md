@@ -79,6 +79,11 @@ what changed: a new "no link to this defendant" category, broader patterns for t
 
 **so: it finds about half of the defense facts, and about half of what it flags is right.** it is a prompt to look, not a list to rely on. the app says so next to the list.
 
+three things to know when reading these numbers:
+- **one change came after the freeze.** the new counter rules added two false alarms to the issue spotting holdout (F1 0.61 to 0.57). `app/fusion.py` was then changed so a sentence that states a rule of law counts as evidence for neither side, which brought it to 0.59. that fix was prompted by a holdout result, so the issue spotting holdout is no longer fully untouched. it did not change any defense, authority, matters or stress score.
+- **4 calibration labels were corrected after seeing the engine's output** (each has a `note`). that flatters the calibration F1. no blind label was changed.
+- **12 blind matters were drawn and 9 kept.** 3 were dropped after reading them and before running anything, because the passage was about limitations periods, filing rules or trial procedure and not about intent.
+
 ## results, first release of 2 January 2027
 
 these are dated results on 142 opinions. the splits have moved since, as described above.
