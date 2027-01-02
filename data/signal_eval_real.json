@@ -1,7 +1,7 @@
 {
  "notice": "real sentences from CourtListener opinions in data/flp_opinions.json (checksummed). labels are one reviewer's read: positive only when the sentence asserts a factual instance about the parties; legal standards, other cases and negated statements are negative. needs a second attorney labeler before anyone leans on the numbers.",
  "label_rule": "positive = alleged or found fact about these parties matching the signal. negative = standard of law, other case, hypothetical, or the court saying it was not pleaded.",
- "split": "dev = Zucco, Daou, Novak (rules may be tuned on these). test = Nguyen, Prodanova, South Ferry, Silicon Graphics, Metzler, Kalnit (never tuned on). test_b = 180 sentences from 133 other opinions harvested later, sampled and labeled blind to the detector's output, never tuned on.",
+ "split": "dev = Zucco, Daou, Novak. dev_b = 180 sentences from 93 later opinions, labeled blind; first used as a held-out set, then moved to dev when the insider-sale fix was built on it (2027-01-02). test = Nguyen, Prodanova, South Ferry, Silicon Graphics, Metzler, Kalnit (never tuned on). test_c = fresh sentences labeled blind after the fix (never tuned on).",
  "items": [
   {
    "id": "cl-4871940:36171:36345",
@@ -2564,7 +2564,7 @@
    "end": 12133,
    "text": "In sum, we conclude that the amended complaint satisfied the particularity requirement of Rule 9(b).",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2578,7 +2578,7 @@
    "end": 4910,
    "text": "Bingham explained that the company \u201chas experienced rapid growth and expansion\u201d and it was \u201cnow taking steps to slow the pace and to manage [its] growth, including sales and receivables, more effectively.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -2592,7 +2592,7 @@
    "end": 78581,
    "text": "In May 1996, Continental sold 802,860 shares of Class B warrants to America West.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2606,7 +2606,7 @@
    "end": 16044,
    "text": "We are lowering our\n2017 guidance to reflect the temporary loss of third and fourth quarter 2017\nrevenue primarily related to placing Orianna . . . on a cash basis.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2620,7 +2620,7 @@
    "end": 45920,
    "text": "In its opening brief, Plaintiff has not raised any issues concerning the district court\u2019s dismissal of Plaintiff\u2019s section 12(a)(2) claim and therefore has waived any issues concerning that claim.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -2634,7 +2634,7 @@
    "end": 28712,
    "text": "The difficulty with plaintiffs' motive and opportunity approach to scienter lies in the pleading of motive; no one doubts that the defendants had the opportunity, if they wished, to manipulate the price of Time Warner stock.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2648,7 +2648,7 @@
    "end": 45014,
    "text": "See Greenstone v. Cambex Corp., 975 F.2d 22, 25 (1st Cir.1992) (\"The courts have uniformly held inadequate a complaint's general averment of the defendant's 'knowledge' of material falsity, unless the complaint also sets forth specific facts that make it reasonable to believe that defendant knew that a statement was materially false or misleading.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2662,7 +2662,7 @@
    "end": 3575,
    "text": "In their complaint, plaintiffs allege that between January 15 and March 22, 1999 (the \u201cclass period\u201d) PathoGenesis made at least three false and misleading statements designed to create the impression that PathoGenesis\u2019 impressive fourth quarter results were the result of increasing patient demand for TOBI.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2676,7 +2676,7 @@
    "end": 27549,
    "text": "The Complaint\u2019s allegations, taken together, are also sufficient to show that *308Green Mountain had the requisite scienter.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2690,7 +2690,7 @@
    "end": 41624,
    "text": "As a matter of law, CWl\u2019s account to this end does not add to an inference of scienter.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -2704,7 +2704,7 @@
    "end": 38788,
    "text": "Huang again failed to say that during that quarter NVIDIA\nhad received about $349 million in total crypto-related\nrevenues, of which about $199 million came from sales of\nGeForce GPUs that had been reported as Gaming revenues.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2718,7 +2718,7 @@
    "end": 16624,
    "text": "Procedural Background\nThe complaint in this putative securities class action was\nfiled on April 7, 2020.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2732,7 +2732,7 @@
    "end": 21647,
    "text": "For a securities fraud claim, \u201cthe complaint shall, with respect to each act or omission alleged to violate this chapter, state with particularity facts giving rise to a strong inference that the defendant acted with the required state of mind.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2746,7 +2746,7 @@
    "end": 23817,
    "text": "The Complaint is replete with statements from various top executives that Green Mountain was struggling to meet demand and business was booming throughout the Class Period.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2760,7 +2760,7 @@
    "end": 12476,
    "text": "Reasoning that a plaintiff cannot be\nharmed by misrepresentations that did not induce the\npurchase or sale of stock, the district court stated that\nMaryland Electrical lacked standing to assert claims for\nmisrepresentations that occurred after it sold that last of its\nHP stock.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2774,7 +2774,7 @@
    "end": 104832,
    "text": "representations that form the basis of the fraud claim.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -2788,7 +2788,7 @@
    "end": 75611,
    "text": "support scienter where the defendants \u201cknew facts or had access to information",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2802,7 +2802,7 @@
    "end": 32768,
    "text": "DISCUSSION\nI. Applicable Law\nA. Standard of Review\nWe review the district court\u2019s dismissal of a complaint for failure to state a",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2816,7 +2816,7 @@
    "end": 12326,
    "text": "We first address plaintiffs\u2019 allegation that PathoGenesis \u201ccould regularly track its sales data\u201d to show that the defendants knew or should have known that patient demand for TOBI was flat during the class *1036period.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2830,7 +2830,7 @@
    "end": 54572,
    "text": "Meyer, 761 F.3d at 250\u2014by repeatedly attributing its financial results during the",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -2844,7 +2844,7 @@
    "end": 6969,
    "text": "The complaint states that Deloitte\u2019s certification of the financial statements was knowingly false, and Deloitte also deliberately or recklessly did not comply with Generally Accepted Auditing Standards (\u201cGAAS\u201d).",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2858,7 +2858,7 @@
    "end": 23370,
    "text": "We discern no reason that these concerns are less pertinent in the criminal context.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -2872,7 +2872,7 @@
    "end": 22423,
    "text": "11 alleged offense inevitably affected the district court\u2019s view of whether it was",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -2886,7 +2886,7 @@
    "end": 22201,
    "text": "executive knew about the FCPA violations would do nothing to resuscitate Glazer\u2019s claims.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2900,7 +2900,7 @@
    "end": 83656,
    "text": "Further, throughout this period, both CEO Perlmutter\nand CFO Jung attended regular meetings about the transition\nto the new information technology system.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -2914,7 +2914,7 @@
    "end": 8446,
    "text": "But no facts are alleged in the complaint that would support an inference that the company\u2019s more optimistic predictions were known to be false or misleading at that time by the people who made them.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2928,7 +2928,7 @@
    "end": 10494,
    "text": "During the period alleged in the indictment[,] I knew that audited financial statements were prepared by auditors and were mailed to investors.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2942,7 +2942,7 @@
    "end": 27429,
    "text": "Insider trading in suspicious amounts or at suspicious times is probative of bad faith and scienter.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2956,7 +2956,7 @@
    "end": 13240,
    "text": "552 F.3d 981, 989 (9th Cir. 2009), dismissing the complaint only if it fails \u201cto \u2018state a claim to relief that is plausible on its face.\u2019 \u201d",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2970,7 +2970,7 @@
    "end": 20558,
    "text": "The district court, in granting a directed verdict on these alleged omissions, stated:",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -2984,7 +2984,7 @@
    "end": 7336,
    "text": "Dismissal of a complaint pursuant to Federal Rule of Civil Procedure 12(b)(6) is reviewed de novo.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -2998,7 +2998,7 @@
    "end": 2694,
    "text": "The Amended Complaint\u2019s factual allegations are based on (1) allegations from a complaint in a separate Sun Valley case, and (2) allegations from three confidential witnesses (listed as CW1-CW4 in the Amended Complaint, with CW3 and CW4 now identified as a single individual).",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3012,7 +3012,7 @@
    "end": 46815,
    "text": "Co., 848 F.3d 1161, 1172\n(9th Cir. 2016) (citations omitted); see also Eminence\nCapital, LLC v. Aspeon, Inc., 316 F.3d 1048, 1051\u201353 (9th\nCir. 2003) (per curiam).",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3026,7 +3026,7 @@
    "end": 10801,
    "text": "Plaintiffs claim that\nthis statement is misleading because Twitter\nsupposedly knew by this time that \u201csoftware errors\u201d\nwould\u2014not just \u201cmay\u201d\u2014harm the bottom line.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3040,7 +3040,7 @@
    "end": 33727,
    "text": "A defendant is entitled to a reasonable opportunity to answer the complaint and must *558be given adequate information to frame a response.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3054,7 +3054,7 @@
    "end": 41578,
    "text": "that such bonuses therefore could not be expensed when earned.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3068,7 +3068,7 @@
    "end": 35128,
    "text": "The complaint plausibly suggests that these alleged misrepresentations were made by both Wachovia and Harding.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3082,7 +3082,7 @@
    "end": 12159,
    "text": "Around the same time, IT systems and\nlogistics employees in Funko\u2019s United Kingdom office\nwarned that it was \u201cquite clear\u201d the Oracle project was \u201cnot\nin a good place\u201d given the lack of clear management or\nvision.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3096,7 +3096,7 @@
    "end": 29217,
    "text": "Count VI of the Amended Complaint alleges that certain individual Defendants violated section 20(a) of the Exchange Act because they were controlling persons who had direct and supervisory involvement in day-to-day operations of Apollo.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3110,7 +3110,7 @@
    "end": 44121,
    "text": "But Plaintiffs cannot properly rely on such\nunpleaded additional statements in defending the adequacy\nof their SAC, because the PSLRA explicitly requires that the\ncomplaint \u201cspecify each statement alleged to have been\nmisleading\u201d and \u201cthe reason or reasons why the statement is\nmisleading.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3124,7 +3124,7 @@
    "end": 64158,
    "text": "Following the company's release of its fourth-quarter sales figures on August 19, PDA stock dropped roughly 38%, from approximately eight dollars ($8) per share to approximately five dollars ($5) per share.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3138,7 +3138,7 @@
    "end": 166396,
    "text": "Since the issue on this point is very close, I could well be wrong and the SEC may be correct in urging that the district court\u2019s finding was clearly erroneous.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3152,7 +3152,7 @@
    "end": 39367,
    "text": "\u201cOnly if no reasonable juror could determine that the undisclosed [information] would have assumed actual significance in the deliberations of the reasonable [investor] should materiality be determined as a matter of law.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3166,7 +3166,7 @@
    "end": 54657,
    "text": "The declaration stated that the\ndeclarant had not made a number of specific statements attributed to FE\n5 in the complaint.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3180,7 +3180,7 @@
    "end": 61996,
    "text": "Whether the SEC may seek injunctive relief against tipping which has not been shown to have resulted in tippee trading is an issue not before us, and we do not wish our formulation of the duty involved to be taken to imply a view.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3194,7 +3194,7 @@
    "end": 53477,
    "text": "The inference of scienter test is designed to deal with this in terrorem effect of discovery costs by weeding out groundless cases at the pleading stage.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3208,7 +3208,7 @@
    "end": 22727,
    "text": "In order to avoid Rule 10b-5 liability, any material information which insiders fail to disclose must be transmitted to the public with a degree of intensity and credibility sufficient to effectively counter-balance any misleading impression created by the insiders' one-sided representations.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3222,7 +3222,7 @@
    "end": 33110,
    "text": "Such sound standards of justice should not be ignored in the interpretation of Washington law.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3236,7 +3236,7 @@
    "end": 6503,
    "text": "15 on the floors that dealers are pretty excited about.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3250,7 +3250,7 @@
    "end": 10110,
    "text": "The district court also determined that the complaint did not meet the pleading requirement of Rule 9(b) in that it failed to aver the alleged fraud with particularity.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3264,7 +3264,7 @@
    "end": 29209,
    "text": "SAIC responds that it is simply implausible that it (or, for that matter, any of the defendants) would deliberately conceal the *97\u201cmisconduct of rogue employees for just over two months, from the filing of the 10-K on March 25 until [SAIC\u2019s] disclosures on June 2, 2011,\u201d because the benefits of a brief concealment would be low.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3278,7 +3278,7 @@
    "end": 20317,
    "text": "Unterberg held that plaintiffs allegations that Xerox had neglected to disclose the gambling problems of the CEO of Micro-lytics were not sufficient to allege loss causation.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3292,7 +3292,7 @@
    "end": 6522,
    "text": "The district judge concluded that the amended complaint failed to plead fraud with particularity and failed to adequately plead scienter.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3306,7 +3306,7 @@
    "end": 15916,
    "text": "Plaintiffs argue that the defendants\u2019 statement about third quarter earnings being less than expected \u201cdue to\u201d the termination of the independent Homecare distribution network and transition was a \u201clater statement by the defendant along the lines of T knew it all along.\u2019 \u201d17 The statement arguably implies that the consolidation of marketing had not worked out as well and as rapidly as hoped.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3320,7 +3320,7 @@
    "end": 41969,
    "text": "Only the second\nclause of \u00a7 14(e) contemplates a scienter requirement;\nCongress did not use the words signaling a heightened\nstandard of culpability in the first clause of the statute.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3334,7 +3334,7 @@
    "end": 25822,
    "text": "has provided the framework for private offering analysis.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3348,7 +3348,7 @@
    "end": 4176,
    "text": "It accordingly granted MBIA\u2019s motion and dismissed the complaint on the statute of limitations ground, expressly declining to reach MBIA\u2019s alternative defenses involving Rule 9(b) and the statute of repose.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3362,7 +3362,7 @@
    "end": 26312,
    "text": "To apply section 10(b) to conduct that is merely negligent, the Court decided, would ignore the fact that when Congress intended to accomplish that result it did so expressly, and subjected such actions to procedural restrictions not found under section 10(b).",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3376,7 +3376,7 @@
    "end": 17762,
    "text": "The district court also held that\nWalleye failed to allege sufficient facts showing defendants\nacted with scienter, noting that the timing of the block sale\nfollowed Intelsat\u2019s earnings announcement for third-quarter\n\f WALLEYE OPPORTUNITIES V. SILVER LAKE GROUP 13",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3390,7 +3390,7 @@
    "end": 21116,
    "text": "The Appellants base this belief on: (1) poor sales of most of GT\u2019s software titles during the GT Class Period, in comparison with the amount of royalties advanced; (2) GT\u2019s allegations in lawsuits seeking to recover royalty advances from particular software developers for failing to deliver technologically or commercially viable products; and (3) GT\u2019s $73.8 million *90write-off for the fourth quarter of 1997.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3404,7 +3404,7 @@
    "end": 39909,
    "text": "11 conscious misbehavior or recklessness and therefore must show \u201cconscious",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3418,7 +3418,7 @@
    "end": 122009,
    "text": "vote in favor of the merger and did not show that they relied on the proxy",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3432,7 +3432,7 @@
    "end": 19835,
    "text": "Section 10(b) of the Securities Exchange Act of 1934 makes it unlawful \u2018[t]o use or employ, in connection with the purchase or sale of any security ... any manipulative or deceptive device or contrivance in contravention of such rules and regulations as the Commission may prescribe.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3448,7 +3448,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3462,7 +3462,7 @@
    "end": 45589,
    "text": "Second, Alphabet contends that the 10-Q omissions were\nnot material because the software bug did not lead to the\nrelease of sensitive information like financial or medical\ninformation or cause harm to any user and because\nAlphabet\u2019s revenue increased from $12 billion to $30 billion\nbetween 2017 and 2018.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3476,7 +3476,7 @@
    "end": 869,
    "text": "The SEC alleged that Alan Phan used stock registered only for employee compensation purposes to raise capital from the public for the cash-strapped publicly traded company he led in 1999, thereby violating federal securities law.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3492,7 +3492,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3506,7 +3506,7 @@
    "end": 36620,
    "text": "render unproblematic any implied reliance on the SEC findings.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3522,7 +3522,7 @@
    "expected": [
     "concealment"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3536,7 +3536,7 @@
    "end": 33293,
    "text": "The reason for the \u201cdisclose or abstain\u201d rule is the unfairness in permitting an insider to trade for his own account on the basis of material inside information not available to others.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3550,7 +3550,7 @@
    "end": 9339,
    "text": "According to the complaint and various affidavits and memoranda submitted by plaintiffs in the district court,6 the three transactions outlined above were the result of a conspiracy to defraud IIT between those in control of IOS and Management, together with Lipper and those in control of the King complex.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3564,7 +3564,7 @@
    "end": 36447,
    "text": "Given these allegations of falseness, which are not particular but rather conclusory in the extreme, we sympathize with defendants' observation that the drafters of the complaint often seem to have done little more than copy verbatim language from GlenFed's public filings, and then proclaim at more or less regular intervals that the statements were false.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3578,7 +3578,7 @@
    "end": 13512,
    "text": "The district court dismissed these claims on the ground that the Equity Plan and stock option adjustments were made by Warner, not Time, and occurred some five months after the completion of the tender offer.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3592,7 +3592,7 @@
    "end": 67449,
    "text": "Here, unlike in Proshares, the complaint plausibly alleges\nthat Credit Suisse gave itself the right to accelerate the notes it issued such\nthat it could use its own trading to depress their price, force redemptions,\nand profit at its investors\u2019 expense.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3606,7 +3606,7 @@
    "end": 18538,
    "text": "\u201cTo survive a motion to dismiss, a complaint must contain sufficient factual matter, accepted as true, to state a claim to relief that is plausible on its face.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3620,7 +3620,7 @@
    "end": 68692,
    "text": "establish that BDO\u2019s false audit certification was material.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3634,7 +3634,7 @@
    "end": 20471,
    "text": "The alleged omissions are that the defendants concealed: A) the $4.2 million \u201ccommission\u201d paid to Guy for his role in the private placement; B) the \u201cno-risk\u201d deals given to certain investors; C) Gibson, Dunn 6 Crutcher\u2019s advice to delay the closing of the private placement; and D) the large number of potential investors who were contacted.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3648,7 +3648,7 @@
    "end": 43721,
    "text": "Accordingly, we reverse the district court\u2019s dismissal of the complaint.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3662,7 +3662,7 @@
    "end": 44221,
    "text": "the performance history, investment strategy, principals\u2019 track record",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3676,7 +3676,7 @@
    "end": 33705,
    "text": "The Complaint likewise fails to allege \u201cstrong circumstantial evidence of",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3692,7 +3692,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3706,7 +3706,7 @@
    "end": 27993,
    "text": "552 F.3d at 1000 (\u201c[Allegations that senior management ... closely reviewed the accounting numbers generated ... each quarter (through the use of the Access databases), and that top executives had several meetings in which they discussed quarterly inventory numbers\u201d insufficient to establish scien-ter).",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3720,7 +3720,7 @@
    "end": 6428,
    "text": "benefit of adult smokers, society, [PMI,] and [its] shareholders,\u201d id. at 1885 \u00b6 3.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3734,7 +3734,7 @@
    "end": 32221,
    "text": "However, it is unnecessary to decide that issue, because the amended complaint \u201coffers \u2018sufficient detail to give defendants ample notice of [the] loss causation theory,",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3748,7 +3748,7 @@
    "end": 44077,
    "text": "A complaint relying on\nconfidential witness statements must describe the\nconfidential witnesses \u201cwith sufficient particularity to\nestablish their reliability and personal knowledge.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3762,7 +3762,7 @@
    "end": 142186,
    "text": "CCI also amended its complaint to allege violations of \u00a7 16 of the 1934 Act, 15 U.S.C. \u00a7 78p (1970).",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3776,7 +3776,7 @@
    "end": 35399,
    "text": "Indeed, professional investors, and most amateur investors as well, know how to devalue the optimism of corporate executives.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3790,7 +3790,7 @@
    "end": 35165,
    "text": "As we discuss in detail below, Set Capital specifically\nalleges that Credit Suisse executed its hedging trades on February 5\nfor a manipulative purpose\u2014to trigger a liquidity squeeze that would\ndestroy the value of XIV Notes.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3806,7 +3806,7 @@
    "expected": [
     "concealment"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3820,7 +3820,7 @@
    "end": 30818,
    "text": "Here all the accounting work was and had to be done in the United States.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3834,7 +3834,7 @@
    "end": 7377,
    "text": "To\nrecover damages for violations of Section 10(b) and Rule\n10b-5, as Macomb is seeking to do, \u201ca plaintiff must prove\n(1) a material misrepresentation or omission by the\ndefendant; (2) scienter; (3) a connection between the\nmisrepresentation or omission and the purchase or sale of a\nsecurity; (4) reliance upon the misrepresentation or\nomission; (5) economic loss; and (6) loss causation.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3848,7 +3848,7 @@
    "end": 5339,
    "text": "On July 10, 1985, Fluor filed a motion to dismiss the complaint for failure to state a claim upon which relief could be granted pursuant to Fed.R.Civ.P. 12(b)(6).",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3862,7 +3862,7 @@
    "end": 13860,
    "text": "In reviewing the district court\u2019s dismissal of the complaint we consider only the contents of the complaint, taking as true all the allegations of material fact.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3876,7 +3876,7 @@
    "end": 1141,
    "text": "Lead plaintiff Maryland Electrical Industry Pension\nFund alleged that HP and individual defendants made\nfraudulent statements about HP\u2019s printing supplies\nbusiness.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -3890,7 +3890,7 @@
    "end": 48614,
    "text": "Having reversed the district court on several grounds, we review only those claims that the district court dismissed without prejudice and we have affirmed \u2014 the scheme liability claim and the insider trading claim.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3904,7 +3904,7 @@
    "end": 13226,
    "text": "Shields argues that compliance with the requirements of Rule 9(b) is not in issue because the defendants waived their right to invoke that rule by answering Shields\u2019s original complaint without moving for dismissal on that ground.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3920,7 +3920,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3934,7 +3934,7 @@
    "end": 58099,
    "text": "(Time Warner spokesman, quoted in the \"press,\" Apr.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3948,7 +3948,7 @@
    "end": 11680,
    "text": "Under this analysis, a court must first accept all factual allegations in the complaint as true.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3962,7 +3962,7 @@
    "end": 47200,
    "text": "However, the government need not prove that the defendant sold or sold short PDA stock solely because of the material nonpublic information.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3976,7 +3976,7 @@
    "end": 12787,
    "text": "Second, PwC maintained that the plaintiffs had failed to submit evidence that PwC acted with the *122requisite scienter in issuing its auditor opinion letters.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -3990,7 +3990,7 @@
    "end": 1557,
    "text": "The district court dismissed Plaintiffs\u2019 complaint with prejudice, finding that Defendants\u2019 non-forward-looking statements about the past and current state of QSI\u2019s sales pipeline were non-actionable puffery, and that their forward-looking statements about projected growth and revenue were protected by the safe harbor provision of the Private Securities Litigation Reform Act, 15 U.S.C. \u00a7 78u-5.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -4004,7 +4004,7 @@
    "end": 810,
    "text": "Appellant Ronald Jackson appeals the denial of his motion to file an\namended securities fraud complaint against the manufacturers of an allegedly\ndefective surgical gown.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -4018,7 +4018,7 @@
    "end": 14772,
    "text": "statements which it knew or believed to be erroneous.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -4032,7 +4032,7 @@
    "end": 55915,
    "text": "Paragraph 52(C) of the complaint alleged failure of the KRC and KRCC prospectuses to disclose the conspiracy with IOS as a material omission, and arguably alleged that Andersen acquired knowledge of this after the prospectuses had been issued.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -4046,7 +4046,7 @@
    "end": 34127,
    "text": "1955 (\u201c[A] well-pleaded complaint may proceed even if it strikes a savvy judge that actual proof of those facts is improbable, and that a recovery is very remote and unlikely.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -4060,7 +4060,7 @@
    "end": 23237,
    "text": "809, 811 (9th Cir. 2017) (internal citation omitted).",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -4074,7 +4074,7 @@
    "end": 6702,
    "text": "Wilson\u2019s complaint sets forth a number of other ways in which Merrill allegedly misled ARS investors during this period:",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "keyword"
   },
   {
@@ -4088,7 +4088,7 @@
    "end": 38784,
    "text": "ESG Capital sufficiently pled its federal fraud claim; it therefore also sufficiently pled its parallel state fraud claim.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -4102,7 +4102,7 @@
    "end": 6184,
    "text": "14 Synchrony Financial\u2019s (\u201cSynchrony\u201d) business operations as inactionable",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "random"
   },
   {
@@ -4118,7 +4118,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4132,7 +4132,7 @@
    "end": 7672,
    "text": "J. E. Murdock, New York regional manager of Sperry Rand\u2019s Univac division, informed LRS by letter that unless it paid $82,897 by Friday, January 29, 1965, Sperry Rand would consider the contract \u201cterminated.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4146,7 +4146,7 @@
    "end": 22576,
    "text": "When the expert asked an Oracle Credit Analyst about the debit memo, the Credit Analyst told her that it was not an invoice for a real sale, that no money was due from Lilly, and that the debit memo had been cleared or satisfied by $15,582.55 that had been \"on reserve.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4160,7 +4160,7 @@
    "end": 37420,
    "text": "requested\u201d is the \u201cillegitimate kind\u201d of channel stuffing, 551 U.S. at 325; on",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4176,7 +4176,7 @@
    "expected": [
     "concrete_personal_motive"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4190,7 +4190,7 @@
    "end": 20628,
    "text": "As the District Court recognized, these specific disclosures by UBS about its accumulation of mortgage-related securities undercut the inference that defendants knew or recklessly disregarded that their accumulation of the RMBS portfolio was inconsistent with their representations about risk management, much less that they intended to conceal or recklessly concealed that accumulation.62",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4204,7 +4204,7 @@
    "end": 99204,
    "text": "Monk made neither election: he did not sell his shares on the NASDAQ",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4218,7 +4218,7 @@
    "end": 37721,
    "text": "It is reasonable to require that the plaintiffs specifically plead those events which they assert give rise to a strong inference that the defendants had knowledge of the facts contained in paragraph 18 of the complaint or recklessly disregarded their existence.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4234,7 +4234,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4248,7 +4248,7 @@
    "end": 37106,
    "text": "Parsing between \u201c[a] certain amount of channel stuffing [that] could be",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4262,7 +4262,7 @@
    "end": 5015,
    "text": "*549[djuring the class period, Robins and the individual defendants knew or recklessly disregarded the fact that there were serious questions as to the safety and efficiency of the Daikon Shield . .",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4276,7 +4276,7 @@
    "end": 38079,
    "text": "But it provides no specific facts-no names, no meetings, no internal memoranda or documents, no specific conduct or statement-in support of its theory.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4290,7 +4290,7 @@
    "end": 40801,
    "text": "253 F.3d 423, 436 (9th Cir.2001) (holding that, where knowledgeable insiders did not sell stock at a time that would have taken advantage of allegedly fraudulent statements, there was not a strong inference of scienter).",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4304,7 +4304,7 @@
    "end": 31613,
    "text": "Consequently, whether other Scholastic officials sold their stock prior to the February 20, 1997 press release is not only unknown, but, as to Marchuk's possible liability, is also irrelevant, since in that regard motive is considered with respect to Marchuk alone.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4318,7 +4318,7 @@
    "end": 42900,
    "text": "The dissent endeavors to distinguish In re Alphabet by\nexplaining that before Alphabet made SEC filings\ncontaining material misstatements, it circulated an internal\nmemorandum detailing that there would be immediate\n\f26 AMALGAMATED BANK V. FACEBOOK, INC.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4334,7 +4334,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4350,7 +4350,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4364,7 +4364,7 @@
    "end": 16490,
    "text": "FE7 also alleged that Inabensa falsified cost provisions, which are",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4378,7 +4378,7 @@
    "end": 26839,
    "text": "And, according to the complaint, Textron told investors that reducing inventory of model year",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4392,7 +4392,7 @@
    "end": 5342,
    "text": "The district court dismissed the complaint without prejudice to allow the investors to amend the complaint to \u201callege \u2014 with the particularity contemplated by the [PSLRA] \u2014 that the factors which accounted for Cutera\u2019s deviation from the January earnings projection were not warned against in the cautionary statements that accompanied the January protections.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4406,7 +4406,7 @@
    "end": 57010,
    "text": "The majority even offers a suggestion as to the best type of evidence for plaintiffs to plead: \"inconsistent contemporaneous statements or information (such as internal reports) which were made by or available to the defendants.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4420,7 +4420,7 @@
    "end": 20674,
    "text": "I advised Alan Phan that [Wu and I] did not have the money to pay off what was owed, and that the only way we could come up with a major portion of what was owed would be to sell the shares we received.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4434,7 +4434,7 @@
    "end": 47396,
    "text": "Under the original Option Agreement, in contrast, she could have waited until the shares were worth more than $1.25 million, bought them then, and then sold $1.25 million worth, assuring against any risk.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4448,7 +4448,7 @@
    "end": 4293,
    "text": "The letter warned that Lipper' Convertibles anticipated reducing its portfolio valuation by approximately 40 percent.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4462,7 +4462,7 @@
    "end": 35598,
    "text": "Three of the six other defendants did not sell any stock during the month of November 1997, nor did they sell any during the two months before and after November 1997.13 Finally, Sippl is not alleged to have uttered a word, or have participated in preparing statements, during the entire class period.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4476,7 +4476,7 @@
    "end": 23853,
    "text": "The plaintiffs claim that Toolworks deliberately falsified these estimates and that the Underwriters knew of this deceit.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4490,7 +4490,7 @@
    "end": 31380,
    "text": "Similarly, in In re Apple Computer Sec. Litig., 886 F.2d 1109, 1117 (9th Cir.1989), we upheld summary judgment to defendants where it was undisputed that the defendants had sold $84 million in stock sales over a ten-month period.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4504,7 +4504,7 @@
    "end": 54067,
    "text": "He also pointed out that he owned Medstone stock (he did not say how much) and had never sold any shares.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4518,7 +4518,7 @@
    "end": 20925,
    "text": "8 could not succeed under clauses (a) or (c) because the channel stuffing did not",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4534,7 +4534,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4548,7 +4548,7 @@
    "end": 7901,
    "text": "In what the Appellants refer to as GT\u2019s cross-complaint, GT claimed that Scavenger had breached the contract in 1996, and that GT subsequently terminated the agreement in March 1997, because Scavenger never delivered two of the games and the two games it did deliver did not satisfy the requirements of the agreement.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4562,7 +4562,7 @@
    "end": 40826,
    "text": "While Peloton did not update its Form 10-Q language, it did explicitly tell investors\nthat the warned-of risk had materialized, unlike the Credit Suisse traders in Set Capital who kept hidden\ntheir plans to intentionally impact the price.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4576,7 +4576,7 @@
    "end": 26170,
    "text": "19\n\fincrease and asset divestiture, which raised concerns among investors regarding",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4590,7 +4590,7 @@
    "end": 10098,
    "text": "We cannot agree that the only reasonable interpretation of the contested sentence is that it warned potential investors that PCI may not have received all of the capital from the $25 million stock sale.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4604,7 +4604,7 @@
    "end": 7532,
    "text": "Between March 3 and March 6, State Teachers, one of the largest public pension funds in the United States with assets of over $3 billion, sold 288,257 shares of Fluor stock held in its portfolio for about $6.4 billion.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4620,7 +4620,7 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4634,7 +4634,7 @@
    "end": 68392,
    "text": "4\nIndividual Defendants\u2019 access to internal reports and\nClari support the inference of scienter.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4648,7 +4648,7 @@
    "end": 79716,
    "text": "Stating that harm could result from a breach is\nnot falsified by some \u201cunknown\u201d possibility of harm from a\nbreach.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4664,7 +4664,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4680,7 +4680,7 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4694,7 +4694,7 @@
    "end": 7614,
    "text": "Barry testified that Provost told him that a preliminary earnings statement would be coming out in a week or so.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4710,7 +4710,7 @@
    "expected": [
     "quarter_end_manipulation"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4726,7 +4726,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4743,7 +4743,7 @@
     "suspicious_trading_timing",
     "concealment"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4757,7 +4757,7 @@
    "end": 35392,
    "text": "Plaintiffs do not allege that defendants sold stock or profited in any way during the relevant period.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4771,7 +4771,7 @@
    "end": 38374,
    "text": "Because only a small portion of the total OEM contracts included the \u201cmodel\u201d language, Deloitte should have known that the model agreement was false and misleading, and inclusion of the model agreement in the July 1 SEC letter gives rise to a reasonable inference that Deloitte knew or recklessly disregarded this falsehood.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4785,7 +4785,7 @@
    "end": 77683,
    "text": "Continental was also involved in this private transaction, selling 1,358,030 shares of Class B stock.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4801,7 +4801,7 @@
    "expected": [
     "contrary_internal_information"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted",
    "note": "internal paper plus deliberate delay; borderline"
   },
@@ -4816,7 +4816,7 @@
    "end": 31496,
    "text": "Thus the jury was effectively told that in addition to establishing justifiable reliance, plaintiffs were required to prove due diligence in investigation as a separate element of a New York fraud claim just as the court had specified for the 10b-5 claim.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4830,7 +4830,7 @@
    "end": 62383,
    "text": "First, Vilar and Tanaka protest the District Court\u2019s refusal to instruct the jury that, to prove a violation of Section 10(b) and Rule 10b-5, \u201cthe government must prove beyond all reasonable doubt that the alleged victim did in fact rely upon the alleged device, scheme, or practice in purchasing or selling shares of the alleged listed securities.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4844,7 +4844,7 @@
    "end": 31186,
    "text": "We found in each case that the failure of other defendants to sell their stock undermined the plaintiffs' theories that negative information was withheld to obtain a higher sell price.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4858,7 +4858,7 @@
    "end": 26537,
    "text": "They sold at about what the stock was worth after the bad news was public, not when they might have gained market advantage from as yet undisclosed bad news.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4872,7 +4872,7 @@
    "end": 24517,
    "text": "ESG Capital pled that after attorney Meyer told managing agent Burns that the \u201cdeal is on,\u201d ESG Capital wired the $2.8 million deposit.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4888,7 +4888,7 @@
    "expected": [
     "statements_despite_warnings"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted",
    "note": "warning two weeks before the press release; borderline"
   },
@@ -4903,7 +4903,7 @@
    "end": 12853,
    "text": "The other appellees, however, asserted that they did not intend to repurchase LRS when they sold their shares.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4917,7 +4917,7 @@
    "end": 111809,
    "text": "fraudulent proxies he would have sold his shares on the NASDAQ or actively",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4931,7 +4931,7 @@
    "end": 105336,
    "text": "As the district court noted, Plaintiffs failed to identify\nspecific information within internal reports or data that\nconflicted with public statements, or other facts that would\nhave made it \u201cso obvious\u201d that Defendants must have been\naware that their assessments of the pipeline and slipped deals\nwere incorrect.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4945,7 +4945,7 @@
    "end": 32792,
    "text": "Significantly, the text of the voicemail message itself actually reveals very little about the crime; it discloses only (1) the existence of insider trading, (2) the first name of the suspected inside trader, (3) the fact that the inside trader had sold stock recently and would sell short in the near future, and (4) the existence, but not the significance, of two individuals named \u201cTom\u201d and \u201cLou.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4959,7 +4959,7 @@
    "end": 60567,
    "text": "The Offering Documents warned investors of extensive risks\nrelated to the purchase of XIV Notes.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4973,7 +4973,7 @@
    "end": 48775,
    "text": "Thereafter all purchasers bought on an equal informational footing, and any outside purchaser who bought on July 17 and 18 was able to decide within a reasonable time after the July 18-19 publicity whether to hold or sell his shares in the light of the publicly-released news regarding Liggett\u2019s less favorable earnings.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -4987,7 +4987,7 @@
    "end": 8021,
    "text": "Webb told managing agent Burns that Venable LLP did not represent any party in the transactions between managing agent Burns and Soumaya Securities.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -5001,7 +5001,7 @@
    "end": 4704,
    "text": "The new REIT subsequently would be taken public, and the former RPT shareholders would be entitled to sell their shares in the new REIT after a one-year holding period.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -5017,7 +5017,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -5031,7 +5031,7 @@
    "end": 6753,
    "text": "The result was that by the end of 1962, GOA had sold 23 of its 36 plants, including 7 of the 11 listed by Robbins as the top earners, for a total price of $29,832,260, of which $5,247,506 was in cash and $24,584,754 was in notes.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -5047,7 +5047,7 @@
    "expected": [
     "departure_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted",
    "note": "resignation near the investigation; borderline"
   },
@@ -5062,7 +5062,7 @@
    "end": 13437,
    "text": "Under the totality of the circumstances in these cases, the\nfailure to disclose that the risks warned against had actually\nmaterialized rendered the seemingly hypothetical disclosures\nmisleading.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -5076,7 +5076,7 @@
    "end": 27732,
    "text": "When Tellabs told the world that sales of its 5500 system were \u201cstill going strong,\u201d it was saying both that the current sales were strong and that they would continue to be so, at least for a time, since the statement would be misleading if Tellabs knew that its sales were about to collapse.",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -5090,7 +5090,7 @@
    "end": 21051,
    "text": "could only be terminated within one year by its breach",
    "expected": [],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -5106,7 +5106,7 @@
    "expected": [
     "suspicious_trading_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
    "stratum": "targeted"
   },
   {
@@ -5122,7 +5122,1572 @@
    "expected": [
     "departure_timing"
    ],
-   "split": "test_b",
+   "split": "dev_b",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-497054:16150:16411",
+   "document_id": "cl-497054",
+   "case": "Dcd Programs, Ltd. v. Michael W. Leighton, Hill, Farrer & Burrill",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/497054/dcd-programs-ltd-v-michael-w-leighton-hill-farrer-burrill/",
+   "source_sha256": "e27eadc9d860e594e36a9b2bb821e4ccd72df10c630df5fa1dc9ac2083d2e56a",
+   "start": 16150,
+   "end": 16411,
+   "text": "[bjroadly construed, the complaint alleges that [the attorney] participated in the development and implementation of the [investment] plan even though he knew or recklessly disregarded that [the corporate defendant] was not investing plaintiffs\u2019 funds properly.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-678564:61924:62033",
+   "document_id": "cl-678564",
+   "case": "In Re Worlds Of Wonder Securities Litigation",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/678564/in-re-worlds-of-wonder-securities-litigation/",
+   "source_sha256": "93933d57ec1b97d37de0182d2ad994a7255e8cb154a1e17211c8c806c7ba1add",
+   "start": 61924,
+   "end": 62033,
+   "text": "SEC v. Price Waterhouse, 797 F.Supp. 1217, 1240 (S.D.N.Y.1992) (citations, quotations, and footnote omitted).",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-4685515:19340:19414",
+   "document_id": "cl-4685515",
+   "case": "Gordon Gamm v. Sanderson Farms, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/4685515/gordon-gamm-v-sanderson-farms-inc/",
+   "source_sha256": "2b5f2deda41ba916f9b8f806f8b8a0195107476f87b24d0ecef75d834a18f73e",
+   "start": 19340,
+   "end": 19414,
+   "text": "13 the SEC, Kramer v. Time Warner, Inc., 937 F.2d 767, 774 (2d Cir. 1991).",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-3066145:39742:39863",
+   "document_id": "cl-3066145",
+   "case": "Claude Reese v. Robert Malone",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/3066145/claude-reese-v-robert-malone/",
+   "source_sha256": "29b28f0143ff9a8975ca56795aae07ab77e032a5cd7d668210a95b6d77462995",
+   "start": 39742,
+   "end": 39863,
+   "text": "The court also disregarded the September 2006 memorandum preparing BP officials to testify before Congress, which acknowl",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-355114:29296:29533",
+   "document_id": "cl-355114",
+   "case": "Fed. Sec. L. Rep. P 96,351 Securities and Exchange Commission v. Commonwealth Chemical Securities, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/355114/fed-sec-l-rep-p-96351-securities-and-exchange-commission-v/",
+   "source_sha256": "fc4f42becf27567695b229d6b5425d3e4e84880d759d1f65a5e7ddf59c91767f",
+   "start": 29296,
+   "end": 29533,
+   "text": "Her connection with the manipulation consisted of two transactions, a purchase of 100 units and a purchase and sale of 500 units, producing a profit of $228.75 before commissions and not including any loss on the 100 shares she retained.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-3066145:27188:27409",
+   "document_id": "cl-3066145",
+   "case": "Claude Reese v. Robert Malone",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/3066145/claude-reese-v-robert-malone/",
+   "source_sha256": "29b28f0143ff9a8975ca56795aae07ab77e032a5cd7d668210a95b6d77462995",
+   "start": 27188,
+   "end": 27409,
+   "text": "The revelation that BP ignored red flags would portend serious corporate mismanagement, a portent that would be detrimental both to BP and to Johnson personally, as head of the Pru-dhoe Bay Unit responsible for the spill.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-1249351:3865:4070",
+   "document_id": "cl-1249351",
+   "case": "ATSI Communications, Inc. v. Shaar Fund, Ltd.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/1249351/atsi-communications-inc-v-shaar-fund-ltd/",
+   "source_sha256": "db84c051e80aeb7464f39cf283b3d8e59deaa3ab663a92ac41ca1ac5e18f5ebf",
+   "start": 3865,
+   "end": 4070,
+   "text": "During a May 1999 telephone conversation, CCM told ATSI that the Shaar Fund had invested in several strong, successful companies and that the Levinson Defendants were interested in ATSI\u2019s long-term growth.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-3149038:4361:4453",
+   "document_id": "cl-3149038",
+   "case": "Costa Brava Partnership III LP v. Chinacast Education Corp.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/3149038/costa-brava-partnership-iii-lp-v-chinacast-education-corp/",
+   "source_sha256": "26df998b044d98bd33ee61aefa48110d3160e832dd95e3d8a114bc6593d97c7a",
+   "start": 4361,
+   "end": 4453,
+   "text": "The board removed him as chairman and CEO on March 26, 2012, and Sena resigned the next day.",
+   "expected": [
+    "departure_timing"
+   ],
+   "split": "test_c",
+   "stratum": "targeted",
+   "note": "CEO removal and a resignation a day later; borderline"
+  },
+  {
+   "id": "cl-7031508:20698:20851",
+   "document_id": "cl-7031508",
+   "case": "Acito v. IMCERA Group, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/7031508/acito-v-imcera-group-inc/",
+   "source_sha256": "b5ca64813fc3755d0cfa23faf54ac58c0a5635731bb2417c446b10b6bb0d42e7",
+   "start": 20698,
+   "end": 20851,
+   "text": "Plaintiffs allege that IMCERA delayed the negative press release to give defendant Kennedy the opportunity to sell his shares before the stock plummeted.",
+   "expected": [
+    "suspicious_trading_timing"
+   ],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8478222:1347:1546",
+   "document_id": "cl-8478222",
+   "case": "Public Employees Retirement Ass'n v. Pricewaterhousecoopers LLP",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8478222/public-employees-retirement-assn-v-pricewaterhousecoopers-llp/",
+   "source_sha256": "2700036750a6307d7fe459b1672c85d4474dd06d9a1c6111e3ac942beb3c2e5d",
+   "start": 1347,
+   "end": 1546,
+   "text": "The district court found that PERA\u2019s complaint was \u201cdevoid of any allegations of motive on the part of PwC\u201d and there was no evidence that PwC knew of any \u201cpurported indications of trouble at\u201d BISYS.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-1249351:30983:31355",
+   "document_id": "cl-1249351",
+   "case": "ATSI Communications, Inc. v. Shaar Fund, Ltd.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/1249351/atsi-communications-inc-v-shaar-fund-ltd/",
+   "source_sha256": "db84c051e80aeb7464f39cf283b3d8e59deaa3ab663a92ac41ca1ac5e18f5ebf",
+   "start": 30983,
+   "end": 31355,
+   "text": "ATSI's allegations that the Levin-son Defendants, Wolfson, and Rose Glen manipulated the market are based on (1) high-volume selling of ATSI\u2019s stock with coinciding drops in the stock price, (2) trading patterns around conversion time, (3) the stock\u2019s negative reaction to positive news, and (4) the volume of trades in excess of settlement during a 10-day period in 2003.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-7035065:12254:12417",
+   "document_id": "cl-7035065",
+   "case": "San Leandro Emergency Medical Group Profit Sharing Plan v. Philip Morris Companies, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/7035065/san-leandro-emergency-medical-group-profit-sharing-plan-v-philip-morris/",
+   "source_sha256": "bd09b6d213ef1f6dfee6b818034d5c96385f76fb7a4426acc1d27ca56dea5b2a",
+   "start": 12254,
+   "end": 12417,
+   "text": "They also allege that the company knew that Marlboro sales were deteriorating and that the company\u2019s strategy of raising cigarette prices was no longer succeeding.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-8986164:12599:12844",
+   "document_id": "cl-8986164",
+   "case": "Ouaknine v. MacFarlane",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8986164/ouaknine-v-macfarlane/",
+   "source_sha256": "4f9dc82bea216c728e722edb897a4b669ca52af46a5d7e50418acfc821e4b382",
+   "start": 12599,
+   "end": 12844,
+   "text": "We have held that reference to an offering memorandum satisfies 9(b)\u2019s requirement of identifying time, place, speaker, and content of representation where, as here, defendants are insiders or affiliates participating in the offer of securities.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-7040845:24397:24504",
+   "document_id": "cl-7040845",
+   "case": "Provenz v. Miller",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/7040845/provenz-v-miller/",
+   "source_sha256": "46e66f1759361785e5e88f3ad7cffbbf1ed1b9d555f2e1a3ccfc7e1b8ed76917",
+   "start": 24397,
+   "end": 24504,
+   "text": "We therefore conclude that the third quarter forecast is not actionable as a false or misleading statement.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-678564:3070:3256",
+   "document_id": "cl-678564",
+   "case": "In Re Worlds Of Wonder Securities Litigation",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/678564/in-re-worlds-of-wonder-securities-litigation/",
+   "source_sha256": "93933d57ec1b97d37de0182d2ad994a7255e8cb154a1e17211c8c806c7ba1add",
+   "start": 3070,
+   "end": 3256,
+   "text": "Teddy Ruxpin was an immediate success, becoming a top seller for the 1985 Christmas season and generating net sales of $93 million in WOW's first fiscal year, which ended March 31, 1986.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-355114:3926:4201",
+   "document_id": "cl-355114",
+   "case": "Fed. Sec. L. Rep. P 96,351 Securities and Exchange Commission v. Commonwealth Chemical Securities, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/355114/fed-sec-l-rep-p-96351-securities-and-exchange-commission-v/",
+   "source_sha256": "fc4f42becf27567695b229d6b5425d3e4e84880d759d1f65a5e7ddf59c91767f",
+   "start": 3926,
+   "end": 4201,
+   "text": "When it allowed trading to be resumed on October 31, 1973, there were no reported bids for the stock; in November 1973, two of the mutual funds hereafter mentioned sold their BL stock at prices which, after giving effect to a 100% stock dividend, were less than $1 per share.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-7040845:36067:36240",
+   "document_id": "cl-7040845",
+   "case": "Provenz v. Miller",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/7040845/provenz-v-miller/",
+   "source_sha256": "46e66f1759361785e5e88f3ad7cffbbf1ed1b9d555f2e1a3ccfc7e1b8ed76917",
+   "start": 36067,
+   "end": 36240,
+   "text": "Bennion, MIPS\u2019 vice president and treasurer, and Jobe, MIPS\u2019 president of the technology group, provided unrebutted evidence that they sold their stock for innocent reasons.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-1249351:5689:6022",
+   "document_id": "cl-1249351",
+   "case": "ATSI Communications, Inc. v. Shaar Fund, Ltd.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/1249351/atsi-communications-inc-v-shaar-fund-ltd/",
+   "source_sha256": "db84c051e80aeb7464f39cf283b3d8e59deaa3ab663a92ac41ca1ac5e18f5ebf",
+   "start": 5689,
+   "end": 6022,
+   "text": "ATSI claims that these representations were false because (1) the Shaar Fund\u2019s net worth was not high enough to meet the requirements for being an accredited investor and (2) the Shaar Fund intended to engage, and did engage, in short selling and manipulation of ATSI\u2019s stock before, during, and after entering into these agreements.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8925343:36236:36478",
+   "document_id": "cl-8925343",
+   "case": "Sirota v. Solitron Devices, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8925343/sirota-v-solitron-devices-inc/",
+   "source_sha256": "4d440774c1a73477dbf9bc42a81986670494f0013561790d63fac9ce194f991c",
+   "start": 36236,
+   "end": 36478,
+   "text": "In Tucker, a section 10(b) case, this court noted that \u201cunder the securities laws, a person who has defrauded the plaintiff in violation of those laws may be liable for contribution to another person who has similarly defrauded the plaintiff.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-548679:144:403",
+   "document_id": "cl-548679",
+   "case": "Kay Hollinger Richard Llewelyn Jones Edward E. Nissen Judy D'Arcy K-Judy, Ltd. v. Titan Capital Corp. Emil Wilkowski Painter Financial Group, Ltd.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/548679/kay-hollinger-richard-llewelyn-jones-edward-e-nissen-judy-darcy-k-judy/",
+   "source_sha256": "0591dd87acca017c633cb06bc0fea838c5b1f9b59980a0f146d685a7aef3ed0d",
+   "start": 144,
+   "end": 403,
+   "text": "I would hold that section 20(a) of the Act, which already imposes vicarious liability upon all employers for the fraudulent acts of their employees, precludes the grafting of the common law doctrine of respondeat superior onto a federal securities law action.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-3066145:43093:43240",
+   "document_id": "cl-3066145",
+   "case": "Claude Reese v. Robert Malone",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/3066145/claude-reese-v-robert-malone/",
+   "source_sha256": "29b28f0143ff9a8975ca56795aae07ab77e032a5cd7d668210a95b6d77462995",
+   "start": 43093,
+   "end": 43240,
+   "text": "First, the allegations may be viewed holistically, along with other allegations in the complaint, to raise a strong inference of scienter under the",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-8499175:6211:6455",
+   "document_id": "cl-8499175",
+   "case": "West Virginia Investment Management Board v. Doral Financial Corp.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8499175/west-virginia-investment-management-board-v-doral-financial-corp/",
+   "source_sha256": "306613c0b2f2287126bc4e88032fd67339adbd8a468481663ccfb4c1a368b962",
+   "start": 6211,
+   "end": 6455,
+   "text": "Although it may be arguable that Pricewaterhouse would have been more prudent if it had independently investigated the assumptions underlying these evaluations, the U.S. Auditing Standards expressly allow auditors to rely on outside valuations.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-2651069:3298:3511",
+   "document_id": "cl-2651069",
+   "case": "Steginsky v. Xcelera Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/2651069/steginsky-v-xcelera-inc/",
+   "source_sha256": "6546a04962e10a1d27576130692e9fe882cd5495068f89384509653316ebb685",
+   "start": 3298,
+   "end": 3511,
+   "text": "The complaint alleges that OFC is only a shell company, and that the tender offer was in fact orchestrated by Xcelera and the Vik defendants, who have previously used Maltese companies to conceal their identities.",
+   "expected": [
+    "concealment"
+   ],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-7106641:2128:2305",
+   "document_id": "cl-7106641",
+   "case": "Gompper v. Visx, Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/7106641/gompper-v-visx-inc/",
+   "source_sha256": "8188cc3b54bb688bb254c5d2581b779b9faaa5d97a10d5cb88f8adcb443a4a1d",
+   "start": 2128,
+   "end": 2305,
+   "text": "Plaintiffs allege each defendant is hable for making false statements or for failing to disclose adverse facts while selling VISX stock and participating in a fraudulent scheme.",
+   "expected": [
+    "suspicious_trading_timing"
+   ],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-771508:28973:29230",
+   "document_id": "cl-771508",
+   "case": "Mordechai Gurary v. Isaac Winehouse and Isaac Winehouse, Doing Business as Wall & Broad Equities, Nu-Tech Bio-Med, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/771508/mordechai-gurary-v-isaac-winehouse-and-isaac-winehouse-doing-business-as/",
+   "source_sha256": "37a44388e864eba3a565bd6e48a600bbca32519de60374f1cd6f2864b1a4b06b",
+   "start": 28973,
+   "end": 29230,
+   "text": "Accordingly, Gurary, after amending his complaint and through further investigation and discovery, could have developed some factual support that Feigenbaum \u201csecretly intended not to perform or knew that he could not perform\u201d the promises he made to Gurary.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-7035065:36846:37186",
+   "document_id": "cl-7035065",
+   "case": "San Leandro Emergency Medical Group Profit Sharing Plan v. Philip Morris Companies, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/7035065/san-leandro-emergency-medical-group-profit-sharing-plan-v-philip-morris/",
+   "source_sha256": "bd09b6d213ef1f6dfee6b818034d5c96385f76fb7a4426acc1d27ca56dea5b2a",
+   "start": 36846,
+   "end": 37186,
+   "text": "For the same reasons that we did not agree that, in the circumstances of this case, a company\u2019s desire to maintain a high bond or credit rating may qualify as a sufficient motive for fraud, we do not agree that the Complaint adequately alleges insider trading by Philip Morris based on the company\u2019s sale of $700 million in debt securities.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-1456832:10920:11106",
+   "document_id": "cl-1456832",
+   "case": "Rubke v. Capitol Bancorp Ltd.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/1456832/rubke-v-capitol-bancorp-ltd/",
+   "source_sha256": "776d9eeeb838253791645e2d95e89b285a52fd472eeabb00be69f5406f0c4e53",
+   "start": 10920,
+   "end": 11106,
+   "text": "This requirement \u201ccan be satisfied \u2018by pointing to inconsistent contemporaneous statements or information (such as internal reports) which were made by or available to the defendants.\u2019 \u201d",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8937585:13721:13846",
+   "document_id": "cl-8937585",
+   "case": "Goldman v. Belden",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8937585/goldman-v-belden/",
+   "source_sha256": "48c3928970d94e9fc2dc85d988d8884fd0c4018e8eec99ffa20f3e1acf2e5a3e",
+   "start": 13721,
+   "end": 13846,
+   "text": "It stated that the only allegation against John Sykes was that he sold 26% of his Sykes common stock during the class period.",
+   "expected": [
+    "suspicious_trading_timing"
+   ],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8937585:7132:7227",
+   "document_id": "cl-8937585",
+   "case": "Goldman v. Belden",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8937585/goldman-v-belden/",
+   "source_sha256": "48c3928970d94e9fc2dc85d988d8884fd0c4018e8eec99ffa20f3e1acf2e5a3e",
+   "start": 7132,
+   "end": 7227,
+   "text": "Goldman purchased 1,000 shares of the stock on August 26, 1982, at a price of $15.50 per share.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-7106641:8086:8454",
+   "document_id": "cl-7106641",
+   "case": "Gompper v. Visx, Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/7106641/gompper-v-visx-inc/",
+   "source_sha256": "8188cc3b54bb688bb254c5d2581b779b9faaa5d97a10d5cb88f8adcb443a4a1d",
+   "start": 8086,
+   "end": 8454,
+   "text": "At oral argument, plaintiffs\u2019 counsel characterized their position as follows: if the facts as pled give rise to a reasonable and warranted inference of scienter, then the court must accept this inference entirely, without consideration of competing negative inferences, even where, under the circumstances, those competing inferences may be equally or more plausible.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-372623:24433:24533",
+   "document_id": "cl-372623",
+   "case": "Commodity Futures Trading Commission v. Jack W. Savage",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/372623/commodity-futures-trading-commission-v-jack-w-savage/",
+   "source_sha256": "8599e1a959828096baf062caed9f107fbbc3c434095bdf951c98c881238a7f30",
+   "start": 24433,
+   "end": 24533,
+   "text": "Congress has since deleted the \u201cregistered under this Act\u201d language, Pub.L.No.95-405, \u00a7 10, 92 Stat.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8472291:1004:1191",
+   "document_id": "cl-8472291",
+   "case": "Eminence Capital, LLC v. Aspeon, Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/8472291/eminence-capital-llc-v-aspeon-inc/",
+   "source_sha256": "d2ad74304cca5660a75e9131ad85ab73339920c8f2874047c8a0dd6be8f4df4a",
+   "start": 1004,
+   "end": 1191,
+   "text": "Section 10(b) of the Securities Exchange Act and Rule 10b-5 promulgated thereunder prohibit the making of false statements of material fact relating to the purchase or sale of securities.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-6471230:20491:20695",
+   "document_id": "cl-6471230",
+   "case": "Noto v. 22nd Century Grp.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/6471230/noto-v-22nd-century-grp/",
+   "source_sha256": "bc5e130bfafa7310ceb29ebcb94b4a6aca9f263470406079f1929cf7eb3301f6",
+   "start": 20491,
+   "end": 20695,
+   "text": "Plaintiffs next contend that defendants had a duty to disclose\nthe article payments because defendants, in their SEC filings,\naffirmatively warned investors of the volatility of the Company\u2019s\nstock price.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-3066145:15512:15740",
+   "document_id": "cl-3066145",
+   "case": "Claude Reese v. Robert Malone",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/3066145/claude-reese-v-robert-malone/",
+   "source_sha256": "29b28f0143ff9a8975ca56795aae07ab77e032a5cd7d668210a95b6d77462995",
+   "start": 15512,
+   "end": 15740,
+   "text": "At the pleading stage, a complaint stating claims under Section 10(b) and Rule 10b-5 must satisfy the dual pleading requirements of Federal Rule of Civil Procedure 9(b) and the Private Securities Litigation Reform Act (\u201cPSLRA\u201d).",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-678564:67009:67289",
+   "document_id": "cl-678564",
+   "case": "In Re Worlds Of Wonder Securities Litigation",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/678564/in-re-worlds-of-wonder-securities-litigation/",
+   "source_sha256": "93933d57ec1b97d37de0182d2ad994a7255e8cb154a1e17211c8c806c7ba1add",
+   "start": 67009,
+   "end": 67289,
+   "text": "Shareholder Abercrombie started selling WOW shares (to raise cash for real estate improvements) after the announcement of large quarterly losses and, in total, still held onto eighty-six percent of her WOW stock (2,870,000 shares) at the time the corporation filed for bankruptcy.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-770687:25910:26234",
+   "document_id": "cl-770687",
+   "case": "Joan C. Howard v. Everex Systems, Inc., Steven L.W. Hui Michael C.Y. Wong Wong's International (Holdings) Limited Gatcombe Corp. N.V.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/770687/joan-c-howard-v-everex-systems-inc-steven-lw-hui-michael-cy-wong/",
+   "source_sha256": "d49e6e31766a97b77a3805015b388a430862de6ee2ad71936bf4a2994f47525f",
+   "start": 25910,
+   "end": 26234,
+   "text": "183 F.3d at 986 (\u201cAlthough unusual or suspicious stock sales by corporate insiders may constitute circumstantial evidence of scienter, insider trading is suspicious only when it is dramatically out of line with prior trading practices at times calculated to maximize the personal benefit from undisclosed inside information.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-3149038:25796:25908",
+   "document_id": "cl-3149038",
+   "case": "Costa Brava Partnership III LP v. Chinacast Education Corp.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/3149038/costa-brava-partnership-iii-lp-v-chinacast-education-corp/",
+   "source_sha256": "26df998b044d98bd33ee61aefa48110d3160e832dd95e3d8a114bc6593d97c7a",
+   "start": 25796,
+   "end": 25908,
+   "text": "The parties have likewise addressed their briefing to general agency law rather than that of a particular state.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-6471230:9509:9747",
+   "document_id": "cl-6471230",
+   "case": "Noto v. 22nd Century Grp.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/6471230/noto-v-22nd-century-grp/",
+   "source_sha256": "bc5e130bfafa7310ceb29ebcb94b4a6aca9f263470406079f1929cf7eb3301f6",
+   "start": 9509,
+   "end": 9747,
+   "text": "connection with the investigation, and, in 2016, Brodfuehrer traveled\nto Washington, D.C. to meet with the SEC. Brodfuehrer told CW2\nthat he feared that the investigation could cost Brodfuehrer his CPA\nlicense or lead to his imprisonment.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8472291:3944:4224",
+   "document_id": "cl-8472291",
+   "case": "Eminence Capital, LLC v. Aspeon, Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/8472291/eminence-capital-llc-v-aspeon-inc/",
+   "source_sha256": "d2ad74304cca5660a75e9131ad85ab73339920c8f2874047c8a0dd6be8f4df4a",
+   "start": 3944,
+   "end": 4224,
+   "text": "Generic allegations showing at most that Defendants engaged in a \u201chands on\u201d management style within the company will not give rise to a strong inference of conscious or deliberate recklessness without particularized allegations indicating involvement in or knowledge of the fraud.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-751844:14978:15225",
+   "document_id": "cl-751844",
+   "case": "Securities and Exchange Commission v. Robert J. McNulty George G. Handgis, Franklin D. Roberts, John M. Shanklin and W.N. Thompson, John M. Shanklin",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/751844/securities-and-exchange-commission-v-robert-j-mcnulty-george-g-handgis/",
+   "source_sha256": "a9cfb0da235fe88f54605dbc3e66105d14d80f27ff7429c6db2842ca5a961b48",
+   "start": 14978,
+   "end": 15225,
+   "text": "While he may not have known the precise details of the transactions McNulty sought to conceal, or the reason McNulty sought to conceal them, he knew that the disclosure forms he prepared and signed were inaccurate and omitted material information.",
+   "expected": [
+    "concealment"
+   ],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8925343:14252:14518",
+   "document_id": "cl-8925343",
+   "case": "Sirota v. Solitron Devices, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8925343/sirota-v-solitron-devices-inc/",
+   "source_sha256": "4d440774c1a73477dbf9bc42a81986670494f0013561790d63fac9ce194f991c",
+   "start": 14252,
+   "end": 14518,
+   "text": "Rather, the Supreme Court has stated, \u201cprovided the initial certification was proper .. . the claims of the class members would not need to be mooted or destroyed because subsequent events or the proof at trial had undermined the named plaintiffs\u2019 individual claims.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8499175:631:890",
+   "document_id": "cl-8499175",
+   "case": "West Virginia Investment Management Board v. Doral Financial Corp.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8499175/west-virginia-investment-management-board-v-doral-financial-corp/",
+   "source_sha256": "306613c0b2f2287126bc4e88032fd67339adbd8a468481663ccfb4c1a368b962",
+   "start": 631,
+   "end": 890,
+   "text": "Because of these audits and reports, plaintiffs allege, Doral was able to conceal substantial frauds, which ultimately required Doral to disclose that it had overstated its pre-tax income by $920 million and understated its debt by approximately $3.3 billion.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8442613:27015:27121",
+   "document_id": "cl-8442613",
+   "case": "Tongue v. Sanofi",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8442613/tongue-v-sanofi/",
+   "source_sha256": "353e250a7e48b5a01d67b0ee5620ee93d370d91503dd07b3d46393478b4bd220",
+   "start": 27015,
+   "end": 27121,
+   "text": "The record reflects, and the parties do not dispute, that Lemtrada\u2019s treatment effect was, in fact, large.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-1253901:3029:3259",
+   "document_id": "cl-1253901",
+   "case": "ECA, Local 134 IBEW Joint Pension Trust of Chicago v. JP Morgan Chase Co.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/1253901/eca-local-134-ibew-joint-pension-trust-of-chicago-v-jp-morgan-chase-co/",
+   "source_sha256": "02ff999a6a966e2e950aab6388be65e595d80dfcc8151d095c13bffa7cab7099",
+   "start": 3029,
+   "end": 3259,
+   "text": "Allegedly, the creation of Mahonia enabled Enron to conceal its debt from investors because Enron could report the cash flow from JPMC through Mahonia to Enron as revenue from prepaid commodity trades rather than as loan proceeds.",
+   "expected": [
+    "concealment"
+   ],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-6471230:5593:5756",
+   "document_id": "cl-6471230",
+   "case": "Noto v. 22nd Century Grp.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/6471230/noto-v-22nd-century-grp/",
+   "source_sha256": "bc5e130bfafa7310ceb29ebcb94b4a6aca9f263470406079f1929cf7eb3301f6",
+   "start": 5593,
+   "end": 5756,
+   "text": "2 The same year, Brodfuehrer repeatedly told CW1\nthat, because he had concerns about Sicignano\u2019s conduct, he was not\ncomfortable signing the Company\u2019s SEC filings.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-7106641:3955:4284",
+   "document_id": "cl-7106641",
+   "case": "Gompper v. Visx, Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/7106641/gompper-v-visx-inc/",
+   "source_sha256": "8188cc3b54bb688bb254c5d2581b779b9faaa5d97a10d5cb88f8adcb443a4a1d",
+   "start": 3955,
+   "end": 4284,
+   "text": "A securities fraud complaint must now \u201cspecify each statement alleged to have been misleading, the reason or reasons why the statement is misleading, and, if an allegation regarding the statement or omission is made on information and belief, the complaint shall state with particularity all facts on which that belief is formed.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-355114:20382:20537",
+   "document_id": "cl-355114",
+   "case": "Fed. Sec. L. Rep. P 96,351 Securities and Exchange Commission v. Commonwealth Chemical Securities, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/355114/fed-sec-l-rep-p-96351-securities-and-exchange-commission-v/",
+   "source_sha256": "fc4f42becf27567695b229d6b5425d3e4e84880d759d1f65a5e7ddf59c91767f",
+   "start": 20382,
+   "end": 20537,
+   "text": "If we ignore these transactions, all that is left is the sale of 500 shares at a small profit at the very beginning of the period of alleged manipulations.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8472291:549:936",
+   "document_id": "cl-8472291",
+   "case": "Eminence Capital, LLC v. Aspeon, Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/8472291/eminence-capital-llc-v-aspeon-inc/",
+   "source_sha256": "d2ad74304cca5660a75e9131ad85ab73339920c8f2874047c8a0dd6be8f4df4a",
+   "start": 549,
+   "end": 936,
+   "text": "All allegations in the complaint are taken as true and construed in the light most favorable to the plaintiff; however, as a result of the heightened pleading requirements of the Private Securities Litigation Reform Act (PSLRA), 15 U.S.C. \u00a7 78u-4(b), \u201cthe court must consider all reasonable inferences to be drawn from the allegations, including inferences unfavorable to the plaintiffs.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-770687:36860:37025",
+   "document_id": "cl-770687",
+   "case": "Joan C. Howard v. Everex Systems, Inc., Steven L.W. Hui Michael C.Y. Wong Wong's International (Holdings) Limited Gatcombe Corp. N.V.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/770687/joan-c-howard-v-everex-systems-inc-steven-lw-hui-michael-cy-wong/",
+   "source_sha256": "d49e6e31766a97b77a3805015b388a430862de6ee2ad71936bf4a2994f47525f",
+   "start": 36860,
+   "end": 37025,
+   "text": "Because the press release statements were derived from the financial statements, the arguments presented here are equally applicable to the press release statements.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-769619:18807:18985",
+   "document_id": "cl-769619",
+   "case": "In Re: Carter-Wallace, Inc. Securities Litigation",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/769619/in-re-carter-wallace-inc-securities-litigation/",
+   "source_sha256": "91920ed7aa646f560a042992249403a2d9e593139d5ba8e67afc7a1d1bf0fafd",
+   "start": 18807,
+   "end": 18985,
+   "text": "Here, by contrast, there can be no presumption that Carter-Wallace was aware of a statistically significant connection between Felbatol and aplastic anemia before August 1, 1994.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-3174020:20673:20830",
+   "document_id": "cl-3174020",
+   "case": "Jacksonville Police & Fire Pf v. Cvb Financial Corp",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/3174020/jacksonville-police-fire-pf-v-cvb-financial-corp/",
+   "source_sha256": "ea7492ab98a482f6372d6628de779f2d1154513130ff942e20172b3d75880eef",
+   "start": 20673,
+   "end": 20830,
+   "text": "Thus, the SAC adequately alleges that before May 10, 2010, CVB had been alerted to facts which \u201cwould cause serious doubts\u201d about Garrett\u2019s ability to repay.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8937585:37806:38174",
+   "document_id": "cl-8937585",
+   "case": "Goldman v. Belden",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8937585/goldman-v-belden/",
+   "source_sha256": "48c3928970d94e9fc2dc85d988d8884fd0c4018e8eec99ffa20f3e1acf2e5a3e",
+   "start": 37806,
+   "end": 38174,
+   "text": "Thus, the allegation that John Sykes sold a substantial portion of his common stock during the period when the Company was disseminating the allegedly misleading statements must be read in conjunction with the allegations that John Sykes, as a director and an officer of the Company, knew the undisclosed facts and caused the Company to make the challenged statements.",
+   "expected": [
+    "suspicious_trading_timing"
+   ],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-751844:14384:14601",
+   "document_id": "cl-751844",
+   "case": "Securities and Exchange Commission v. Robert J. McNulty George G. Handgis, Franklin D. Roberts, John M. Shanklin and W.N. Thompson, John M. Shanklin",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/751844/securities-and-exchange-commission-v-robert-j-mcnulty-george-g-handgis/",
+   "source_sha256": "a9cfb0da235fe88f54605dbc3e66105d14d80f27ff7429c6db2842ca5a961b48",
+   "start": 14384,
+   "end": 14601,
+   "text": "That McNulty and Thompson both refused to provide him with relevant information should have alerted Shanklin to the likelihood of material omissions and misrepresentations in the November 1990 filing that he prepared.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-1456832:17481:17799",
+   "document_id": "cl-1456832",
+   "case": "Rubke v. Capitol Bancorp Ltd.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/1456832/rubke-v-capitol-bancorp-ltd/",
+   "source_sha256": "776d9eeeb838253791645e2d95e89b285a52fd472eeabb00be69f5406f0c4e53",
+   "start": 17481,
+   "end": 17799,
+   "text": "Fourth, according to the First Amended Complaint, several references in the offer document and elsewhere to a preconceived \u201cplan\u201d to sell NCB shares to Capitol on the three year anniversary of NCB\u2019s operations misled investors into believing that they had a moral or legal obligation to tender their shares to Capitol.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8986164:19175:19443",
+   "document_id": "cl-8986164",
+   "case": "Ouaknine v. MacFarlane",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8986164/ouaknine-v-macfarlane/",
+   "source_sha256": "4f9dc82bea216c728e722edb897a4b669ca52af46a5d7e50418acfc821e4b382",
+   "start": 19175,
+   "end": 19443,
+   "text": "The complaint also pled a sufficient factual basis for the allegations of scienter with respect to the inducement of Ouaknine\u2019s assent to sell his shares in MacFarlane 95th and to accept in lieu of cash a nonrecourse promissory note backed only by Lockton Perry stock.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-9495090:14638:14812",
+   "document_id": "cl-9495090",
+   "case": "Jonathan Espy v. J2 Global, Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/9495090/jonathan-espy-v-j2-global-inc/",
+   "source_sha256": "54ae47398347c1444f562630b8220b30d583addc7dfb5641bd165372be609dd3",
+   "start": 14638,
+   "end": 14812,
+   "text": "In 2015, FE1\u2019s then-boss told him that van\nder Weijden\u2019s incentive package was based on the number\nof deals he brought in that closed, rather than the quality of\nthose deals.",
+   "expected": [
+    "concrete_personal_motive"
+   ],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-10657441:25517:25651",
+   "document_id": "cl-10657441",
+   "case": "Sneed v. Talphera, Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/10657441/sneed-v-talphera-inc/",
+   "source_sha256": "85ce29bfbe38334584f05f961e716e97d3f0366e8e382c8e05dbfdb2fa227354",
+   "start": 25517,
+   "end": 25651,
+   "text": "Second, that one employee told Angotti and Palmer that the\n\u201cTongue and Done\u201d slogan \u201coversimplified the use of a\n\f18 SNEED V. TALPHERA",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-1249351:8294:8483",
+   "document_id": "cl-1249351",
+   "case": "ATSI Communications, Inc. v. Shaar Fund, Ltd.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/1249351/atsi-communications-inc-v-shaar-fund-ltd/",
+   "source_sha256": "db84c051e80aeb7464f39cf283b3d8e59deaa3ab663a92ac41ca1ac5e18f5ebf",
+   "start": 8294,
+   "end": 8483,
+   "text": "The Purchase Agreement pursuant to which these securities were sold included two representations by Rose Glen that ATSI claims to be false on the same basis as the Levinson representations:",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-2651069:3615:3724",
+   "document_id": "cl-2651069",
+   "case": "Steginsky v. Xcelera Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/2651069/steginsky-v-xcelera-inc/",
+   "source_sha256": "6546a04962e10a1d27576130692e9fe882cd5495068f89384509653316ebb685",
+   "start": 3615,
+   "end": 3724,
+   "text": "In April 2011, plaintiff sold her 100,010 shares of Xcelera common stock to OFC pursuant to the tender offer.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-7040845:28498:28561",
+   "document_id": "cl-7040845",
+   "case": "Provenz v. Miller",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/7040845/provenz-v-miller/",
+   "source_sha256": "46e66f1759361785e5e88f3ad7cffbbf1ed1b9d555f2e1a3ccfc7e1b8ed76917",
+   "start": 28498,
+   "end": 28561,
+   "text": "Generally, scienter should not be resolved by summary judgment.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-8925343:31649:32020",
+   "document_id": "cl-8925343",
+   "case": "Sirota v. Solitron Devices, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8925343/sirota-v-solitron-devices-inc/",
+   "source_sha256": "4d440774c1a73477dbf9bc42a81986670494f0013561790d63fac9ce194f991c",
+   "start": 31649,
+   "end": 32020,
+   "text": "However, the recovery of any purchaser, exclusive of interest, shall not exceed the actual loss of that purchaser based on the market price of Solitron stock on October 31, 1979, that being the date on which the class was closed and following which no opt-out was authorized, or the actual loss based on actual selling price of the stock if sold prior to October 31,1979.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8694981:1137:1295",
+   "document_id": "cl-8694981",
+   "case": "Paige v. Magnum Hunter Resources Corp.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8694981/paige-v-magnum-hunter-resources-corp/",
+   "source_sha256": "829a4dc467cfe6d3d89ec12ea0b9ad3c7ed1b1aed088b9ed33090c043202dccf",
+   "start": 1137,
+   "end": 1295,
+   "text": "We assume the parties\u2019 familiarity with the facts and the record of prior proceedings, which we reference only as necessary to explain our decision to affirm.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-1253901:1576:1783",
+   "document_id": "cl-1253901",
+   "case": "ECA, Local 134 IBEW Joint Pension Trust of Chicago v. JP Morgan Chase Co.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/1253901/eca-local-134-ibew-joint-pension-trust-of-chicago-v-jp-morgan-chase-co/",
+   "source_sha256": "02ff999a6a966e2e950aab6388be65e595d80dfcc8151d095c13bffa7cab7099",
+   "start": 1576,
+   "end": 1783,
+   "text": "The facts preceding this appeal, including the precise nature of the allegations contained in the first and second amended complaints, have been exhaustively set forth in the district court\u2019s opinions below.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-769619:993:1126",
+   "document_id": "cl-769619",
+   "case": "In Re: Carter-Wallace, Inc. Securities Litigation",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/769619/in-re-carter-wallace-inc-securities-litigation/",
+   "source_sha256": "91920ed7aa646f560a042992249403a2d9e593139d5ba8e67afc7a1d1bf0fafd",
+   "start": 993,
+   "end": 1126,
+   "text": "The United States District Court for the Southern District of New York, Duffy, J., held that the complaint failed to allege scienter.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-770687:17785:17943",
+   "document_id": "cl-770687",
+   "case": "Joan C. Howard v. Everex Systems, Inc., Steven L.W. Hui Michael C.Y. Wong Wong's International (Holdings) Limited Gatcombe Corp. N.V.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/770687/joan-c-howard-v-everex-systems-inc-steven-lw-hui-michael-cy-wong/",
+   "source_sha256": "d49e6e31766a97b77a3805015b388a430862de6ee2ad71936bf4a2994f47525f",
+   "start": 17785,
+   "end": 17943,
+   "text": "Furthermore, the \u201cStrategic Plan\u201d listed various weaknesses of the company, including \u201clack of vertical accountability amongst staff\u2019 and \u201cno internal audits.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-1249351:39937:40239",
+   "document_id": "cl-1249351",
+   "case": "ATSI Communications, Inc. v. Shaar Fund, Ltd.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/1249351/atsi-communications-inc-v-shaar-fund-ltd/",
+   "source_sha256": "db84c051e80aeb7464f39cf283b3d8e59deaa3ab663a92ac41ca1ac5e18f5ebf",
+   "start": 39937,
+   "end": 40239,
+   "text": "The complaint alleges, on information and belief, a fraudulent misrepresentation by the Shaar Fund in promising, in the Securities Purchase Agreement, not to enter a short position prior to closing or cover a short position entered into prior to execution of the agreement using converted common stock.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-6471230:27959:28116",
+   "document_id": "cl-6471230",
+   "case": "Noto v. 22nd Century Grp.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/6471230/noto-v-22nd-century-grp/",
+   "source_sha256": "bc5e130bfafa7310ceb29ebcb94b4a6aca9f263470406079f1929cf7eb3301f6",
+   "start": 27959,
+   "end": 28116,
+   "text": "52 The district court\nfound that the complaint did not adequately allege a manipulative act\nor market activity sufficient to state a claim under those rules.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-9495090:9604:9809",
+   "document_id": "cl-9495090",
+   "case": "Jonathan Espy v. J2 Global, Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/9495090/jonathan-espy-v-j2-global-inc/",
+   "source_sha256": "54ae47398347c1444f562630b8220b30d583addc7dfb5641bd165372be609dd3",
+   "start": 9604,
+   "end": 9809,
+   "text": "Espy alleges that two J2 acquisitions and subsidiaries in\nparticular\u2014J2 Ireland and Everyday Health\u2014failed to\nperform and showed declines in revenue that were not\nreflected in J2\u2019s consolidated accounting.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-219976:15724:15853",
+   "document_id": "cl-219976",
+   "case": "Reese v. BP Exploration (Alaska) Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/219976/reese-v-bp-exploration-alaska-inc/",
+   "source_sha256": "c65c8f589a39553edd86938d7fbae03f6f99ac08eb58c2675dff1ee16a518df0",
+   "start": 15724,
+   "end": 15853,
+   "text": "That is sufficient to advance materially the litigation, and therefore certification of the interlocutory appeal was permissible.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-678564:66863:67004",
+   "document_id": "cl-678564",
+   "case": "In Re Worlds Of Wonder Securities Litigation",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/678564/in-re-worlds-of-wonder-securities-litigation/",
+   "source_sha256": "93933d57ec1b97d37de0182d2ad994a7255e8cb154a1e17211c8c806c7ba1add",
+   "start": 66863,
+   "end": 67004,
+   "text": "Director Howenstein \"sold only 50,000 shares before WOW's bankruptcy, though he possessed over 970,000\" shares at the time of the bankruptcy.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-7106641:11475:11679",
+   "document_id": "cl-7106641",
+   "case": "Gompper v. Visx, Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/7106641/gompper-v-visx-inc/",
+   "source_sha256": "8188cc3b54bb688bb254c5d2581b779b9faaa5d97a10d5cb88f8adcb443a4a1d",
+   "start": 11475,
+   "end": 11679,
+   "text": "In Yourish, plaintiffs claimed that defendants\u2019 statement that it knew it was not going to repeat some very heavy shipments was an admission that its earlier statements projecting strong sales were false.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-7035065:22181:22459",
+   "document_id": "cl-7035065",
+   "case": "San Leandro Emergency Medical Group Profit Sharing Plan v. Philip Morris Companies, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/7035065/san-leandro-emergency-medical-group-profit-sharing-plan-v-philip-morris/",
+   "source_sha256": "bd09b6d213ef1f6dfee6b818034d5c96385f76fb7a4426acc1d27ca56dea5b2a",
+   "start": 22181,
+   "end": 22459,
+   "text": "Second, this sole comment regarding the company\u2019s intent to focus on profits does not remotely compare to the situation in Time Warner, in which this Court noted that the company had \u201chyped\u201d a specific plan, thereby inducing investors to believe that alternatives were excluded.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-219976:27712:27860",
+   "document_id": "cl-219976",
+   "case": "Reese v. BP Exploration (Alaska) Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/219976/reese-v-bp-exploration-alaska-inc/",
+   "source_sha256": "c65c8f589a39553edd86938d7fbae03f6f99ac08eb58c2675dff1ee16a518df0",
+   "start": 27712,
+   "end": 27860,
+   "text": "It does not constitute fraud unless, when the promise was made, the defendant secretly intended not to perform or knew that he could not perform.\u201d);",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8442613:10449:10534",
+   "document_id": "cl-8442613",
+   "case": "Tongue v. Sanofi",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8442613/tongue-v-sanofi/",
+   "source_sha256": "353e250a7e48b5a01d67b0ee5620ee93d370d91503dd07b3d46393478b4bd220",
+   "start": 10449,
+   "end": 10534,
+   "text": "The dossier is scheduled to be submitted to FDA review in the second quarter of 2012.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-3066145:50330:50417",
+   "document_id": "cl-3066145",
+   "case": "Claude Reese v. Robert Malone",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/3066145/claude-reese-v-robert-malone/",
+   "source_sha256": "29b28f0143ff9a8975ca56795aae07ab77e032a5cd7d668210a95b6d77462995",
+   "start": 50330,
+   "end": 50417,
+   "text": "D. Annual Report Statement Regarding Compliance with Environmental Laws and Regulations",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-8916309:6222:6477",
+   "document_id": "cl-8916309",
+   "case": "Rolf v. Blyth, Eastman Dillon & Co.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8916309/rolf-v-blyth-eastman-dillon-co/",
+   "source_sha256": "4bcfbb13201f498557868cf976a7191f7f522f1cf32086b1a433756a2241fd82",
+   "start": 6222,
+   "end": 6477,
+   "text": "\u201c . . . before [a party] can be held liable as an aider and abetter, there must be a showing that [such a party]: (a) knew of the investment adviser-client relationship; (b) had knowledge of the fraud; and (c) acted in concert with the investment adviser.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-7031508:6750:6988",
+   "document_id": "cl-7031508",
+   "case": "Acito v. IMCERA Group, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/7031508/acito-v-imcera-group-inc/",
+   "source_sha256": "b5ca64813fc3755d0cfa23faf54ac58c0a5635731bb2417c446b10b6bb0d42e7",
+   "start": 6750,
+   "end": 6988,
+   "text": "Plaintiffs also alleged that insiders benefitted from their knowledge of this material, adverse information and the false statements concerning IMCERA\u2019s future because the inflated share price increased defendants\u2019 executive compensation.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-570490:6611:6733",
+   "document_id": "cl-570490",
+   "case": "John A. Healey, Michael S. Press v. Chelsea Resources, Ltd., Dominick & Dominick Securities, Inc. And Dominick & Dominick, Incorporated",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/570490/john-a-healey-michael-s-press-v-chelsea-resources-ltd-dominick/",
+   "source_sha256": "b889f6958b176314e390860b3d1011317ebb65be6360714f3e3b4b46427b6a69",
+   "start": 6611,
+   "end": 6733,
+   "text": "He told Healey that he had not made any independent verification of the technical and financial data in regard to Chelsea.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-3174020:4923:5063",
+   "document_id": "cl-3174020",
+   "case": "Jacksonville Police & Fire Pf v. Cvb Financial Corp",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/3174020/jacksonville-police-fire-pf-v-cvb-financial-corp/",
+   "source_sha256": "ea7492ab98a482f6372d6628de779f2d1154513130ff942e20172b3d75880eef",
+   "start": 4923,
+   "end": 5063,
+   "text": "Wright told the Board that Garrett had pleaded with CVB for more time to resolve the loan situation, but that no agreement had been reached.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8986164:21814:21975",
+   "document_id": "cl-8986164",
+   "case": "Ouaknine v. MacFarlane",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8986164/ouaknine-v-macfarlane/",
+   "source_sha256": "4f9dc82bea216c728e722edb897a4b669ca52af46a5d7e50418acfc821e4b382",
+   "start": 21814,
+   "end": 21975,
+   "text": "As to MacFarlane Development, we affirm the dismissal of these claims because the amended complaint did not adequately link it to the alleged misrepresentations.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-10657441:9699:9881",
+   "document_id": "cl-10657441",
+   "case": "Sneed v. Talphera, Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/10657441/sneed-v-talphera-inc/",
+   "source_sha256": "85ce29bfbe38334584f05f961e716e97d3f0366e8e382c8e05dbfdb2fa227354",
+   "start": 9699,
+   "end": 9881,
+   "text": "Talphera had repeatedly warned investors\nabout the risk of such a letter, even though the PRC had\nworked with the FDA in trying to ensure its marketing\ncomplied with FDA regulations.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-7031508:21582:21804",
+   "document_id": "cl-7031508",
+   "case": "Acito v. IMCERA Group, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/7031508/acito-v-imcera-group-inc/",
+   "source_sha256": "b5ca64813fc3755d0cfa23faf54ac58c0a5635731bb2417c446b10b6bb0d42e7",
+   "start": 21582,
+   "end": 21804,
+   "text": "The fact that the other defendants did not sell their shares during the relevant class period undermines plaintiffs\u2019 claim that defendants delayed notifying the public \u201cso that they could sell their stock at a huge profit.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-1249351:33735:33842",
+   "document_id": "cl-1249351",
+   "case": "ATSI Communications, Inc. v. Shaar Fund, Ltd.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/1249351/atsi-communications-inc-v-shaar-fund-ltd/",
+   "source_sha256": "db84c051e80aeb7464f39cf283b3d8e59deaa3ab663a92ac41ca1ac5e18f5ebf",
+   "start": 33735,
+   "end": 33842,
+   "text": "912 F.2d 897, 902 (7th Cir.1990) (\u201c[T]he value of a company is rarely constant over an entire year .... \u201d).",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-372623:43594:43769",
+   "document_id": "cl-372623",
+   "case": "Commodity Futures Trading Commission v. Jack W. Savage",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/372623/commodity-futures-trading-commission-v-jack-w-savage/",
+   "source_sha256": "8599e1a959828096baf062caed9f107fbbc3c434095bdf951c98c881238a7f30",
+   "start": 43594,
+   "end": 43769,
+   "text": "That such transactions shall be made in accordance with such rules and regulations as the Commission may promulgate regarding the manner of the execution of such transactions.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-7031508:20292:20454",
+   "document_id": "cl-7031508",
+   "case": "Acito v. IMCERA Group, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/7031508/acito-v-imcera-group-inc/",
+   "source_sha256": "b5ca64813fc3755d0cfa23faf54ac58c0a5635731bb2417c446b10b6bb0d42e7",
+   "start": 20292,
+   "end": 20454,
+   "text": "Between December 17, 1991 and January 8, 1992 Kennedy exercised his options and sold approximately 350,000 shares in accordance with the November 14 announcement.",
+   "expected": [
+    "suspicious_trading_timing"
+   ],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-6471230:2463:2630",
+   "document_id": "cl-6471230",
+   "case": "Noto v. 22nd Century Grp.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/6471230/noto-v-22nd-century-grp/",
+   "source_sha256": "bc5e130bfafa7310ceb29ebcb94b4a6aca9f263470406079f1929cf7eb3301f6",
+   "start": 2463,
+   "end": 2630,
+   "text": "JOHN A. TUCKER (Jonathan H. Friedman, on the\nbrief), Foley & Lardner LLP, Jacksonville, FL, New\nYork, NY; Charles C. Ritter, Jr., on the brief, Duke,\n\f3 No. 21-0347-cv",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-1456832:13049:13227",
+   "document_id": "cl-1456832",
+   "case": "Rubke v. Capitol Bancorp Ltd.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/1456832/rubke-v-capitol-bancorp-ltd/",
+   "source_sha256": "776d9eeeb838253791645e2d95e89b285a52fd472eeabb00be69f5406f0c4e53",
+   "start": 13049,
+   "end": 13227,
+   "text": "Similarly, Rubke\u2019s allegations that JMP\u2019s prior relationship with Capitol should have alerted Capitol to the investment bank\u2019s biases do not adequately allege subjective falsity.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-7040845:29832:30161",
+   "document_id": "cl-7040845",
+   "case": "Provenz v. Miller",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/7040845/provenz-v-miller/",
+   "source_sha256": "46e66f1759361785e5e88f3ad7cffbbf1ed1b9d555f2e1a3ccfc7e1b8ed76917",
+   "start": 29832,
+   "end": 30161,
+   "text": "As we have explained, \u201creckless\u201d conduct involves \u201c \u2018not merely simple, or even inexcusable negligence, but an extreme departure from the standards of ordinary care, and which presents a danger of misleading buyers or sellers that is either known to the defendant or is so obvious that the actor must have been aware of it/ \u201d Id.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-7035065:36315:36569",
+   "document_id": "cl-7035065",
+   "case": "San Leandro Emergency Medical Group Profit Sharing Plan v. Philip Morris Companies, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/7035065/san-leandro-emergency-medical-group-profit-sharing-plan-v-philip-morris/",
+   "source_sha256": "bd09b6d213ef1f6dfee6b818034d5c96385f76fb7a4426acc1d27ca56dea5b2a",
+   "start": 36315,
+   "end": 36569,
+   "text": "Plaintiffs claim that Philip Morris issued $700 million of debt securities and defendant Maxwell sold substantial amounts of his stock during the class period on terms far more favorable than would have been available had defendants made full disclosure.",
+   "expected": [
+    "suspicious_trading_timing"
+   ],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-372623:26361:26434",
+   "document_id": "cl-372623",
+   "case": "Commodity Futures Trading Commission v. Jack W. Savage",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/372623/commodity-futures-trading-commission-v-jack-w-savage/",
+   "source_sha256": "8599e1a959828096baf062caed9f107fbbc3c434095bdf951c98c881238a7f30",
+   "start": 26361,
+   "end": 26434,
+   "text": "The 1978 amendments deleted a requirement identical to the one in section",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-570490:33674:33881",
+   "document_id": "cl-570490",
+   "case": "John A. Healey, Michael S. Press v. Chelsea Resources, Ltd., Dominick & Dominick Securities, Inc. And Dominick & Dominick, Incorporated",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/570490/john-a-healey-michael-s-press-v-chelsea-resources-ltd-dominick/",
+   "source_sha256": "b889f6958b176314e390860b3d1011317ebb65be6360714f3e3b4b46427b6a69",
+   "start": 33674,
+   "end": 33881,
+   "text": "the trial testimony that prior to commencing the suit, Healey told McAlister that he was considering suing Dominick in anticipation that it would settle in order to avoid having its \u201cgood name smeared,\u201d (Tr.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-1253901:42110:42385",
+   "document_id": "cl-1253901",
+   "case": "ECA, Local 134 IBEW Joint Pension Trust of Chicago v. JP Morgan Chase Co.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/1253901/eca-local-134-ibew-joint-pension-trust-of-chicago-v-jp-morgan-chase-co/",
+   "source_sha256": "02ff999a6a966e2e950aab6388be65e595d80dfcc8151d095c13bffa7cab7099",
+   "start": 42110,
+   "end": 42385,
+   "text": "To be sure, misclassification of assets does matter (as Plaintiffs point out, it has implications for ratio analysis), but the tenor of the SAC is that JPMC knew that the prepays were worthless all along \u2014 an argument that is not only implausible, but also counter-intuitive.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-570490:3833:4174",
+   "document_id": "cl-570490",
+   "case": "John A. Healey, Michael S. Press v. Chelsea Resources, Ltd., Dominick & Dominick Securities, Inc. And Dominick & Dominick, Incorporated",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/570490/john-a-healey-michael-s-press-v-chelsea-resources-ltd-dominick/",
+   "source_sha256": "b889f6958b176314e390860b3d1011317ebb65be6360714f3e3b4b46427b6a69",
+   "start": 3833,
+   "end": 4174,
+   "text": "He resigned from the Chelsea board in May 1988, and in September 1988 brought the present action principally under the 1933 Act and 1934 Act, alleging that Chelsea and the Dominick Companies had misrepresented to him both the true financial condition of Chelsea and the purposes for which the proceeds of the private placement would be used.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-1253901:40788:41010",
+   "document_id": "cl-1253901",
+   "case": "ECA, Local 134 IBEW Joint Pension Trust of Chicago v. JP Morgan Chase Co.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/1253901/eca-local-134-ibew-joint-pension-trust-of-chicago-v-jp-morgan-chase-co/",
+   "source_sha256": "02ff999a6a966e2e950aab6388be65e595d80dfcc8151d095c13bffa7cab7099",
+   "start": 40788,
+   "end": 41010,
+   "text": "SAB No. 99, while alluding to market reactions as a valid consideration in analyzing materiality, warned that market volatility alone is \u201ctoo blunt an instrument to be depended on in considering whether a fact is material.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-3066145:24393:24738",
+   "document_id": "cl-3066145",
+   "case": "Claude Reese v. Robert Malone",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/3066145/claude-reese-v-robert-malone/",
+   "source_sha256": "29b28f0143ff9a8975ca56795aae07ab77e032a5cd7d668210a95b6d77462995",
+   "start": 24393,
+   "end": 24738,
+   "text": "And while the spill itself certainly raised public skepticism with respect to BP\u2019s pipeline maintenance and corrosion monitoring practices, disclosure of the fact that the company ignored troubling warning signs may have altered the \u201ctotal mix\u201d of information available to investors, who depend upon BP\u2019s management team to make sound decisions.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-10657441:9243:9364",
+   "document_id": "cl-10657441",
+   "case": "Sneed v. Talphera, Inc.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/10657441/sneed-v-talphera-inc/",
+   "source_sha256": "85ce29bfbe38334584f05f961e716e97d3f0366e8e382c8e05dbfdb2fa227354",
+   "start": 9243,
+   "end": 9364,
+   "text": "Talphera ceased using the \u201cTongue and Done\u201d slogan\nafter receiving a warning letter from the FDA dated\nFebruary 11, 2021.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-7040845:36571:36784",
+   "document_id": "cl-7040845",
+   "case": "Provenz v. Miller",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/7040845/provenz-v-miller/",
+   "source_sha256": "46e66f1759361785e5e88f3ad7cffbbf1ed1b9d555f2e1a3ccfc7e1b8ed76917",
+   "start": 36571,
+   "end": 36784,
+   "text": "Although Ludvigson sold only 3,265 shares during the class period, Ludvigson made many of the allegedly false and misleading statements to the analysts during the April 25, 1991 and July 31, 1991 conference calls.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8937585:39639:39928",
+   "document_id": "cl-8937585",
+   "case": "Goldman v. Belden",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8937585/goldman-v-belden/",
+   "source_sha256": "48c3928970d94e9fc2dc85d988d8884fd0c4018e8eec99ffa20f3e1acf2e5a3e",
+   "start": 39639,
+   "end": 39928,
+   "text": "Hence, even if the court was correct that John Sykes\u2019s motivation in selling his stock was to fund retirement activities, plaintiff would doubtless argue that the desire to sell the stock to fund retirement was an incentive for John Sykes to cause the making of inflationary misstatements.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-771508:2421:2620",
+   "document_id": "cl-771508",
+   "case": "Mordechai Gurary v. Isaac Winehouse and Isaac Winehouse, Doing Business as Wall & Broad Equities, Nu-Tech Bio-Med, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/771508/mordechai-gurary-v-isaac-winehouse-and-isaac-winehouse-doing-business-as/",
+   "source_sha256": "37a44388e864eba3a565bd6e48a600bbca32519de60374f1cd6f2864b1a4b06b",
+   "start": 2421,
+   "end": 2620,
+   "text": "This litigation arose out of an alleged scheme by defendant Winehouse in which Winehouse allegedly organized a \u201ccartel\u201d to purchase a percentage of Nu-Tech convertible stock in the names of nominees.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-751844:13102:13204",
+   "document_id": "cl-751844",
+   "case": "Securities and Exchange Commission v. Robert J. McNulty George G. Handgis, Franklin D. Roberts, John M. Shanklin and W.N. Thompson, John M. Shanklin",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/751844/securities-and-exchange-commission-v-robert-j-mcnulty-george-g-handgis/",
+   "source_sha256": "a9cfb0da235fe88f54605dbc3e66105d14d80f27ff7429c6db2842ca5a961b48",
+   "start": 13102,
+   "end": 13204,
+   "text": "and McNulty allegedly told him that the transfer\u2019s purpose was to fund deposits on real estate leases.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-771508:2666:2782",
+   "document_id": "cl-771508",
+   "case": "Mordechai Gurary v. Isaac Winehouse and Isaac Winehouse, Doing Business as Wall & Broad Equities, Nu-Tech Bio-Med, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/771508/mordechai-gurary-v-isaac-winehouse-and-isaac-winehouse-doing-business-as/",
+   "source_sha256": "37a44388e864eba3a565bd6e48a600bbca32519de60374f1cd6f2864b1a4b06b",
+   "start": 2666,
+   "end": 2782,
+   "text": "securities firms to become market makers in Nu-Tech common stock, and then proceeded to sell the common stock short,",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-1456832:27242:27325",
+   "document_id": "cl-1456832",
+   "case": "Rubke v. Capitol Bancorp Ltd.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/1456832/rubke-v-capitol-bancorp-ltd/",
+   "source_sha256": "776d9eeeb838253791645e2d95e89b285a52fd472eeabb00be69f5406f0c4e53",
+   "start": 27242,
+   "end": 27325,
+   "text": "Thus, she has not properly alleged the falsity of these statements under the PSLRA.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-7040845:13406:13610",
+   "document_id": "cl-7040845",
+   "case": "Provenz v. Miller",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/7040845/provenz-v-miller/",
+   "source_sha256": "46e66f1759361785e5e88f3ad7cffbbf1ed1b9d555f2e1a3ccfc7e1b8ed76917",
+   "start": 13406,
+   "end": 13610,
+   "text": "In addition, plaintiffs contend that this agreement was subject to another material contingency \u2014 set out in a \u201cside letter\u201d\u2014 which stated that MIPS was required to ship deliverables by December 31, 1991.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-771508:5351:5665",
+   "document_id": "cl-771508",
+   "case": "Mordechai Gurary v. Isaac Winehouse and Isaac Winehouse, Doing Business as Wall & Broad Equities, Nu-Tech Bio-Med, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/771508/mordechai-gurary-v-isaac-winehouse-and-isaac-winehouse-doing-business-as/",
+   "source_sha256": "37a44388e864eba3a565bd6e48a600bbca32519de60374f1cd6f2864b1a4b06b",
+   "start": 5351,
+   "end": 5665,
+   "text": "Six days later, Gurary, in a conference call arranged by an intermediary, spoke directly with Wine-house, who allegedly admitted to him that he deliberately had shorted the stock to drive the price down, that he intended to continue, and advised Gurary to sell his shares because the price would drop to \u201ca dollar.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-8937585:18044:18122",
+   "document_id": "cl-8937585",
+   "case": "Goldman v. Belden",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8937585/goldman-v-belden/",
+   "source_sha256": "48c3928970d94e9fc2dc85d988d8884fd0c4018e8eec99ffa20f3e1acf2e5a3e",
+   "start": 18044,
+   "end": 18122,
+   "text": "In Denton, the complaint had incorporated by reference the contract sued upon.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "keyword"
+  },
+  {
+   "id": "cl-8478222:6717:6911",
+   "document_id": "cl-8478222",
+   "case": "Public Employees Retirement Ass'n v. Pricewaterhousecoopers LLP",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8478222/public-employees-retirement-assn-v-pricewaterhousecoopers-llp/",
+   "source_sha256": "2700036750a6307d7fe459b1672c85d4474dd06d9a1c6111e3ac942beb3c2e5d",
+   "start": 6717,
+   "end": 6911,
+   "text": "In this context, prejudice \u201crefers to a lack of sufficiency of notice or a lack of sufficient opportunity to prepare armed with the knowledge that the prior *745ruling is not deemed controlling.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-372623:25269:25391",
+   "document_id": "cl-372623",
+   "case": "Commodity Futures Trading Commission v. Jack W. Savage",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/372623/commodity-futures-trading-commission-v-jack-w-savage/",
+   "source_sha256": "8599e1a959828096baf062caed9f107fbbc3c434095bdf951c98c881238a7f30",
+   "start": 25269,
+   "end": 25391,
+   "text": "The fact that Congress deleted \u201cregistered under this Act\u201d might suggest that a gap in the law existed prior to amendment.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-355114:40436:40563",
+   "document_id": "cl-355114",
+   "case": "Fed. Sec. L. Rep. P 96,351 Securities and Exchange Commission v. Commonwealth Chemical Securities, Inc.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/355114/fed-sec-l-rep-p-96351-securities-and-exchange-commission-v/",
+   "source_sha256": "fc4f42becf27567695b229d6b5425d3e4e84880d759d1f65a5e7ddf59c91767f",
+   "start": 40436,
+   "end": 40563,
+   "text": "As of 1961, the SEC had made four unsuccessful efforts to have the 1933 and 1934 acts amended to correspond with the 1940 acts.",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "random"
+  },
+  {
+   "id": "cl-8694981:14437:14682",
+   "document_id": "cl-8694981",
+   "case": "Paige v. Magnum Hunter Resources Corp.",
+   "circuit": "2",
+   "source_url": "https://www.courtlistener.com/opinion/8694981/paige-v-magnum-hunter-resources-corp/",
+   "source_sha256": "829a4dc467cfe6d3d89ec12ea0b9ad3c7ed1b1aed088b9ed33090c043202dccf",
+   "start": 14437,
+   "end": 14682,
+   "text": "See Acito v. IMCERA Grp., Inc., 47 F.3d 47, 54 (2d Cir.1995) (holding that selling stock, by itself, insufficient to plead scienter, absent allegations that \"stock sales were \u2018unusual\u2019 \u201d); accord Rothman v. Gregor, 220 F.3d 81, 94 (2d Cir.2000).",
+   "expected": [],
+   "split": "test_c",
+   "stratum": "targeted"
+  },
+  {
+   "id": "cl-770687:30763:30967",
+   "document_id": "cl-770687",
+   "case": "Joan C. Howard v. Everex Systems, Inc., Steven L.W. Hui Michael C.Y. Wong Wong's International (Holdings) Limited Gatcombe Corp. N.V.",
+   "circuit": "9",
+   "source_url": "https://www.courtlistener.com/opinion/770687/joan-c-howard-v-everex-systems-inc-steven-lw-hui-michael-cy-wong/",
+   "source_sha256": "d49e6e31766a97b77a3805015b388a430862de6ee2ad71936bf4a2994f47525f",
+   "start": 30763,
+   "end": 30967,
+   "text": "Plaintiff sued Wong\u2019s International and Gatcombe under \u00a7\u00a7 10(b) and 20(a) on the basis that they sold Everex stock after Hui allegedly tipped Wong, who was a director of Wong\u2019s International and Gatcombe.",
+   "expected": [
+    "suspicious_trading_timing"
+   ],
+   "split": "test_c",
    "stratum": "targeted"
   }
  ]

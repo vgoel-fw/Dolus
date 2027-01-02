@@ -124,23 +124,24 @@ python3 scripts/signals.py facts.txt --statute 10b --circuit 9
 
 ## Eval set
 
-`data/signal_eval_real.json` holds 370 real sentences from 102 CourtListener opinions, 50 positive, labeled by signal. A sentence counts as positive only when it states an alleged or found fact about the parties. Legal standards, other cases and "the complaint does not plead..." count as negative, and those make up most of the hard cases. Each item stores its offsets and the opinion's sha256, so the eval won't run if the source text changes. Labels are one labeler's (not an attorney's).
+`data/signal_eval_real.json` holds 480 real sentences from 137 CourtListener opinions, 62 positive, labeled by signal. A sentence counts as positive only when it states an alleged or found fact about the parties. Legal standards, other cases and "the complaint does not plead..." count as negative, and those make up most of the hard cases. Each item stores its offsets and the opinion's sha256, so the eval won't run if the source text changes. Labels are one labeler's (not an attorney's).
 
-It is split by opinion into three sets. **dev** (Zucco, Daou, Novak) is the only one the rules were tuned on. **test** (Nguyen, Prodanova, South Ferry, Silicon Graphics, Metzler, Kalnit) and **test_b** were never used for tuning. test_b is the newest: 180 sentences from 93 later-harvested opinions, picked from random, keyword and targeted strata, and labeled blind to the detector's output.
+It is split by opinion into four sets. **dev** (3 opinions) and **dev_b** (180 sentences from 93 later opinions, labeled blind) are what the rules were tuned on. **test** (6 opinions) and **test_c** (110 sentences from 35 opinions no other set uses, labeled blind) were never used for tuning.
 
 | | n / positives | Precision | Recall | F1 | False alarms on negatives |
 | --- | --- | --- | --- | --- | --- |
-| dev | 81 / 9 | 0.91 | 1.00 | 0.95 | 1% |
-| test | 109 / 17 | 0.55 | 0.33 | 0.41 | 5% |
-| test_b (blind) | 180 / 24 | 0.36 | 0.20 | 0.26 | 5% |
+| dev | 81 / 9 | 0.83 | 1.00 | 0.91 | 3% |
+| dev_b (tuned on) | 180 / 24 | 0.83 | 1.00 | 0.91 | 3% |
+| test (never tuned) | 109 / 17 | 0.59 | 0.56 | 0.57 | 8% |
+| test_c (never tuned, blind) | 110 / 12 | 0.41 | 0.58 | 0.48 | 10% |
 
-**What it shows:** the detector is much better on the opinions it was tuned on than on new ones. Its worst gap is insider sales stated alone, such as "Murphy sold 61,000 shares", which it misses unless a disclosure is nearby, though the labels count them. Those are 11 of the 19 misses on test_b. CI holds the test and test_b scores as regression floors, and the full build recipe, scoring and next steps are in [docs/SIGNALS.md](docs/SIGNALS.md#evaluation).
+**What it shows:** the detector's main gap was insider sales stated on their own, such as "Murphy sold 61,000 shares". On dev_b, scored before the fix as a held-out set, F1 was 0.26. After the fix the never-tuned `test` set went from 0.41 to 0.57, and fresh blind `test_c` scored 0.48. The drop from 0.91 on tuned data to 0.48 on fresh data is the overfitting you should expect from small hand-built rules. CI holds the test and test_c scores as regression floors. The full build recipe, scoring and remaining errors are in [docs/SIGNALS.md](docs/SIGNALS.md#evaluation).
 
 ```bash
 python3 scripts/evaluate_signals.py
 ```
 
-Limits: one labeler, not an attorney review. Labels are per sentence, so patterns spread across sentences are undercounted. 24 positives on test_b is still small, so read the counts and not just the ratios.
+Limits: one labeler, not an attorney review. Labels are per sentence, so patterns spread across sentences are undercounted. 12 positives on test_c is small, so read the counts and not just the ratios.
 
 **66 tests pass**, covering quote integrity, source checksums, retrieval, signal rules and separation from outcome statistics. None of this establishes that scienter is or isn't adequately pleaded.
 

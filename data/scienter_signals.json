@@ -18,7 +18,13 @@
   "\\bno (?:factual )?allegations? (?:that|of)\\b",
   "\\bnothing in the complaint\\b",
   "\\bwithout particularized allegations\\b",
-  "\\bfor (?:\\S+ ){0,4}to raise an inference\\b"
+  "\\bfor (?:\\S+ ){0,4}to raise an inference\\b",
+  "\\bundercut(?:s)? the inference\\b",
+  "\\bmuch less that\\b",
+  "\\bknew or (?:recklessly )?disregarded\\b",
+  "\\bplaintiffs? (?:must )?(?:specifically )?plead\\b",
+  "\\b\\d+ (?:U\\.S\\.|F\\.\\s?(?:2d|3d|4th)|S\\.\\s?Ct\\.) (?:at )?\\d+\\b",
+  "\\bthe (?:district )?court (?:recognized|noted|observed)\\b"
  ],
  "signals": [
   {
@@ -193,10 +199,13 @@
      "knew (?:that )?the contrary",
      "when,? in reality",
      "(?:stated|said|assured|represented|presented|told) (?:\\S+ ){0,25}(?:while|when|although) (?:\\S+ ){0,3}(?:allegedly )?(?:knew|was aware|were aware|had been told)",
-     "(?:was|were) aware (?:of|that) (?:\\S+ ){0,20}based on"
+     "(?:was|were) aware (?:of|that) (?:\\S+ ){0,20}based on",
+     "(?:told|said|wrote|admitted|emailed) (?:\\S+ ){0,4}(?:that )?[\\\"\u201c]?(?:\\[?w\\]?e|I) (?:really |simply )?(?:don.t|do not|did not|didn.t|don\u2019t) (?:even )?know"
     ],
     "internal_finding": [
-     "(?:internal )?(?:reports?|data|memos?|emails?|studies|study|records?) (?:demonstrated|showed|revealed|reflected|indicated|established)"
+     "(?:internal )?(?:reports?|data|memos?|emails?|studies|study|records?) (?:demonstrated|showed|revealed|reflected|indicated|established)",
+     "(?:who )?received (?:\\S+ ){0,2}(?:internal )?(?:reports?|data|memos?) (?:showing|indicating|demonstrating|reflecting)",
+     "relying on (?:an |the )?internal (?:position paper|memo|report|document|email)"
     ],
     "statement": [
      "(?:publicly )?(?:stated|assured|represented|reaffirmed|reiterated|touted|told (?:investors|analysts|the market))",
@@ -258,7 +267,9 @@
      "despite (?:being told|being warned|the warnings?|knowing|receiving|internal)",
      "nonetheless (?:told|assured|reaffirmed|stated|represented)",
      "(?:days|weeks) after (?:receiving|being (?:told|warned)|the (?:warning|complaint|report))",
-     "despite (?:the |these |those )?(?:issues|problems|reports|complaints|warnings|concerns|red flags)"
+     "despite (?:the |these |those )?(?:issues|problems|reports|complaints|warnings|concerns|red flags)",
+     "(?:was|were) warned (?:\\S+ ){0,14}(?:before|prior to) the (?:press release|announcement|earnings|call|statement)",
+     "(?:days|weeks) (?:before|prior to) the (?:press release|statement|call|announcement)\\s(?:\\S+ ){0,10}(?:was|were) (?:warned|told|informed)"
     ]
    },
    "rule": {
@@ -341,6 +352,14 @@
     "amount": [
      "\\d+(?:\\.\\d+)? ?(?:%|percent) of (?:his|her|their|its)? ?(?:holdings|shares|stake|position)",
      "(?:unusual|unprecedented|out of line|dramatically) (?:\\S+ ){0,3}(?:sales|trading)"
+    ],
+    "insider_sale": [
+     "(?:CEO|CFO|COO|chief \\S+ officer|president|vice president|director|officer|executive|founder|chairman|insider|defendant|manager)s?\\s(?:\\S+ ){0,10}(?:sold|sell|selling)\\b",
+     "(?:sales|sale) (?:by|of) (?:\\S+ ){0,5}(?:officers?|defendants?|insiders?|executives?|directors?|founders?)",
+     "(?-i:[A-Z][a-z]+)(?:\\s(?-i:[A-Z]\\.?|[A-Z][a-z]+))?,? (?:\\S+ ){0,16}?(?:sold|sold off)\\s(?:approximately |roughly |about |over |nearly |a total of |more than )?(?:[\\d,]{4,}|\\$[\\d,.]+|\\d+(?:\\.\\d+)?%|\\d+ percent|one-(?:fourth|third|half)|two-thirds|all of)",
+     "(?-i:[A-Z][a-z]+) made (?:\\S+ ){0,3}sales? of [\\d,]+ shares",
+     "\\bI (?:sold|dumped) (?:all )?my (?:stock|shares)",
+     "(?:sold|selling) (?:their|his|her) (?:own )?(?:shares|stock|holdings)"
     ]
    },
    "rule": {
@@ -358,7 +377,12 @@
      "from": "trade",
      "to": "anchor",
      "max_days": 120
-    }
+    },
+    "partial_alternatives": [
+     [
+      "insider_sale"
+     ]
+    ]
    },
    "prototypes": [
     "The CFO sold 70 percent of his holdings two weeks before the company disclosed the restatement.",
@@ -383,6 +407,13 @@
      "label": "Metzler Inv. GMBH v. Corinthian Colls., Inc., 540 F.3d 1049 (9th Cir. 2008)",
      "point": "insider sales context"
     }
+   ],
+   "exclude": [
+    "\\b(?:plaintiffs?|appellees?|appellants?|pension funds?|retirement system|investors?|purchasers?|class members|shareholders)\\b(?:\\S+ ){0,22}(?:sold|sell)\\b",
+    "\\bwarrants\\b",
+    "\\bplants\\b",
+    "\\bwhether\\b(?:\\S+ ){0,10}(?:sold|sell)\\b",
+    "\\bwould have (?:sold|sell)\\b"
    ]
   },
   {
@@ -612,9 +643,12 @@
      "(?:don'?t|do not|never) put (?:this|it|anything) in writing",
      "(?:keep|kept) (?:this|it) (?:quiet|off the record|between us)",
      "(?:misled|lied to|withheld (?:\\S+ ){0,3}from) (?:the )?(?:auditors?|board|audit committee|regulators?|sec)",
-     "concealed",
-     "hid (?:the|its|his|her|their)",
-     "ephemeral messag(?:es|ing)"
+     "ephemeral messag(?:es|ing)",
+     "concealed (?:\\S+ ){0,8}from (?:the )?(?:auditors?|board|audit committee|regulators?|sec|investors?|public)",
+     "hid (?:the|its|his|her|their) (?:\\S+ ){0,4}from",
+     "(?:plan|scheme|effort|decision|agreed|agreement|sought|attempt(?:ed)?|approved (?:a )?plan) to (?:conceal|hide|cover up|mask|bury)",
+     "manipulat(?:ed|ing) (?:\\S+ ){0,3}(?:records|books|financial (?:records|statements))\\s(?:\\S+ ){0,6}to (?:conceal|hide|mask)",
+     "\\b(?:secretly|surreptitiously|covertly)\\b"
     ]
    },
    "rule": {
@@ -670,7 +704,9 @@
      "motive was to",
      "lead(?:ing)? to (?:greater|higher|more)",
      "would maximize",
-     "based (?:in part )?on"
+     "based (?:in part )?on",
+     "(?:collateral|security) for (?:\\S+ ){0,4}loans?",
+     "allowed (?:it|them) to (?:issue|make) a margin call"
     ]
    },
    "generic": [

@@ -99,37 +99,35 @@ python3 scripts/evaluate_signals.py
 
 ### how the eval is built
 
-`data/signal_eval_real.json` holds 370 labeled sentences from 102 real CourtListener opinions, 50 of them positive. every item stores its character offsets and the opinion's sha256, and the evaluator refuses to run unless the text equals `opinion[start:end]` of the checksummed opinion.
+`data/signal_eval_real.json` holds 480 labeled sentences from 137 real CourtListener opinions, 62 of them positive. every item stores its character offsets and the opinion's sha256, and the evaluator refuses to run unless the text equals `opinion[start:end]` of the checksummed opinion.
 
-**what counts as positive.** a sentence is positive for a signal only if it states an alleged or found fact about these parties that matches the signal (a sale, a warning, a concealment act, a resignation). negative: a statement of law, a description of another case, a hypothetical, "the court says it was not pleaded", and misstatements themselves (a falsified number is the lie, not concealment, unless the sentence says it was done to hide something). every sentence has a set of expected signal ids, usually empty.
+**what counts as positive.** a sentence is positive for a signal only if it states an alleged or found fact about these parties that matches the signal (a sale, a warning, a concealment act, a resignation). negative: a statement of law, a description of another case, a hypothetical, "the court says it was not pleaded", and sales the sentence itself calls small or innocent. a falsified number is the lie, not concealment, unless the sentence says it was done to hide something. every sentence has a set of expected signal ids, usually empty.
 
 **who labeled.** one labeler, Claude, not an attorney. nobody checked the labels.
 
-**three sets, picked differently:**
+**four sets, picked differently:**
 
-| set | sentences | from | how the sentences were picked | was the labeler shown the detector's output? |
-| --- | --- | --- | --- | --- |
-| dev | 81 | Zucco, Daou, Novak | sentences of 40-600 chars that either triggered the detector or matched a keyword regex (sold, resign, warn, ignored, internal report...), shuffled with a fixed seed, first ones taken | yes |
-| test | 109 | Nguyen, Prodanova, plus South Ferry, Silicon Graphics, Metzler, Kalnit | same recipe as dev, the last four picked with seed 11 | yes |
-| test_b | 180 | 93 opinions harvested later | 30 random sentences with no keyword (one per opinion), 80 keyword sentences (max 2 per opinion), 70 "targeted" sentences from a narrow regex for sales, warnings, internal reports, resignations and concealment (max 2 per opinion). seeds 2027 and 99 | **no**, labeled blind |
+| set | sentences | opinions | how the sentences were picked | labeler saw the detector's output? | tuned on? |
+| --- | --- | --- | --- | --- | --- |
+| dev | 81 | Zucco, Daou, Novak | sentences of 40-600 chars that triggered the detector or matched a keyword regex, shuffled with a fixed seed | yes | yes |
+| dev_b | 180 | 93 later-harvested opinions | 30 random, 80 keyword, 70 targeted (sales, warnings, internal reports, resignations, concealment), max 2 per opinion | no | yes, the insider-sale fix was built on it |
+| test | 109 | Nguyen, Prodanova, South Ferry, Silicon Graphics, Metzler, Kalnit | same recipe as dev | yes | never |
+| test_c | 110 | 35 opinions no other set uses | 20 random, 30 keyword, 60 targeted, max 3 per opinion | no | never |
 
-dev is the only set the rules were tuned on (including the choice of the semantic cutoff). test and test_b were never used to change a rule.
-
-**scoring.** each sentence is run through the detector on its own. the detector's signal ids (any status, including semantic-only) are compared with the expected ids. precision and recall are micro-averaged over all (sentence, signal) pairs. a false alarm is a sentence with no expected signal where the detector returned anything; the false alarm rate is over those sentences. "rules only" leaves out semantic-only matches.
+**scoring.** each sentence is run through the detector on its own. the detector's signal ids (any status, including partial and semantic-only) are compared with the expected ids. precision and recall are micro-averaged over all (sentence, signal) pairs. a false alarm is a sentence with no expected signal where the detector returned anything; the false alarm rate is over those sentences.
 
 ### results
 
 | set | n / positives | precision | recall | F1 | false alarms |
 | --- | --- | --- | --- | --- | --- |
-| dev | 81 / 9 | 0.91 | 1.00 | 0.95 | 1% |
-| test | 109 / 17 | 0.55 | 0.33 | 0.41 | 5% |
-| test_b (blind) | 180 / 24 | 0.36 | 0.20 | 0.26 | 5% |
+| dev | 81 / 9 | 0.83 | 1.00 | 0.91 | 3% |
+| dev_b (tuned on) | 180 / 24 | 0.83 | 1.00 | 0.91 | 3% |
+| test (never tuned) | 109 / 17 | 0.59 | 0.56 | 0.57 | 8% |
+| test_c (never tuned, blind) | 110 / 12 | 0.41 | 0.58 | 0.48 | 10% |
 
-history: before any real-data tuning, the first test opinions scored F1 0.43 with 22% false alarms. tuning on dev fixed legal-standard false alarms (0.83 F1 on those), but new opinions phrase insider sales differently and F1 fell to 0.41; test_b, sampled more neutrally and labeled blind, came in lower still.
+**the insider-sale fix.** before it, the same 180 sentences (then held out as test_b) scored F1 0.26: the detector only flagged a sale when a disclosure was nearby, while the labels count any alleged insider sale. the fix adds a `partial` status for an insider sale stated alone (an officer or named person selling shares, with exclusions for plaintiffs, funds and "whether/would have sold"), plus patterns for concealment plans, internal-report phrasing, warnings before a statement and collateral-backed motive, and a filter for sentences that only restate law. the old test set went from F1 0.41 to 0.57 without being looked at while fixing. on fresh blind test_c the result is 0.48, so the fix generalizes, but the gap between 0.91 (tuned) and 0.48 (fresh) shows how much of the tuned score is overfit.
 
-**what test_b shows.** 11 of its 19 misses are insider sales stated on their own ("Murphy sold approximately 61,000 shares..."), with no disclosure in the same or the next sentence. the timing signal needs a trade plus a disclosure close in time, but the labels count any alleged insider sale. the other misses are concealment and contrary-internal-information sentences phrased in ways the rules don't list. the false alarms are mostly courts quoting "channel stuffing" or "recklessly disregarded" from another case.
-
-next step: move test_b to dev, add a "partial" status for a lone insider sale and the missing phrasings, then sample a fresh test_c blind. CI holds frozen floors for test and test_b so nothing gets worse.
+**what test_c still gets wrong.** false alarms are mostly courts discussing a concept ("the court also disregarded the memorandum", "the defendant secretly intended not to perform", "sold only 3,265 shares"). misses are sales stated in a long allegation sentence ("while selling VISX stock") and concealment phrased as "enabled Enron to conceal its debt".
 
 ## limits
 

@@ -117,16 +117,15 @@ class SignalTests(unittest.TestCase):
     def test_eval_floor_on_real_held_out_opinions(self):
         from scripts.evaluate_signals import evaluate
         e = evaluate()
-        # held-out CourtListener opinions, never used to tune rules. frozen baseline 2026-11-15:
-        # F1 0.41, false alarms 0.05. this guards against regressions, it is not a quality bar
-        self.assertGreaterEqual(e['real_test']['fused']['f1'], 0.40)
+        # dev and dev_b are tuned on, so these only guard against regressions
+        self.assertGreaterEqual(e['real_dev']['fused']['f1'], 0.85)
+        self.assertGreaterEqual(e['real_dev_b']['fused']['f1'], 0.80)
+        # test (6 opinions) and test_c (35 opinions, labeled blind after the insider-sale fix) were never tuned on.
+        # frozen baseline 2027-01-02: test F1 0.57 / false alarms 0.08, test_c F1 0.48 / false alarms 0.10
+        self.assertGreaterEqual(e['real_test']['fused']['f1'], 0.55)
         self.assertLessEqual(e['real_test']['false_alarm_rate_on_negatives'], 0.10)
-        self.assertGreaterEqual(e['real_dev']['fused']['f1'], 0.8)
-        # test_b: 180 sentences labeled blind from 93 later-harvested opinions, never tuned on.
-        # frozen baseline 2027-01-02: P 0.36 R 0.20 F1 0.26, false alarms 0.05. most misses are
-        # insider sales stated alone, with no disclosure in the same or next sentence
-        self.assertGreaterEqual(e['real_test_b']['fused']['f1'], 0.25)
-        self.assertLessEqual(e['real_test_b']['false_alarm_rate_on_negatives'], 0.10)
+        self.assertGreaterEqual(e['real_test_c']['fused']['f1'], 0.45)
+        self.assertLessEqual(e['real_test_c']['false_alarm_rate_on_negatives'], 0.12)
 
     def test_real_eval_items_match_checksummed_source(self):
         from scripts.evaluate_signals import verify

@@ -238,6 +238,19 @@ def symbolic(text, rules, sents=None):
             elif partial and all(r in best['covered'] for r in partial):
                 status = 'partial'
         if status is None:
+            # roles that on their own deserve a partial flag, e.g. an insider sale with no disclosure nearby
+            for alt in s['rule'].get('partial_alternatives', []):
+                for i, hits in enumerate(per):
+                    if not hits:
+                        continue
+                    got = _window_ok(per, i, set(alt), scope)
+                    if all(r in got for r in alt):
+                        status = 'partial'
+                        best = {'covered': list(alt), 'bindings': {r: {'quote': sents[j]['text'], 'start': sents[j]['start'], 'end': sents[j]['end'], 'match': q} for r, (j, q) in got.items()}}
+                        break
+                if status:
+                    break
+        if status is None:
             continue
         generic = [p.pattern for p in s['_generic'] if p.search(text)]
         results[s['id']] = {'status': status, 'coverage': 1.0 if best.get('alt') else round(len(best['covered']) / len(need), 3),
