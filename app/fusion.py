@@ -72,6 +72,7 @@ def analyze_intent(text, statute='10b', circuit='9', encoder=None, rs=None):
     # sentences a rule already explains don't get to propose extra semantic-only signals
     explained = {b['start'] for h in sym.values() for b in h['bindings'].values()}
     explained |= {c['start'] for c in counters}
+    explained |= {x['start'] for x in sents if any(r.search(x.get('flat') or x['text']) for r in rs.get('_counter_standard', []))}  # a rule of law is evidence for neither side
     explained |= {x['start'] for x in sents if x.get('standard')}  # a counter-signal sentence isn't evidence for the signal it counters
     out = []
     for sig in rs['signals']:

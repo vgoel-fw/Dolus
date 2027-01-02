@@ -410,3 +410,5 @@ dialog[open]{animation:drawer .18s ease-out}
 .cited-for{font-size:13px;color:var(--text-2);margin:8px 0 0}
 .muted{color:var(--text-3)}
 .signal-cases{margin-top:10px;font-size:13px}.signal-cases ul{margin:4px 0 0;padding-left:18px}
+.defense-list{padding:14px 20px;margin:0;gap:10px}.defense-list .binding{grid-template-columns:190px minmax(0,1fr)}.defense-list dt{font-family:var(--sans);font-size:13px;color:var(--text)}
+@media (max-width:720px){.defense-list .binding{grid-template-columns:1fr}}

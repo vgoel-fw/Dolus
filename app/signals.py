@@ -25,8 +25,11 @@ def load_rules(path=None):
         s['_generic'] = [re.compile(p, re.I) for p in s.get('generic', [])]
     std = rules.get('standard_language', [])
     rules['_standard'] = [re.compile('|'.join('(?:' + p + ')' for p in std), re.I)] if std else []
+    rules['_counter_standard'] = [re.compile('|'.join('(?:' + p + ')' for p in rules['counter_standard']), re.I)] if rules.get('counter_standard') else []
     for c in rules['counter_signals']:
         c['_patterns'] = [re.compile(r'(?<![\w-])(?:' + p + r')(?![\w])', re.I) for p in c['patterns']]
+        c['_exclude'] = [re.compile(x, re.I) for x in c.get('exclude', [])]
+        c['_local'] = [re.compile(x, re.I) for x in c.get('exclude_local', [])]  # rejects only the match it overlaps
     return rules
 
 
@@ -46,6 +49,8 @@ def validate_rules(rules):
             for p in patterns:
                 re.compile(p)
     for c in rules.get('counter_signals', []):
+        for x in c['patterns'] + c.get('exclude', []):
+            re.compile(x)
         if any(t != '*' and t not in ids for t in c['counters']):
             raise ValueError(c['id'] + ' counters an unknown signal')
     for st in rules.get('statutes', []):
@@ -267,12 +272,23 @@ def symbolic(text, rules, sents=None):
     return results, events
 
 
+_FAILED = re.compile(r"\b(?:fail|refus|declin|neglect)\w* to (?:\S+ ){0,3}$", re.I)
+
+
 def counter_signals(text, rules, sents=None):
+    """facts that cut the other way, one quote per kind. a disclosure that was denied, late or called
+    meaningless is not a defense, so those sentences are excluded per kind"""
     sents = sents if sents is not None else sentences(text)
+    sents = [x for x in sents if not any(r.search(x.get('flat') or flat(x['text'])) for r in rules['_counter_standard'])]
     out = []
     for c in rules['counter_signals']:
         for sent in sents:
-            m = next((x for p in c['_patterns'] for x in [p.search(flat(sent['text']))] if x), None)
+            t = sent.get('flat') or flat(sent['text'])
+            if any(x.search(t) for x in c['_exclude']):
+                continue
+            off = [x.span() for p in c['_local'] for x in p.finditer(t)]
+            m = next((x for p in c['_patterns'] for x in p.finditer(t) if not (c.get('negatable') and (_negated(t, x.start()) or _FAILED.search(t[:x.start()])))
+                      and not any(x.start() < e and x.end() > b for b, e in off)), None)
             if m:
                 out.append({'id': c['id'], 'label': c['label'], 'counters': c['counters'], 'quote': sent['text'], 'start': sent['start'], 'end': sent['end']})
                 break

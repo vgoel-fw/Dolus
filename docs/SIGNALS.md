@@ -93,7 +93,7 @@ python3 scripts/signals.py facts.txt --statute 10b --circuit 2
 
 ## evaluation
 
-see [EVAL.md](EVAL.md). five tracks built from the corpus, scored with `python3 -m evals.run`.
+see [EVAL.md](EVAL.md). six tracks built from the corpus, scored with `python3 -m evals.run`.
 
 ## limits
 

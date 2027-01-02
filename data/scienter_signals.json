@@ -935,7 +935,18 @@
     "(?:regularly|routinely|periodically|historically) sold",
     "sold (?:more|as many|roughly as much|as much) (?:\\S+ ){0,4}(?:before|prior to|in the (?:prior|preceding|previous))",
     "not (?:unusual|suspicious|dramatically|out of line)",
-    "as (?:\\S+ ){0,3}options (?:vested|expired|were (?:about|set) to expire)"
+    "as (?:\\S+ ){0,3}options (?:vested|expired|were (?:about|set) to expire)",
+    "(?:prior|previous|earlier|past) (?:\\S+ )?(?:stock |share |warrant |option )?sales",
+    "history of (?:\\S+ ){0,3}(?:sales|selling|trading)",
+    "(?:no|not|n't|nothing|never|without|cannot|can't|fail(?:s|ed|ure)?|lack(?:s|ed|ing)?|neither|nor|insufficient|inadequate|hardly|unable|nobody|none) (?:\\S+ ){0,20}?(?:out of line|unusual|suspicious in|trading history|prior trading)",
+    "(?:long-?standing|periodic|regular|systematic|scheduled|routine) (?:\\S+ ){0,4}(?:programs?|divest\\w+|sales|selling|diversif\\w+)"
+   ],
+   "exclude": [
+    "only when",
+    "\\bunless\\b",
+    "product|inventory|customer",
+    "\\b(?:factors|whether) (?:\\S+ ){0,30}",
+    "suspicious only"
    ]
   },
   {
@@ -952,9 +963,19 @@
     "no (?:insider|stock) sales",
     "(?:neither|none|no) (?:\\S+ ){0,18}(?:alleged to have sold|sold (?:any|\\S+ stock|\\S+ shares|stock|shares))",
     "never sold",
-    "sold (?:only|just|less than|no more than) ",
+    "sold (?:only|just|less than|no more than)",
     "(?:small|minuscule|modest|insignificant) (?:percentage|portion|fraction) of (?:his|her|their)",
-    "(?:holdings|ownership) (?:increased|grew|rose)"
+    "(?:holdings|ownership) (?:increased|grew|rose)",
+    "(?:held|owned|had) more (?:\\S+ )?(?:shares|stock)",
+    "(?:bought|purchased|acquired) [\\d,]+ (?:\\S+ ){0,2}shares",
+    "still (?:had|possessed|retained)",
+    "held (?:those|these|his|her|their|onto) (?:\\S+ ){0,2}(?:shares|stock)",
+    "(?:lost|suffered) (?:\\S+ ){0,6}(?:along with|like|as did) (?:\\S+ )?(?:other )?(?:investors|shareholders)",
+    "sold (?:approximately |about )?(?:only|just)"
+   ],
+   "exclude": [
+    "\\bplaintiffs?\\b (?:\\S+ ){0,6}(?:bought|purchased|acquired|held)",
+    "\\bclass (?:members|of persons)\\b"
    ]
   },
   {
@@ -971,11 +992,30 @@
     "hired (?:outside|independent) (?:counsel|auditors?|forensic)",
     "self-?report(?:ed|ing)",
     "remediat(?:ed|ion|ing)",
-    "voluntarily (?:disclosed|reported|restated|produced|cooperated)",
-    "cooperat(?:ed|ing|ion) with (?:the )?(?:sec|doj|investigat\\w+|regulators?|government)",
     "(?:sought|relied on|obtained|followed) (?:the )?(?:advice|opinion|guidance) of (?:\\S+ ){0,2}(?:counsel|auditors?|accountants?|attorneys?)",
     "(?:consulted|discussed it) with (?:\\S+ ){0,3}(?:auditors?|counsel|accountants?)",
-    "corrected (?:the|its) (?:error|disclosure|statements?)"
+    "corrected (?:the|its) (?:error|disclosure|statements?)",
+    "cooperat(?:e|ed|ing|ion)",
+    "implement(?:ed|ing) (?:\\S+ ){0,4}(?:controls?|procedures|reforms|policies|safeguards|training)",
+    "(?:continued|worked|working|took steps|taking steps|sought) (?:\\S+ ){0,2}to (?:fix|correct|address|resolve|remedy)",
+    "(?:fixed|patched|resolved|addressed) the (?:\\S+ ){0,3}(?:problems?|bugs?|issues?|defects?|errors?)",
+    "made progress",
+    "promptly (?:\\S+ ){0,3}(?:investigat\\w+|disclos\\w+|report\\w+|correct\\w+|announc\\w+)",
+    "(?:remediation|compliance|corrective|remedial) (?:plans?|programs?|measures|steps|actions?|efforts)",
+    "(?:relied|relying|reliance) (?:up)?on (?:\\S+ ){0,3}(?:accounting|legal|audit\\w*|professional|expert|outside|deloitte|ernst|pricewaterhouse\\w*|price|kpmg|andersen|bdo)",
+    "internal (?:audit|review|investigation)",
+    "without finding (?:\\S+ )?evidence",
+    "would not have (?:\\S+ )?(?:voluntarily )?(?:\\S+ )?disclosed"
+   ],
+   "negatable": true,
+   "exclude": [
+    "good[- ]faith (?:defense|purchaser)",
+    "\\byet to\\b",
+    "audit department"
+   ],
+   "exclude_local": [
+    "\\b(?:sec|government|doj|plaintiffs?|fbi)\\b (?:\\S+ ){0,6}(?:own|independent) (?:\\S+ )?investigation",
+    "\\b(?:sec|government|doj|grand jury|criminal) (?:\\S+ ){0,2}investigation"
    ]
   },
   {
@@ -986,17 +1026,47 @@
     "statements_despite_warnings"
    ],
    "patterns": [
-    "cautionary (?:language|statements?)",
+    "cautionary (?:language|statements?|words|warnings?)",
     "risk factors?",
-    "(?:warned|cautioned|advised|told) (?:investors|shareholders|the market|purchasers)",
-    "(?:warned|cautioned) that (?:\\S+ ){0,12}(?:could|may|might|would)",
-    "disclosed (?:the|this|its|that|these) (?:\\S+ ){0,6}(?:risks?|possibility|uncertaint\\w+|problems?|issues?|practice|debt|investigation|decline)",
     "disclaimers?",
-    "(?:expressly|specifically) (?:declined|disclaimed|disclosed|warned|stated that it (?:did|had) not)",
-    "had not (?:independently )?verified",
-    "subject to (?:\\S+ ){0,3}(?:risks?|uncertaint\\w+|conditions|regulatory approval)",
+    "(?:fully|actually|already|previously|publicly|expressly|specifically|adequately|repeatedly|affirmatively|explicitly|had|also) (?:\\S+ ){0,2}(?:disclosed|warned|cautioned|revealed|informed (?:investors|shareholders))",
+    "disclosed (?:\\S+ ){0,8}(?:to|for) (?:\\S+ ){0,2}(?:investors|shareholders|stockholders|the market|the public|purchasers|analysts)",
+    "(?:warned|cautioned|advised|told|informed) (?:\\S+ )?(?:investors|shareholders|stockholders|the market|purchasers)",
+    "(?:warned|cautioned) that (?:\\S+ ){0,14}(?:could|may|might|would)",
+    "disclosures? (?:about|regarding|concerning|explained|stated|noted|made clear)",
+    "(?:disclosed|disclosing) (?:the|this|its|these|those|such) (?:\\S+ ){0,6}(?:risks?|possibility|uncertaint\\w+|problems?|issues?|practices?|polic(?:y|ies)|debt|investigation|decline|bugs?|methods?|terms)",
+    "(?:prospectus|10-k|10-q|8-k|annual report|quarterly report|proxy statement|offering (?:documents?|memorandum|materials)|registration statement|offer to purchase|press release|research reports?|notice|filings?)s? (?:\\S+ ){0,6}(?:disclosed|warned|cautioned|noted that|made clear)",
+    "(?:was|were) (?:\\S+ )?qualified",
+    "subject to (?:\\S+ ){0,5}(?:risks?|uncertaint\\w+|conditions|approvals?)",
     "no assurances? (?:that|can)",
-    "publicly (?:available|disclosed|known)"
+    "(?:expressly|specifically) (?:declined|disclaimed|stated that it (?:did|had) not)",
+    "had not (?:independently )?verified",
+    "publicly (?:available|known)",
+    "safe harbor",
+    "bespeaks caution",
+    "(?:was|were) (?:\\S+ )?(?:no secret|common knowledge|widely (?:known|reported))",
+    "(?:made|already) available to the (?:market|public)"
+   ],
+   "negatable": true,
+   "exclude": [
+    "\\b(?:not|hardly|never) (?:\\S+ ){0,2}[“\\\"]?(?:enough|meaningful|sufficient|adequate)",
+    "boilerplate",
+    "only told part",
+    "half-?truth",
+    "\\b(?:without|failed to|failure to|did not|never|omitted to|refus\\w+ to|neglected to|not until) (?:\\S+ ){0,8}(?:disclos|warn|caution|reveal)",
+    "\\b(?:had|has|owed|under) an? (?:\\S+ )?duty",
+    "as if (?:it|the risk) (?:had|were)",
+    "already (?:\\S+ )?(?:materialized|occurred)",
+    "corrective disclosure",
+    "\\bconceal",
+    "\\bshould have (?:\\S+ )?(?:disclos|warn)",
+    "disclaimed any (?:allegation|claim)",
+    "\\b(?:sec|fcc|fda|doj|agency|government|court) (?:\\S+ )?(?:publicly )?disclosed",
+    "disclaimer of (?:intent|any)",
+    "misrepresentations and omissions",
+    "(?:prior to|before) the disclosure",
+    "confidential sources",
+    "should have (?:\\S+ ){0,3}disclos"
    ]
   },
   {
@@ -1012,13 +1082,26 @@
     "honest (?:mistake|error|belief)",
     "without (?:executive|management) awareness",
     "plausible (?:alternative|competing|opposing|nonculpable) (?:inference|explanation)",
-    "(?:to|in order to) (?:pay|cover|satisfy|fund|finance) (?:\\S+ ){0,4}(?:tax\\w*|divorce|tuition|college|mortgage|retirement|estate|medical)",
     "(?:to|in order to) (?:buy|purchase) (?:\\S+ ){0,3}(?:home|house|residence)",
     "estate planning",
-    "tax (?:withholding|obligations?|liabilit\\w+)",
     "legitimate (?:business|corporate) (?:reasons?|purposes?|judgment)",
     "(?:clerical|inadvertent|unintentional|computer|software|coding) (?:error|mistake|omission)",
-    "(?:mere|simple) (?:negligence|mismanagement|mistake)"
+    "(?:misguided|mere|mild(?:ly)?|unwarranted|undue|good[- ]faith) (?:\\S+ )?optimis\\w+",
+    "(?:bad|poor) (?:business )?(?:judgment|decisions?|management)",
+    "(?:honest|genuine|sincere)(?:ly)? (?:\\S+ )?(?:belie\\w+|held)",
+    "(?:more|equally|at least as) (?:plausible|compelling|cogent|likely) (?:\\S+ ){0,6}(?:that|explanation|inference)",
+    "(?:sold|sales?|sell\\w*|exercis\\w+|divest\\w*) (?:\\S+ ){0,22}(?:tax\\w*|divorce|tuition|college|mortgage|retirement|medical|diversif\\w+|charit\\w+)",
+    "(?:exercise of|defendants.{0,2}|matter of|merely|legitimate|sound|poor) (?:\\S+ )?business judgments?",
+    "inferences? (?:of|that) (?:\\S+ ){0,8}(?:negligen\\w+|mistake\\w*|mismanage\\w*|errors?|innocen\\w+|careless\\w*|incompeten\\w+)",
+    "(?:more than|at most|merely|simple|mere|only) (?:\\S+ )?(?:negligen\\w+|mismanagement|mistakes?|carelessness|incompetence|corporate mismanagement)",
+    "(?:I|he|she|they|defendants?|officers?) (?:\\S+ )?(?:did not believe|believed|genuinely thought)",
+    "(?:too early|premature|inconclusive|not yet (?:\\S+ )?(?:known|established|confirmed|determined)|until (?:\\S+ ){0,12}could be)",
+    "would not (?:\\S+ )?expect",
+    "fraud by hindsight"
+   ],
+   "exclude": [
+    "\\btipper\\b",
+    "genuinely believed|statement is (?:\\S+ )?believed"
    ]
   },
   {
@@ -1037,7 +1120,6 @@
     "hearsay",
     "(?:heard|learned|was told) (?:\\S+ ){0,4}(?:from|by) (?:other|another|co-?workers?|colleagues?|unnamed|an unnamed)",
     "heard (?:that|office|rumou?rs)",
-    "rumou?rs?",
     "provid\\w+ no (?:context|details?|basis|dates?|specifics)",
     "(?:does|do|did) not (?:identify|specify|state|say|explain|describe|reveal) (?:who|when|which|what|how|the (?:source|basis|content|date))",
     "no (?:firsthand|first-hand|personal) (?:knowledge|basis)",
@@ -1049,7 +1131,65 @@
     "(?:left|departed|worked (?:\\S+ ){0,20}until|employed (?:\\S+ ){0,20}until|ended) (?:\\S+ ){0,10}(?:months|years|weeks) before",
     "(?:years|months) before the (?:\\S+ ){0,4}(?:arose|occurred|class period|began|happened)",
     "no job title",
-    "unnamed (?:source|employee)s?"
+    "unnamed (?:source|employee)s?",
+    "(?:only|merely|mere|pure|simply) (?:\\S+ )?speculat\\w+",
+    "anonymous(?:ly)?",
+    "unsubstantiated",
+    "uncorroborated",
+    "(?:low|lower|junior)-?\\s?level (?:\\S+ )?(?:employees?|workers?|staff)",
+    "(?:lone|single) (?:\\S+ )?(?:witness|employee|source)",
+    "(?:witness\\w*|CWs?|CW\\d+|sources?|employees?|experiences|accounts) (?:\\S+ ){0,12}(?:do|does|did) not (?:contribute|support|establish|show|identify|state|specify|attest|suggest|corroborate|claim|allege)",
+    "heard (?:\\S+ ){0,3}that (?:other|another|someone)",
+    "unnamed (?:\\S+ )?(?:sources?|witness\\w*)",
+    "(?:witness\\w*|CWs?|CW\\d+|FEs?|former employees?|sources?|assertions?|accounts?) (?:\\S+ ){0,16}(?:at most|only|do not|does not|did not|cannot|fail\\w*|lack\\w*)",
+    "(?:based on|relies on|heard|repeat\\w+|office) (?:\\S+ ){0,3}rumou?rs?",
+    "without (?:\\S+ ){0,3}(?:corroborat\\w+|substantiat\\w+|sources?)",
+    "(?:too|so) (?:general|generic|vague|conclusory)",
+    "(?:do|does|did) not (?:identify|cite|specify|mention|describe|attribute) (?:any|a|the) (?:\\S+ ){0,3}(?:report|source|document|date|witness|meeting|conversation)",
+    "(?:fail\\w*) to (?:identify|cite|specify|mention|describe|include) (?:any|a|the)? ?(?:\\S+ ){0,4}(?:reports?|sources?|documents?|dates?|details?|witness\\w*)"
+   ],
+   "exclude": [
+    "need not|not required|general requirement|standard"
+   ]
+  },
+  {
+   "id": "no_link_to_defendant",
+   "label": "No link to this defendant",
+   "counters": [
+    "contrary_internal_information",
+    "red_flags_disregarded",
+    "conscious_avoidance",
+    "statements_despite_warnings",
+    "concealment",
+    "quarter_end_manipulation",
+    "certification_with_red_flags"
+   ],
+   "patterns": [
+    "(?:no|not|n't|nothing|never|without|cannot|can't|fail(?:s|ed|ure)?|lack(?:s|ed|ing)?|neither|nor|insufficient|inadequate|hardly|unable|nobody|none) (?!only\\b|want|merely\\b|just\\b)(?!(?:\\S+ ){0,2}(?:disclos|reveal|tell|inform|mention|correct|report|warn|stop|act\\b|expense))(?:\\S+ ){0,24}?(?:knew|know|known|knowing(?:ly)?|knowledge|aware(?:ness)?|informed of|involve(?:d|ment) in|participat\\w+ in (?:the )?(?:prepar|draft|fraud|decision|alleged)\\w*|(?:had|have|could|given) access|actually (?:saw|read|received))",
+    "(?:never|did not|didn't) (?:\\S+ )?(?:see|read|receive|review|attend|open|prepare|sign|approve|write|draft) (?:the|any|that|those|these|a|such)",
+    "no (?:\\S+ )?(?:access to|role in|involvement in|responsibility for|control over)",
+    "(?:before|prior to) (?:\\S+ ){0,3}(?:joined|became|was hired|arrived)",
+    "without the benefit of hindsight",
+    "(?:did|does) not (?:\\S+ )?allege (?:\\S+ ){0,4}(?:any )?(?:communications?|contact|meetings?|conversations?)",
+    "(?:no|without|nothing|lack\\w*) (?:\\S+ ){0,3}(?:evidence|indication|facts?|proof|record|suggestion|showing|suggest\\w+|show\\w*|indicat\\w+) (?:\\S+ ){0,12}(?:opened|saw|read|received|reviewed|attended|knew|discussed|approved|signed|responded)"
+   ],
+   "exclude": [
+    "\\b(?:reasonable|rational|prudent|objective\\w*) (?:\\S+ )?(?:investor|person|jur)",
+    "\\binvestors? (?:\\S+ ){0,5}(?:knew|known|aware|know|knowledge|informed|access)",
+    "did not want to",
+    "\\b(?:plaintiffs?|shareholders?|the public|the market|public|appellants?|purchasers?) (?:\\S+ ){0,3}(?:was|were|knew|did not know|had no|not aware|unaware|lacked)",
+    "^\\W*(?:although|even though|while|though) (?:\\S+ ){0,14}not ",
+    "not necessary|need not|not required|not needed|no requirement",
+    "\\b(?:congress|the act|section|rule) (?:\\S+ ){0,6}not",
+    "we (?:reject|disagree)",
+    "not (?:\\S+ )?(?:dispute|contest)|no (?:\\S+ )?(?:dispute|doubt|question)",
+    "\\bunless\\b",
+    "arguendo",
+    "\\brelied on\\b",
+    "\\bto the knowledge of\\b",
+    "general public",
+    "leave to file",
+    "not (?:\\S+ )?based on"
    ]
   }
  ],
@@ -1213,5 +1353,18 @@
     "Global-Tech Appliances, Inc. v. SEB S.A., 563 U.S. 754 (2011)"
    ]
   }
+ ],
+ "counter_standard": [
+  "\\b(?:reasonable|rational|prudent) (?:\\S+ )?investors?\\b",
+  "trier of fact",
+  "mixed question",
+  "\\b(?:is|are) actionable\\b",
+  "\\bsupreme court (?:upheld|held|has|ruled)",
+  "^\\W*\\([A-Z]\\)",
+  "\\bwe cannot agree\\b",
+  "\\bcomplaint(?:s)? must\\b",
+  "\\bcongress\\b",
+  "relevant factors",
+  "\\bwe describe only\\b"
  ]
 }

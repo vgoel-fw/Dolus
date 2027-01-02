@@ -56,6 +56,28 @@ class SignalTests(unittest.TestCase):
         self.assertEqual(s['status'], 'supported')
         self.assertIn('preplanned_trading', [c['id'] for c in s['opposing']])
 
+    def defenses(self, text):
+        return {c['id'] for c in analyze_intent(text)['counter_signals']}
+
+    def test_defense_facts_surface_beside_the_signal(self):
+        text = ("Weekly pipeline reports sent to the CEO showed bookings down 30 percent while he reaffirmed guidance on the July call. "
+                "The company's 10-K had already warned investors that demand could soften. One witness never met the CEO and heard about the reports from a coworker. "
+                "There is no evidence the CEO opened the June report. The board hired outside counsel and restated voluntarily.")
+        self.assertEqual(self.defenses(text), {'risk_was_disclosed', 'weak_source', 'no_link_to_defendant', 'good_faith_response'})
+        s = ids(text)['contrary_internal_information']
+        self.assertTrue({'risk_was_disclosed', 'weak_source', 'no_link_to_defendant'} <= {o['id'] for o in s['opposing']})
+        for c in analyze_intent(text)['counter_signals']:
+            self.assertEqual(text[c['start']:c['end']], c['quote'])
+
+    def test_a_denied_defense_is_not_a_defense(self):
+        for text in ('The company never disclosed the defect to investors.', 'The CFO failed to cooperate with the auditors.',
+                     'He sold the shares without disclosing the sale to investors.', 'The cautionary statements were not meaningful.',
+                     'The disclosure only told part of the story.', 'The CEO did not want to know about the audit.'):
+            self.assertEqual(self.defenses(text), set(), text)
+
+    def test_rules_about_investors_are_not_defense_facts(self):
+        self.assertEqual(self.defenses('A reasonable investor would not have known that the disclaimers were false.'), set())
+
     def test_generic_motive_flagged(self):
         s = ids('Defendants had incentive compensation and wanted to maintain a high stock price.').get('concrete_personal_motive')
         self.assertTrue(s is None or s['status'] != 'supported')
