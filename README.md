@@ -124,22 +124,23 @@ python3 scripts/signals.py facts.txt --statute 10b --circuit 9
 
 ## Eval set
 
-`data/signal_eval_real.json` holds 190 real sentences from 9 of the CourtListener opinions, labeled by signal. A sentence counts as positive only when it states a fact about the parties. Legal standards, other cases and "the complaint does not plead..." count as negative, and those make up most of the hard cases. Each item stores its offsets and the opinion's sha256, so the eval won't run if the source text changes.
+`data/signal_eval_real.json` holds 370 real sentences from 102 CourtListener opinions, 50 positive, labeled by signal. A sentence counts as positive only when it states an alleged or found fact about the parties. Legal standards, other cases and "the complaint does not plead..." count as negative, and those make up most of the hard cases. Each item stores its offsets and the opinion's sha256, so the eval won't run if the source text changes. Labels are one labeler's (not an attorney's).
 
-It is split by opinion. Zucco, Daou and Novak are **dev**, which the rules may be tuned on. The other six opinions are the **held-out test**, never used for tuning.
+It is split by opinion into three sets. **dev** (Zucco, Daou, Novak) is the only one the rules were tuned on. **test** (Nguyen, Prodanova, South Ferry, Silicon Graphics, Metzler, Kalnit) and **test_b** were never used for tuning. test_b is the newest: 180 sentences from 93 later-harvested opinions, picked from random, keyword and targeted strata, and labeled blind to the detector's output.
 
 | | n / positives | Precision | Recall | F1 | False alarms on negatives |
 | --- | --- | --- | --- | --- | --- |
 | dev | 81 / 9 | 0.91 | 1.00 | 0.95 | 1% |
-| held-out test | 109 / 17 | 0.55 | 0.33 | 0.41 | 5% |
+| test | 109 / 17 | 0.55 | 0.33 | 0.41 | 5% |
+| test_b (blind) | 180 / 24 | 0.36 | 0.20 | 0.26 | 5% |
 
-**Why this matters:** the hand-written synthetic set used to score near-perfect. Real opinions showed what it hid. Tuning on dev lifted the first two held-out opinions from F1 0.43 to 0.83. The four opinions added from the API then dropped held-out F1 to 0.41, with recall the weak spot (it misses a third of the real instances). Silicon Graphics and Metzler describe sales as "sold a vast quantity" or "sold large blocks", and cite other cases in parentheticals. The dev-tuned rules hadn't seen either. The eval measures how well the rules generalize, and right now they don't generalize well. CI keeps this baseline as a regression floor, and the next round of rule work should move opinions into dev rather than tune on the test set.
+**What it shows:** the detector is much better on the opinions it was tuned on than on new ones. Its worst gap is insider sales stated alone, such as "Murphy sold 61,000 shares", which it misses unless a disclosure is nearby, though the labels count them. Those are 11 of the 19 misses on test_b. CI holds the test and test_b scores as regression floors, and the full build recipe, scoring and next steps are in [docs/SIGNALS.md](docs/SIGNALS.md#evaluation).
 
 ```bash
 python3 scripts/evaluate_signals.py
 ```
 
-Limits: one labeler, not an attorney review. Labels are per sentence, so patterns spread across sentences are undercounted. 17 held-out positives is still small, so read the counts and not just the ratios.
+Limits: one labeler, not an attorney review. Labels are per sentence, so patterns spread across sentences are undercounted. 24 positives on test_b is still small, so read the counts and not just the ratios.
 
 **66 tests pass**, covering quote integrity, source checksums, retrieval, signal rules and separation from outcome statistics. None of this establishes that scienter is or isn't adequately pleaded.
 

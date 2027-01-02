@@ -122,6 +122,11 @@ class SignalTests(unittest.TestCase):
         self.assertGreaterEqual(e['real_test']['fused']['f1'], 0.40)
         self.assertLessEqual(e['real_test']['false_alarm_rate_on_negatives'], 0.10)
         self.assertGreaterEqual(e['real_dev']['fused']['f1'], 0.8)
+        # test_b: 180 sentences labeled blind from 93 later-harvested opinions, never tuned on.
+        # frozen baseline 2027-01-02: P 0.36 R 0.20 F1 0.26, false alarms 0.05. most misses are
+        # insider sales stated alone, with no disclosure in the same or next sentence
+        self.assertGreaterEqual(e['real_test_b']['fused']['f1'], 0.25)
+        self.assertLessEqual(e['real_test_b']['false_alarm_rate_on_negatives'], 0.10)
 
     def test_real_eval_items_match_checksummed_source(self):
         from scripts.evaluate_signals import verify
