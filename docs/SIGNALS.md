@@ -46,7 +46,7 @@ pip install sentence-transformers
 DOLUS_ENCODER=sbert:all-MiniLM-L6-v2 python3 -m app.server
 ```
 
-the model downloads once. if it can't load, dolus falls back to the local encoder. the semantic-only cutoff is per encoder (`threshold`), so recheck it with `scripts/evaluate_signals.py` after switching.
+the model downloads once. if it can't load, dolus falls back to the local encoder. the semantic-only cutoff is per encoder (`threshold`), so recheck it with `-m evals.run` after switching.
 
 ## signals
 
@@ -74,7 +74,7 @@ the model downloads once. if it can't load, dolus falls back to the local encode
 everything lives in `data/scienter_signals.json`. patterns are regex fragments wrapped in word boundaries. `validate_rules` rejects unknown roles, bad regex, and statutes that emphasize signals that don't exist. after changing rules run:
 
 ```bash
-python3 scripts/evaluate_signals.py
+python3 -m evals.run
 ```
 
 ```bash
@@ -93,41 +93,7 @@ python3 scripts/signals.py facts.txt --statute 10b --circuit 2
 
 ## evaluation
 
-```bash
-python3 scripts/evaluate_signals.py
-```
-
-### how the eval is built
-
-`data/signal_eval_real.json` holds 480 labeled sentences from 137 real CourtListener opinions, 62 of them positive. every item stores its character offsets and the opinion's sha256, and the evaluator refuses to run unless the text equals `opinion[start:end]` of the checksummed opinion.
-
-**what counts as positive.** a sentence is positive for a signal only if it states an alleged or found fact about these parties that matches the signal (a sale, a warning, a concealment act, a resignation). negative: a statement of law, a description of another case, a hypothetical, "the court says it was not pleaded", and sales the sentence itself calls small or innocent. a falsified number is the lie, not concealment, unless the sentence says it was done to hide something. every sentence has a set of expected signal ids, usually empty.
-
-**who labeled.** one labeler, Claude, not an attorney. nobody checked the labels.
-
-**four sets, picked differently:**
-
-| set | sentences | opinions | how the sentences were picked | labeler saw the detector's output? | tuned on? |
-| --- | --- | --- | --- | --- | --- |
-| dev | 81 | Zucco, Daou, Novak | sentences of 40-600 chars that triggered the detector or matched a keyword regex, shuffled with a fixed seed | yes | yes |
-| dev_b | 180 | 93 later-harvested opinions | 30 random, 80 keyword, 70 targeted (sales, warnings, internal reports, resignations, concealment), max 2 per opinion | no | yes, the insider-sale fix was built on it |
-| test | 109 | Nguyen, Prodanova, South Ferry, Silicon Graphics, Metzler, Kalnit | same recipe as dev | yes | never |
-| test_c | 110 | 35 opinions no other set uses | 20 random, 30 keyword, 60 targeted, max 3 per opinion | no | never |
-
-**scoring.** each sentence is run through the detector on its own. the detector's signal ids (any status, including partial and semantic-only) are compared with the expected ids. precision and recall are micro-averaged over all (sentence, signal) pairs. a false alarm is a sentence with no expected signal where the detector returned anything; the false alarm rate is over those sentences.
-
-### results
-
-| set | n / positives | precision | recall | F1 | false alarms |
-| --- | --- | --- | --- | --- | --- |
-| dev | 81 / 9 | 0.83 | 1.00 | 0.91 | 3% |
-| dev_b (tuned on) | 180 / 24 | 0.83 | 1.00 | 0.91 | 3% |
-| test (never tuned) | 109 / 17 | 0.59 | 0.56 | 0.57 | 8% |
-| test_c (never tuned, blind) | 110 / 12 | 0.41 | 0.58 | 0.48 | 10% |
-
-**the insider-sale fix.** before it, the same 180 sentences (then held out as test_b) scored F1 0.26: the detector only flagged a sale when a disclosure was nearby, while the labels count any alleged insider sale. the fix adds a `partial` status for an insider sale stated alone (an officer or named person selling shares, with exclusions for plaintiffs, funds and "whether/would have sold"), plus patterns for concealment plans, internal-report phrasing, warnings before a statement and collateral-backed motive, and a filter for sentences that only restate law. the old test set went from F1 0.41 to 0.57 without being looked at while fixing. on fresh blind test_c the result is 0.48, so the fix generalizes, but the gap between 0.91 (tuned) and 0.48 (fresh) shows how much of the tuned score is overfit.
-
-**what test_c still gets wrong.** false alarms are mostly courts discussing a concept ("the court also disregarded the memorandum", "the defendant secretly intended not to perform", "sold only 3,265 shares"). misses are sales stated in a long allegation sentence ("while selling VISX stock") and concealment phrased as "enabled Enron to conceal its debt".
+see [EVAL.md](EVAL.md). five tracks built from the corpus, scored with `python3 -m evals.run`.
 
 ## limits
 

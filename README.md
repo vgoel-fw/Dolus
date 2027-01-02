@@ -15,7 +15,7 @@ Open http://127.0.0.1:8765. Choose an example, decompose, review the factors, an
 ```sh
 python3 -m unittest discover -s tests -v
 python3 scripts/evaluate.py
-python3 scripts/evaluate_signals.py
+python3 -m evals.run
 python3 scripts/signals.py some_facts.txt --statute 10b
 ```
 
@@ -30,7 +30,8 @@ python3 scripts/signals.py some_facts.txt --statute 10b
 - SQLite case/evidence graph, narrative vectors, saved matters, and reviewer audit records.
 - CourtListener CLI, and Stanford Clearinghouse CSV cross-reference queue.
 - JSON and Markdown research exports, responsive interface, text/Markdown uploads, and source inspection.
-- Intent signals: 12 scienter patterns, 6 counter-signals, 11 claim profiles (§ 10(b), insider trading / 10b5-1, §§ 11, 12(a)(2), 14(a), 17(a), 20(a), 9, 16(b), SOX 304, criminal). See [docs/SIGNALS.md](docs/SIGNALS.md).
+- Intent signals: 12 scienter patterns, 7 defense-side counter-signals, 11 claim profiles (§ 10(b), insider trading / 10b5-1, §§ 11, 12(a)(2), 14(a), 17(a), 20(a), 9, 16(b), SOX 304, criminal). See [docs/SIGNALS.md](docs/SIGNALS.md).
+- Opinions on point: every fact pattern is ranked against all 142 full opinions, with starting case law for each signal and what later courts cite each case for.
 
 ## Data and present limits
 
@@ -52,10 +53,12 @@ Set `ANTHROPIC_API_KEY` and an available `ANTHROPIC_MODEL` in the process enviro
 | `app/llm.py` | Optional validated LLM extraction |
 | `app/signals.py` | Symbolic signal rules, negation, timeline and day gaps |
 | `app/encoder.py` | Sentence encoder (local concept-lexicon default, optional sentence-transformers) |
+| `app/retrieval.py` | Opinion retrieval: bm25 index plus how later courts cite each case |
 | `app/fusion.py` | Neuro-symbolic fusion, statute weighting, counter-signals |
 | `web/` | Complete HTML, CSS, JavaScript, favicon |
 | `data/` | Taxonomy, real opinion excerpts and full CourtListener opinions, signal rules, eval sets |
 | `scripts/` | Acquisition, import, evaluation commands |
+| `evals/` | Securities-fraud eval: data, builder, runner, saved results |
 | `tests/` | Analytical integrity, security, and data tests |
 | `docs/` | Doctrine, data provenance, architecture, production roadmap |
 | `CONTRACT.md` | API and schema contract |
@@ -73,7 +76,7 @@ All fictional cases, examples and the demo mode are gone. Every record is a real
 
 The database holds **142 distinct published opinions** (71 Second Circuit, 71 Ninth Circuit, 1969 to 2026) with 11,801 searchable passages. Nine were picked by hand (Zucco v. Digimarc, In re Daou Systems, Novak v. Kasaks, Nguyen v. Endologix, Prodanova v. H.C. Wainwright, South Ferry v. Killinger, In re Silicon Graphics, Metzler v. Corinthian Colleges, Kalnit v. Eichler). The rest came from `scripts/harvest.py`, which searches CourtListener for published Second and Ninth Circuit opinions on scienter, most-cited first, and keeps only ones that discuss scienter and cite the securities fraud statute or rule at least four times.
 
-Each opinion stores its source URL, retrieval date and a sha256 of the text, and the app refuses to load an opinion whose text no longer matches. The harvester skips an opinion if its text is identical to one already held, if the same case or reporter citation is already held, or if it shares more than 60% of its text with a held opinion (CourtListener often holds the same opinion twice, and amended versions of a case are near copies). Harvested opinions also store a `cite_count`. The passage index is cached in `var/`, so the first start after the corpus changes takes up to a minute and later starts are instant.
+Each opinion stores its source URL, retrieval date and a sha256 of the text, and the app refuses to load an opinion whose text no longer matches. The harvester skips an opinion if its text is identical to one already held, if the same case or reporter citation is already held, or if it shares more than 60% of its text with a held opinion (CourtListener often holds the same opinion twice, and amended versions of a case are near copies). Harvested opinions also store a `cite_count`. The app starts in about 4 seconds with the full corpus.
 
 CourtListener's API allows 5 requests a minute and 125 a day. The harvester waits about 13 seconds between requests and saves progress after each one, so you can stop and restart it:
 
@@ -113,8 +116,10 @@ What Dolus returns under § 10(b), Ninth Circuit:
 | --- | --- | --- | --- |
 | Deliberate ignorance (ostrich) | rule satisfied | *warning*: "the controller warned the CFO..." + *avoidance*: "he did not want to know and stopped attending..." within 2 sentences | 88 (rule 100, encoder 66) |
 | Suspicious trading timing | rule satisfied | *trade*: "sold 70% of his holdings" on 2021-03-03 → *disclosure*: restatement on 2021-04-01, a **29 day** gap from the parsed dates | 79 (rule 100, encoder 41) |
+| Contrary internal information | rule satisfied | the warning reached the CFO, and a public announcement followed | 76 (rule 100, encoder 31) |
+| Quarter-end manipulation | partial | "reserve releases were inflating earnings", with no period-end link | 38 |
 
-The trading signal also shows **cuts the other way: pre-planned trading**, quoting the 10b5-1 sentence. Switching the claim to criminal doubles the ostrich signal's rank, matching the conscious-avoidance (Global-Tech) standard. Switching to § 11 keeps both signals but marks scienter as not an element. Rewriting the second sentence as "there is no allegation the CFO declined to review anything" removes the ostrich signal. The warning sentence then only shows up as a low-confidence semantic match (SOX certification), marked for review.
+The trading signal also shows **cuts the other way: pre-planned trading**, quoting the 10b5-1 sentence. Switching the claim to criminal doubles the ostrich signal's rank, matching the conscious-avoidance (Global-Tech) standard. Switching to § 11 keeps the signals but marks scienter as not an element. Rewriting the second sentence as "there is no allegation the CFO declined to review anything" removes the ostrich signal and drops contrary information to partial. The Precedent tab then lists the opinions closest to these facts.
 
 Run it yourself:
 
@@ -122,28 +127,45 @@ Run it yourself:
 python3 scripts/signals.py facts.txt --statute 10b --circuit 9
 ```
 
-## Eval set
+## Eval: a benchmark for securities-fraud practice
 
-`data/signal_eval_real.json` holds 480 real sentences from 137 CourtListener opinions, 62 positive, labeled by signal. A sentence counts as positive only when it states an alleged or found fact about the parties. Legal standards, other cases and "the complaint does not plead..." count as negative, and those make up most of the hard cases. Each item stores its offsets and the opinion's sha256, so the eval won't run if the source text changes. Labels are one labeler's (not an attorney's).
+The eval is built around one job, pleading and attacking scienter, and every item comes from a checksummed opinion in the corpus. It takes its structure from LegalBench (separate skills, separate scores), Harvey's LAB (whole matters with pass/fail checklists, and head-to-head comparison as in LAB 2.0) and Crosby's RedlineBench (multi-turn, and a check for one-sided work).
 
-It is split by opinion into four sets. **dev** (3 opinions) and **dev_b** (180 sentences from 93 later opinions, labeled blind) are what the rules were tuned on. **test** (6 opinions) and **test_c** (110 sentences from 35 opinions no other set uses, labeled blind) were never used for tuning.
+| Track | Items | Question it asks |
+| --- | --- | --- |
+| Issue spotting | 480 sentences | Does this sentence allege a fact that supports intent? |
+| Authority | 942 questions | With the citation hidden, can it find the case the court relied on? The gold answer is the judge's own citation. |
+| Matters | 35 fact patterns | Does it catch the theory, the defense facts, the factors and the right case law, and stay quiet on traps? |
+| Stress | 185 tests | Deny the allegation, move the dates, change the seller, file an answer. Does the result move the right way? |
+| Claims | 6 checks | Does each statute's mental-state rule match what courts say? |
 
-| | n / positives | Precision | Recall | F1 | False alarms on negatives |
-| --- | --- | --- | --- | --- | --- |
-| dev | 81 / 9 | 0.83 | 1.00 | 0.91 | 3% |
-| dev_b (tuned on) | 180 / 24 | 0.83 | 1.00 | 0.91 | 3% |
-| test (never tuned) | 109 / 17 | 0.59 | 0.56 | 0.57 | 8% |
-| test_c (never tuned, blind) | 110 / 12 | 0.41 | 0.58 | 0.48 | 10% |
+Splits are **calibration** (may be tuned on), **holdout** (never tuned on) and **blind holdout** (never tuned on, and labeled without seeing the engine's output).
 
-**What it shows:** the detector's main gap was insider sales stated on their own, such as "Murphy sold 61,000 shares". On dev_b, scored before the fix as a held-out set, F1 was 0.26. After the fix the never-tuned `test` set went from 0.41 to 0.57, and fresh blind `test_c` scored 0.48. The drop from 0.91 on tuned data to 0.48 on fresh data is the overfitting you should expect from small hand-built rules. CI holds the test and test_c scores as regression floors. The full build recipe, scoring and remaining errors are in [docs/SIGNALS.md](docs/SIGNALS.md#evaluation).
+### How it scored
+
+Old is the previous engine, scored by the same code.
+
+| | Split | Old | New |
+| --- | --- | --- | --- |
+| Court's cited case in the top 10 | holdout, 540 | 54% | **85%** |
+| Court's cited case ranked first | holdout, 540 | 17% | **41%** |
+| Signals, defense facts and factors found | holdout, 14 matters | 18/39 | **33/39** |
+| | blind, 12 matters | 14/30 | **21/30** |
+| Matters with every criterion passed | holdout / blind | 2/14, 3/12 | **6/14, 6/12** |
+| Issue spotting F1 | holdout / blind | 0.57, 0.48 | 0.61, 0.52 |
+| Stress tests passed | holdout / blind | 82%, 85% | 85%, 88% |
+| Head to head, held-out matters | 26 | 1 win | **15 wins**, 10 ties |
+| Cold start / passage search | | 71 s / 0.72 s | **3.5 s / 0.03 s** |
+
+**Where it is still weak.** On blind matters it found 4 of 8 intent signals and 0 of 3 defense facts. The defense-fact fix worked on fact patterns the labeler had already read (5 of 5) and has not been shown to generalize. Most of the gain comes from retrieval and factors, so treat the signals as a first pass and read for the other side yourself.
+
+Labels for issue spotting and matters are one labeler's, not an attorney's. Full design, results and limits: [docs/EVAL.md](docs/EVAL.md).
 
 ```bash
-python3 scripts/evaluate_signals.py
+python3 -m evals.run
 ```
 
-Limits: one labeler, not an attorney review. Labels are per sentence, so patterns spread across sentences are undercounted. 12 positives on test_c is small, so read the counts and not just the ratios.
-
-**66 tests pass**, covering quote integrity, source checksums, retrieval, signal rules and separation from outcome statistics. None of this establishes that scienter is or isn't adequately pleaded.
+**71 tests pass**, including floors on the held-out scores. None of this establishes that scienter is or isn't adequately pleaded.
 
 ## Bug fixes
 

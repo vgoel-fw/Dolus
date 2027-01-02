@@ -54,7 +54,7 @@ python3 scripts/import_cases.py work/reviewed-extraction.json --server http://12
 
 The first command validates without writes. The second imports into the local server. Imports reset real records to `needs_review`, even if the file claimed reviewed. Review must encompass full source, quote attribution and outcome, not merely matching text. An approved reviewer can then use the server's corpus-review endpoint. Do not treat this starter corpus as already legally reviewed.
 
-To evaluate decomposition, `scripts/evaluate.py` compares the draft extractor with the factor annotations on the real excerpts (pending review). `scripts/evaluate_signals.py` scores intent signals on labeled sentences from the CourtListener opinions. Matching keywords does not establish legal sufficiency. Manual adjudication remains essential for real opinions.
+To evaluate decomposition, `scripts/evaluate.py` compares the draft extractor with the factor annotations on the real excerpts (pending review). `python3 -m evals.run` scores the whole engine against the opinions, see docs/EVAL.md. Matching keywords does not establish legal sufficiency. Manual adjudication remains essential for real opinions.
 
 ## Data still needed
 
